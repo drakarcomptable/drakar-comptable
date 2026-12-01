@@ -223,7 +223,19 @@ Charles Letellier `811240668` · Tyliann Tyrakowski `1793453769`
   (`manage_segment` → *requires additional permissions*). Tout passe par un
   import CSV fait à la main.
 - Les requêtes larges dépassent la limite de tokens et sont sauvegardées dans un
-  fichier : les parser en Python plutôt que de les lire.
+  fichier : les parser en Python plutôt que de les lire. **C'est exploitable
+  volontairement** : ajouter une colonne volumineuse (`description`) force la
+  sauvegarde en fichier et garde le contexte propre sur une extraction longue.
+- **`OFFSET` plafonne à 10 000** : le back-end impose `count + offset <= 10000`,
+  donc avec `LIMIT 500` la dernière page accessible est `OFFSET 9500`. Au-delà,
+  erreur *« Result window is too large »*. Pour sortir une table entière,
+  paginer par clé : `WHERE hs_object_id > <dernier id> ... ORDER BY hs_object_id
+  ASC`, puis repartir à `OFFSET 0`. Vérifié sur les 31 156 sociétés.
+- **`hs_crm_search.ilsListIds` ne fonctionne plus** dans `query_crm_data` :
+  *« Could not resolve a CRM object type from 'hs_crm_search' »*, y compris sur
+  une requête mono-objet. Passer par `query_segments` —
+  `GetSegmentMembersQuery` pour les membres, `PreviewSegmentQuery` avec
+  `IN_LIST(list = N)` pour les comptages.
 
 ### Une séquence « Interrompue » ne libère pas le contact
 HubSpot marque l'inscription interrompue **sans écrire**
@@ -313,3 +325,90 @@ Détail et motif de rejet pour chacun : `crm/suppression/CLIENTS-NON-PROTEGES.cs
 
 Avant d'envoyer une liste d'appel, **croiser avec ce tableau**. C'est le seul
 garde-fou pour ces neuf-là.
+
+---
+
+## 9. Racheter de la data : le cahier des charges mesuré
+
+### Ce que coûte FullEnrich (vérifié le 1er décembre 2026)
+
+| Opération | Crédits |
+|---|---|
+| `search_people` / `search_companies` | **0** — et la réponse contient `metadata.total`, donc **on dimensionne un vivier gratuitement** |
+| `export_contacts` / `export_companies` | **0,25 par contact** (max 10 000, `offset` disponible) |
+| E-mail professionnel | 1 |
+| E-mail personnel | 3 |
+| **Numéro de mobile** | **10** |
+
+**Débité uniquement en cas de succès** : une recherche infructueuse ne coûte
+rien. Paliers mensuels : 29 $ / 500 crédits · 55 $ / 1 000 · **499 $ / 10 000** ·
+3 500 $ / 100 000. Les crédits se reportent jusqu'à 3 mois.
+
+⚠️ L'`export_contacts` renvoie une **URL de téléchargement** que le connecteur
+interdit d'aller chercher soi-même. Le circuit est donc : export → Brice
+télécharge → il remet le CSV dans la session. Il n'y a pas de raccourci.
+
+⚠️ **Le filtre `current_company_headquarters` laisse passer l'étranger** (un
+dirigeant canadien est remonté en tête d'une recherche « France »). Toujours
+ajouter `person_locations`. L'écart est réel : 1 684 → 1 599 sur l'énergie.
+
+### Le profil qui convertit — mesuré sur `LISTE-A-TECH-SAAS-B2B` (301)
+
+533 contacts importés le 3 novembre 2026 → **20 transactions en novembre, soit
+3,75 %**, et **29 % des 70 transactions du mois**. C'est le modèle à reproduire.
+
+⚠️ La 301 est une **liste statique issue d'un import CSV, sans filtre
+enregistré** : HubSpot ne garde aucun critère et ne dit pas quel outil l'a
+produite. Le profil ci-dessous est reconstitué à partir des fiches elles-mêmes
+(400 des 533).
+
+| Critère | Mesure |
+|---|---|
+| Dirigeant, C-level ou associé | **97 %** |
+| Mots-clés renseignés | **96 %** |
+| Mobile (`+336` / `+337`) | **100 %** |
+| E-mail professionnel | ~95 % |
+
+Familles de mots-clés : logiciel/SaaS/dev/data/IA **45 %** · formation **25 %** ·
+IT/infogérance/cyber/cloud/télécom **24 %** · conseil/transfo digitale **21 %** ·
+RH/recrutement/paie 9,5 % · énergie/RSE 9 % · compta/finance 5 %.
+
+Villes : Paris 29 %, Lyon 6,5 %, puis Montpellier, Grenoble, Strasbourg,
+Toulouse, Bordeaux, Lille, Marseille.
+
+⚠️ **L'effectif n'était pas le moteur.** Seules 117 des 533 fiches ont un
+effectif renseigné ; parmi elles 81 % entre 3 et 50, 2 en solo, 20 au-dessus de
+50. Ce qui a fait la performance, c'est **dirigeant + mots-clés propres +
+mobile direct**, pas la taille.
+
+### Vivier disponible chez FullEnrich
+
+France · 3 à 60 salariés · dirigeant, C-level, fondateur, associé ou directeur ·
+un contact par société :
+
+| Famille | Vivier |
+|---|---|
+| **A — Tech / SaaS / B2B** | **9 752** |
+| **B — Fintech / Finance** (filtré §2.7) | 4 457 |
+| **C — Énergie / environnement** | 3 124 |
+| **D — Alarme / Sécurité** | 1 160 |
+| *(Formation — hors des 4 familles)* | *3 273* |
+
+Codes industrie utilisés, famille par famille, dans `crm/JOURNAL.md`.
+
+⚠️ **Le filtre industrie ne suffit pas.** Sur 10 fiches tirées de la famille
+finance, **2 étaient à écarter** : une société de cession-acquisition
+d'entreprises (M&A, §2.7) et un cluster assurantiel (association, §2.2). Les
+règles §2.1, §2.2, §2.7 et §2.8 doivent être repassées sur l'intitulé de poste,
+le nom de société et la headline **après** l'export.
+
+### Dédoublonnage
+
+`crm/dedup/CRM-DOMAINES.csv` — **31 120 domaines distincts** sur 31 156 sociétés
+du CRM (36 doublons écrasés). À croiser avec tout fichier acheté avant de payer
+l'enrichissement.
+
+⚠️ Le rapprochement par domaine seul rate le motif du §5 (`410-Gone` /
+`410-Gone.fr`) : deux fiches, deux domaines différents, une seule société. 36
+doublons sur 31 156, c'est peu pour une base de cet âge — prévoir une seconde
+passe par nom de société sur le fichier acheté.

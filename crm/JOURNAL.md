@@ -785,3 +785,60 @@ transaction, déjà en séquence ou non).
 **Reste à faire côté Brice** : importer `IMPORT-HUBSPOT-MOTS-CLES-48.csv` dans
 HubSpot. Les 48 mots-clés récupérés n'existent que dans les fichiers livrés —
 le prochain export repartirait de zéro.
+
+---
+
+## Racheter de la data : cadrage et dédoublonnage
+
+**Demande de Brice** : refaire du scrape sur le profil de la `LISTE-A-TECH-SAAS-B2B`,
+au moins 500 contacts nouveaux, sans retomber sur des sociétés déjà en stock,
+puis les ranger en 4 familles sur le modèle des listes A / B / C / D.
+
+### Base de dédoublonnage
+
+`crm/dedup/CRM-DOMAINES.csv` — 31 156 sociétés du CRM avec domaine, 31 120
+domaines distincts après normalisation, 36 doublons écrasés (dont `groupeh4.fr`
+sur 4 fiches, `mobile.club` et `mobiwire.com` sur 3).
+
+Extraction par `query_crm_data`. **`OFFSET` plafonne à 10 000** — il a fallu
+paginer par clé sur `hs_object_id` en trois ancres puis repartir à `OFFSET 0`.
+Complétude vérifiée : aucune société au-delà du dernier id extrait, et 31 156
+ids distincts, au compte exact.
+
+Script : `parse_crm_domaines.py`. Il lit les fichiers de résultats sauvegardés
+sous `tool-results/`, qui est un cache, pas un stockage durable : si ce cache
+est purgé, il faut relancer les 63 requêtes.
+
+### Vivier FullEnrich par famille
+
+France · 3 à 60 salariés · dirigeant / C-level / fondateur / associé / directeur ·
+un contact par société. Mesuré sans consommer un crédit (`metadata.total`).
+
+| Famille | Vivier | Codes industrie |
+|---|---|---|
+| **A — Tech / SaaS / B2B** | **9 752** | Software Development · IT Services and IT Consulting · Information Technology & Services · Technology, Information and Internet · IT System Custom Software Development · Data Infrastructure and Analytics · Business Intelligence Platforms · Computer Networking · Telecommunications · Embedded Software Products |
+| **B — Fintech / Finance** | 4 457 | Financial Services · Accounting · Insurance Agencies and Brokerages · Investment Advice · Insurance — **sans** Banking, Investment Banking, Capital Markets, Venture Capital and Private Equity Principals, Funds and Trusts, Pension Funds (§2.7) |
+| **C — Énergie / environnement** | 3 124 | Services for Renewable Energy · Renewable Energy Power Generation · Renewable Energy Equipment Manufacturing · Solar Electric Power Generation · Renewable Energy Semiconductor Manufacturing · Renewables & Environment · Energy Technology · Utilities · Environmental Services · Electric Power Generation · Wind Electric Power Generation |
+| **D — Alarme / Sécurité** | 1 160 | Security and Investigations · Security Systems Services · Fire Protection · Public Safety · Security Guards and Patrol Services · Data Security Software Products · Computer and Network Security |
+| *(Formation)* | *3 273* | *Professional Training and Coaching · E-Learning Providers · E-learning · Technical and Vocational Training · Education Management* |
+
+Restreindre aux seuls C-level divise le vivier par deux (famille A : 5 298 au
+lieu de 9 752). Le profil de la 301 étant à 97 % dirigeants au sens large —
+gérants, fondateurs, associés compris — le périmètre élargi est le bon.
+
+**La formation n'entre dans aucune des 4 familles** telles que la taxonomie
+FullEnrich les découpe. Or c'est la famille qui convertit le mieux (4,0 %,
+§2bis) et 25 % de la 301. À trancher : cinquième liste, ou fondue dans la A.
+
+### Contrôle du filtre finance
+
+Sur 10 fiches tirées de la famille B, **2 à écarter** : `cau-se.com`
+(cession-acquisition d'entreprises → M&A, §2.7) et French Assurtech (cluster
+assurantiel → association, §2.2). Le filtre industrie ne suffit pas, les règles
+doivent être repassées après export.
+
+### Bloqué
+
+L'`export_contacts` a été refusé par la validation de l'environnement (il
+consomme des crédits). Rien n'a été dépensé. Solde FullEnrich : **500 crédits**
+(il était à 0, il a été rechargé entre-temps).
