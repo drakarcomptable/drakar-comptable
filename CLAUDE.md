@@ -412,3 +412,50 @@ l'enrichissement.
 `410-Gone.fr`) : deux fiches, deux domaines différents, une seule société. 36
 doublons sur 31 156, c'est peu pour une base de cet âge — prévoir une seconde
 passe par nom de société sur le fichier acheté.
+
+### Zeliq MCP — lu le 1er décembre 2026
+
+Adresse du serveur : **`https://mcp.zeliq.com/mcp`**, authentification OAuth.
+S'ajoute dans *Customize > Connectors > + Add > Add custom connector* sur
+claude.ai. **Brice doit le faire lui-même**, c'est dans son compte.
+
+**Le MCP n'est pas facturé, quel que soit le plan, FREE compris.** Ce qui coûte :
+
+| Opération Zeliq | Coût |
+|---|---|
+| `Find new contacts` / `Find new companies` (recherche externe, prospects pas encore dans Zeliq) | **gratuit** |
+| Lecture, mise à jour, notes, tâches, séquences | **gratuit** |
+| **Numéro de téléphone trouvé** | **10 crédits** |
+| E-mail trouvé | 1 crédit sur FREE / STARTER / ESSENTIAL · **0 sur ADVANCED et ENTERPRISE** |
+
+Débité uniquement en cas de succès, comme FullEnrich. Plafond FREE : 100
+prospects enregistrés par mois. La recherche se met en pause au-delà de
+40 requêtes par minute.
+
+**Le sourcing est gratuit chez Zeliq**, alors qu'il coûte 0,25 crédit par
+contact chez FullEnrich. Les prospects trouvés ne contiennent ni e-mail ni
+téléphone : il faut les enregistrer dans Zeliq puis lancer un enrichissement.
+
+⚠️ **Trois outils à verrouiller avant tout usage** (*Customize > Connectors >
+Zeliq > Tool permissions*) :
+- **`Send email`** envoie un vrai e-mail depuis la boîte connectée → **Blocked**.
+- **`Manage sequence contacts`** inscrit en séquence Zeliq et peut déclencher
+  des envois → **Blocked**. Nos séquences sont dans HubSpot, et le mécanisme du
+  §3 repose sur des séquences **sans étape e-mail**.
+- **`Ask Zelia`** peut lancer un enrichissement de lui-même, donc dépenser des
+  crédits → **Blocked**.
+- `Enrich contacts` → **Needs approval**, jamais « Always allow ».
+
+⚠️ **« Instructions, not locks »** — la doc le dit noir sur blanc : l'annonce du
+coût avant un enrichissement est une consigne donnée au client MCP, **pas un
+blocage technique**. Le seul garde-fou réel, ce sont les permissions par outil.
+
+⚠️ **Aucun outil ne supprime de données**, et chaque écriture est journalisée
+côté Zeliq.
+
+⚠️ **Pour HubSpot, Zeliq dit d'utiliser leur intégration native, pas le MCP.**
+À ne pas activer sans vérifier ce qu'elle pousse : une synchro qui remonte des
+contacts dans HubSpot contournerait le dédoublonnage et polluerait le CRM.
+
+⚠️ **Le mail d'annonce Zeliq est adressé à Maël.** Le compte Zeliq et ses
+crédits sont peut-être à son nom — à vérifier avant de compter dessus.
