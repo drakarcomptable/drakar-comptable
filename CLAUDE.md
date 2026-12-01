@@ -457,5 +457,32 @@ côté Zeliq.
 À ne pas activer sans vérifier ce qu'elle pousse : une synchro qui remonte des
 contacts dans HubSpot contournerait le dédoublonnage et polluerait le CRM.
 
-⚠️ **Le mail d'annonce Zeliq est adressé à Maël.** Le compte Zeliq et ses
-crédits sont peut-être à son nom — à vérifier avant de compter dessus.
+⚠️ **Le compte Zeliq est celui de Maël** (`mael@nazar-seo.fr`), organisation
+`Nazar-seo`, id `41b58478-8a46-41d1-a54e-d2f0e3ecb58a`. Plan **STARTER**, qui
+inclut 750 crédits par mois (75 numéros + 750 e-mails).
+
+### Prix du crédit : Zeliq gagne, et c'est tranché
+
+| | Zeliq | FullEnrich |
+|---|---|---|
+| Prix du crédit | **0,037 €** (palier 10 000) | 0,051 € |
+| **Numéro de mobile** (10 crédits) | **0,37 €** | 0,51 € |
+| E-mail (1 crédit sur STARTER) | 0,037 € | 0,051 € |
+| 1 000 numéros | **369 €** | ~470 à 510 € |
+| Expiration des crédits | **aucune** | report 3 mois |
+| Sourcing | **gratuit** | 0,25 crédit par contact |
+
+**Zeliq est ~27 % moins cher par numéro, et ses crédits n'expirent jamais.**
+Zeliq indique lui-même la manœuvre pour un besoin ponctuel : souscrire le
+palier puis résilier aussitôt, les crédits restent acquis sans expiration.
+
+**Décision : sourcer ET enrichir chez Zeliq.** FullEnrich n'a plus d'avantage
+de prix. Son seul atout structurel restant : il enrichit sans rien créer
+nulle part, alors que `enrich_contacts` de Zeliq exige d'avoir d'abord
+enregistré les contacts dans l'espace Zeliq via `save_contacts`.
+
+⚠️ **Conséquence à surveiller** : la synchronisation CRM apparaît comme une
+option de palier supérieur chez Zeliq. Avant tout `save_contacts` en volume,
+vérifier qu'aucune synchro Zeliq → HubSpot n'est active, sinon les prospects
+remonteraient dans le CRM sans passer par le dédoublonnage ni par les règles
+du §2.
