@@ -992,3 +992,46 @@ l'effectif réel. Inutilisable pour le critère « moins de 3 salariés » du §
 remappage se fait à la lecture dans `filtre_sourcing.py` — l'ancien
 `ZELIQ-BRUT-B-FINANCE.csv` devient la famille **C**, `ZELIQ-BRUT-C-ENERGIE.csv`
 la famille **D**, et la sécurité passe en **E**, abandonnée.
+
+### Famille B sourcée, filtres élargis, premier enrichissement lancé
+
+**649 lignes brutes** en formation, les quatre passes épuisées.
+
+⚠️ **Erreur de paramétrage de ma part** : `limit_per_page: 100` avec
+`number_to_return: 50` fait avancer la pagination de 100 mais n'en restitue
+que 50 — **la moitié de chaque page est perdue**. Sur 1 544 contacts
+disponibles, seuls ~770 bruts ont été récupérés. Toujours aligner les deux
+valeurs.
+
+**Trois filtres ajoutés** à partir du bruit mesuré sur la formation :
+- `COACH` — coaching, bien-être, trading academy, closing, setting,
+  préparation mentale, PNL, sophrologie, hypnose, mastermind, infopreneur.
+  C'est exactement ce que Brice refuse.
+- `PUBLIC2` — composantes universitaires : COMUE, IUT, IAE, UFR, STAPS, CNAM,
+  CPGE, groupe scolaire, campus des métiers, CHU, CESU.
+- `EDTECH` — **réaffectation, pas exclusion.** Les ~65 éditeurs de logiciels
+  pour la formation (Didask, Edflex, Beedeez, Unow, GlobalExam, TestWe,
+  Schoolmouv, Lalilo…) basculent de B vers **A** : ce sont des boîtes tech.
+
+**État après filtrage, sur 2 748 lignes brutes cumulées :**
+
+| Famille | Nets |
+|---|---|
+| **A — Tech / SaaS** | **537** |
+| **B — Formation** | **388** |
+| C — Finance | 145 |
+| D — Énergie, BTP | 144 |
+| **Total** | **1 214** |
+
+Dont 881 C-level. 95 fiches portent une alerte à arbitrer.
+
+**409 contacts de la famille A enregistrés dans Zeliq** (`ZELIQ-IDS-A.csv`).
+Aucun plafond de prospects sur le plan STARTER, contrairement au FREE.
+
+⚠️ **Ne pas se fier au domaine que Zeliq déduit tout seul** du nom de société :
+`catalog` → `biomemory.com`, `integral` → `integral.de`, `ascend` →
+`ascendleadership.org`. Le domaine de notre CSV fait foi pour le dédoublonnage.
+
+**Lot 1 d'enrichissement lancé** : 100 contacts famille A, mode ADVANCED
+(e-mail + téléphone), `enrichment_id` `0a0327f7-0ba6-48f8-800f-209a6fe1b67d`,
+estimation Zeliq **1 000 crédits**. Solde avant : 10 771.

@@ -33,6 +33,30 @@ ECOLE_FORT=re.compile(r'(?<![a-z])(edhec|\bhec\b|essec|escp|neoma|skema|audencia
 # Mots courants qui sont AUSSI des noms d'ecole : exigent un marqueur etudiant.
 ECOLE_FAIBLE=re.compile(r'(?<![a-z])(telecom|centrale|dauphine|campus|vinci|mines|\bece\b|\bpsb\b|\btbs\b|\butt\b|\biae\b|\besc\b)')
 ETUDIANT=re.compile(r'(?<![a-z])(junior|\betude|\bprojet|\bclub\b|association|\basso\b|\bbde\b|\bbds\b|student|union|alumni|ventures|forum|gala|joute|incubateur)')
+
+# §2.8 elargi : coaching, bien-etre, trading, closing, preparation mentale.
+# Mesure sur la famille B : ~40 fiches sur 649. C'est le bruit que Brice
+# refuse explicitement — « les coachs de vie, c'est souvent de la merde ».
+COACH=re.compile(r"(?<![a-z])(coaching|\bcoach\b|\bcoachs\b|preparation mentale|mental formation|"
+                 r"developpement personnel|\bpnl\b|sophro|hypnose|kinesio|naturopath|\byoga\b|"
+                 r"massage|minceur|bien-?etre|matrescence|trading academy|\bclosing\b|\bsetting\b|"
+                 r"mastermind|neurobusiness|infopreneur|personal brand|liberte digitale)")
+# §2.2 elargi : composantes universitaires et enseignement public.
+PUBLIC2=re.compile(r"(?<![a-z])(\bcomue\b|\biut\b|\biae\b|\bufr\b|\bstaps\b|groupe scolaire|"
+                   r"campus des metiers|\bcpge\b|\bcnam\b|education nationale|\bchu\b|\bcesu\b)")
+# Edtech : editeurs de logiciels pour la formation. Pas du bruit — ils relevent
+# de la famille A. Reperes au sourcing du 01/12, liste a completer.
+EDTECH={'didask','edflex','beedeez','sparted','unow','compani','theia','skillsday','decimale solution',
+ 'xperteam digital learning','weup learning','learnylib group','adlearnmedia innovation','alphorm',
+ 'mentorshow','school online university','testwe','evaluo','globalexam','icpf','lalilo','schoolmouv',
+ 'nomad education','digischool group','maskott','edumedia sciences','kajou','plume','edumiam','studyo',
+ 'pyxiscience','masteur','cartesia education','vipi.education','mathflow ai','autrice','blent.ai',
+ 'certif-ia',"adopt'ia",'brain','speedernet','simango','uptale - immersive learning','metiers360',
+ 'stratx simulations','7-shapes','fasterclass','bahy - solutions ecoles & formateurs','olecio','synakene',
+ 'flowbow','jubiliz','reenbow','editinfo','digital skills factory','goya360','edhen','hihilulu',
+ 'lingua attack','invivox','sante academie','pollen','comete','gloria','english academy','openenglish',
+ 'youenglish','be | beyond education','excellence (yc w25)','aimigo (ex gymglish)'}
+
 # enseignement public : hors cible (§2.2 secteur public)
 PUBLIC=re.compile(r'(?<![a-z])(lycee|college\b|eplefpa|\bgreta\b|rectorat|academie de|education nationale|universite\b|\bcfa \b|ecole publique)')
 # §2.7 finance à écarter
@@ -53,8 +77,11 @@ def motif(r):
         return 'junior-entreprise ou asso etudiante (§2.2)'
     if ECOLE_FORT.search(soc): return 'structure liee a une ecole (§2.2)'
     if ECOLE_FAIBLE.search(soc) and ETUDIANT.search(soc): return 'junior-entreprise ou asso etudiante (§2.2)'
-    if PUBLIC.search(soc): return 'enseignement public (§2.2)'
+    if PUBLIC.search(soc) or PUBLIC2.search(soc): return 'enseignement public (§2.2)'
+    if COACH.search(soc) or COACH.search(nk(r['titre'])): return 'coaching / bien-etre / closing (§2.8)'
     if soc.strip() in CONC_NOM: return 'concurrent SEO identifie (§2.1)'
+    if nk(r['societe']).strip() in EDTECH:
+        r['famille']='A'; r['_alerte']='edtech reaffecte de B vers A'
     emp=empreinte(r)
     if CONC.search(emp) and not CONC_OK.search(emp): return 'concurrent (§2.1)'
     if fam=='B' and FIN.search(soc): return 'finance ecartee (§2.7)'
