@@ -13,11 +13,18 @@ PROTEGES={'framesdealer.com','energyway.fr','eventtia.com','ideta.io','kairntech
 HEBERG={'wixsite.com','google.com','linkedin.com','wordpress.com','squarespace.com','sites.google.com','blogspot.com'}
 
 # §2.1 concurrents — avec les faux positifs déjà tranchés
-CONC=re.compile(r'(?<![a-z])(agence|marketing|communication|publicite|\bseo\b|referencement|growth|webdesign|community manag|content marketing|web ?agency|digital agency)')
+CONC=re.compile(r'(?<![a-z])(agence|\bagency\b|marketing|communication|publicite|\bseo\b|seo-|-seo|referencement|growth|webdesign|community manag|content marketing|netlinking|\bsea\b|google ads|adwords|social ads|lead ?gen|influenceur|influencer|\bbrand strategy\b|web ?agency|digital agency)')
 CONC_OK=re.compile(r'(agence immobilier|agencement|agence d.emploi|agence interim|agence de voyage|georeferencement|referencement fournisseur)')
 # concurrents nommement identifies : le nom seul ne les trahit pas (§2.1)
-CONC_NOM={'empirik','semjuice','omniarank','webloom','acseo','agence norry'}
+# Concurrents SEO/web averes dont le nom seul ne dit rien. Liste en dur, a
+# completer : seule la lecture du site les attrape de facon fiable.
+CONC_NOM={'empirik','semjuice','omniarank','webloom','acseo','agence norry',
+          'abaseo','rankwell','linkfluencer.io','linkfluencer'}
 # noms ambigus : web/digital/media/studio — a arbitrer sur le site, pas a exclure seul
+# Signales comme agences par le sourcing mais sans certitude : on alerte, on n'ecarte pas.
+ARBITRER={'target web','edilead','oka media','kaizzen','la fabrique du net',
+          'netdev - les kings du web','i-media','matchbox paris','virtual creation',
+          'wagmi studio','junr.studio','beaucoup.studio','elias.studio','cosmic shelter','locomotive'}
 AMBIG=re.compile(r'(?<![a-z])(web|digital|brand|media|studio|creative|acquisition|netlinking|social media)')
 # §2.2 hors cible : organismes, assos, junior-entreprises, public, ESN, réseautage
 ORG=re.compile(r'(?<![a-z])(association|\basso\b|federation|syndicat|\bcci\b|chambre de commerce|ordre des|club\b|cercle\b|forum\b|cluster|comite\b|fondation|foundation|fonds de garantie|mission locale|prefecture|metropole|collectivite|communaute de communes|direction des|ministere|autorite de|agence locale|agence regionale|agence bretonne|agence rhone-alpes|\balec\b|alec[0-9]|conservatoire|parc naturel|\bcpie\b|\bcaue\b|\bepcc\b|usines municipales|territoire d.energie|observatory|observatoire|junior|incubateur|french tech|reseau entreprendre|medef|cpme|\bcjd\b|centre des jeunes dirigeants|reseau ingenieur|pole de competitivite|\bpole \b|cooperative de transition)')
@@ -34,6 +41,10 @@ FIN=re.compile(r'(?<![a-z])(banque|\bbank\b|capital\b|private equity|venture|clu
 INDEP=re.compile(r'(?<![a-z])(freelance|independant|auto-entrepreneur|praticien|therapeute|naturopathe|sophrologue|coach de vie|coach sportif|formateur independant|hypnose|sophrologie|naturopathie)')
 
 def soc_of(r): return nk(r['societe'])
+def empreinte(r):
+    # Le nom de societe ment : webloom -> slug « webloom-seo-sea », blackswan
+    # technology -> domaine « agence-blackswan.com ». Chercher dans les trois.
+    return nk(r['societe'])+' '+nk(r.get('societe_linkedin',''))+' '+nk(r.get('domaine',''))
 def motif(r):
     soc=nk(r['societe']); tit=nk(r['titre']); fam=r['famille']
     if ORG.search(soc): return 'organisme / association / junior-entreprise (§2.2)'
@@ -44,7 +55,8 @@ def motif(r):
     if ECOLE_FAIBLE.search(soc) and ETUDIANT.search(soc): return 'junior-entreprise ou asso etudiante (§2.2)'
     if PUBLIC.search(soc): return 'enseignement public (§2.2)'
     if soc.strip() in CONC_NOM: return 'concurrent SEO identifie (§2.1)'
-    if CONC.search(soc) and not CONC_OK.search(soc): return 'concurrent (§2.1)'
+    emp=empreinte(r)
+    if CONC.search(emp) and not CONC_OK.search(emp): return 'concurrent (§2.1)'
     if fam=='B' and FIN.search(soc): return 'finance ecartee (§2.7)'
     if INDEP.search(tit) or INDEP.search(soc): return 'independant / bien-etre (§2.8)'
     pn=nk(r['prenom']+' '+r['nom']).strip()
@@ -52,9 +64,18 @@ def motif(r):
     return None
 
 rows=[]
-for f,fam in [('crm/sourcing/ZELIQ-BRUT-A-TECH.csv','A'),('crm/sourcing/ZELIQ-BRUT-B-FINANCE.csv','B'),
-              ('crm/sourcing/ZELIQ-BRUT-C-ENERGIE.csv','C'),('crm/sourcing/ZELIQ-BRUT-D-SECURITE.csv','D')]:
-    if os.path.exists(f): rows += list(csv.DictReader(open(f,encoding='utf-8-sig')))
+# Nomenclature arretee le 01/12 : A tech · B formation · C finance · D energie-BTP.
+# Les fichiers bruts portent l'ancien etiquetage, on remappe a la lecture.
+SOURCES=[('crm/sourcing/ZELIQ-BRUT-A-TECH.csv','A'),
+         ('crm/sourcing/ZELIQ-BRUT-A2-TECH-CLEVEL.csv','A'),
+         ('crm/sourcing/ZELIQ-BRUT-B-FORMATION.csv','B'),
+         ('crm/sourcing/ZELIQ-BRUT-B-FINANCE.csv','C'),
+         ('crm/sourcing/ZELIQ-BRUT-C-ENERGIE.csv','D'),
+         ('crm/sourcing/ZELIQ-BRUT-D-SECURITE.csv','E')]
+for f,fam in SOURCES:
+    if not os.path.exists(f): continue
+    for r in csv.DictReader(open(f,encoding='utf-8-sig')):
+        r['famille']=fam; rows.append(r)
 print('lignes brutes          %4d'%len(rows))
 
 stat=collections.Counter(); garde=[]; ecarte=[]
@@ -64,8 +85,8 @@ for r in rows:
     if not d: r['_motif']='domaine manquant'; stat['domaine manquant']+=1; ecarte.append(r); continue
     if d in PROTEGES: r['_motif']='CLIENT protege §8 — ne jamais prospecter'; stat['CLIENT §8']+=1; ecarte.append(r); continue
     if d in HEBERG: r['_motif']='domaine mutualise, dedup aveugle'; stat['domaine mutualise']+=1; ecarte.append(r); continue
-    if r['famille']=='D' and 'industrie:security' not in r.get('taille',''):
-        r['_motif']='famille D : route search_text, bruit (a re-sourcer par industrie)'; stat['D route search_text']+=1; ecarte.append(r); continue
+    if r['famille']=='E':
+        r['_motif']='famille securite abandonnee (428 contacts, trop peu)'; stat['securite abandonnee']+=1; ecarte.append(r); continue
     if d in vus: r['_motif']='doublon interne'; stat['doublon interne']+=1; ecarte.append(r); continue
     vus.add(d)
     if d in CRM: r['_motif']='deja dans le CRM'; stat['deja dans le CRM']+=1; ecarte.append(r); continue
@@ -74,7 +95,8 @@ for r in rows:
     r['_motif']=''
     al=[]
     if nk(r['pays'])!='fr': al.append('personne hors France (%s)'%r['pays'])
-    if AMBIG.search(soc_of(r)): al.append('nom evoquant une agence web : verifier le site (§2.1)')
+    if AMBIG.search(empreinte(r)): al.append('evoque une agence web ou un studio : verifier le site (§2.1)')
+    if nk(r['societe']).strip() in ARBITRER: al.append('signale comme agence par le sourcing : a trancher (§2.1)')
     r['_alerte']=' ; '.join(al)
     garde.append(r)
 

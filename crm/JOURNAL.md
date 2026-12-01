@@ -963,3 +963,32 @@ en A et ~1 100 en B.
 442,80 €/mois, prochaine facture le 1er janvier 2027. Les crédits restent
 acquis sans expiration. **Ne pas résilier** la ligne « Starter » à 70,80 €/mois
 (prochaine facture le 26 décembre), c'est le plan de base. Rappel programmé.
+
+### Sourcing C-level du 01/12 — famille A
+
+753 lignes brutes sorties en C-level strict sur la famille A (vivier annoncé
+**6 414** avec la restriction c-level, contre 12 635 tous niveaux — la
+restriction coupe le vivier de moitié). 17 pages sur 65.
+
+Cumulé avec le premier passage : **2 099 lignes brutes**, **780 contacts nets**
+— A 491, C finance 145, D énergie 144, B formation en cours.
+
+**Le filtre concurrents a été renforcé.** Le sourcing a remonté ~35 agences SEO
+ou web en famille A, et le nom de société ne les trahit pas : `webloom` a pour
+slug LinkedIn *webloom-seo-sea*, `blackswan technology` pour domaine
+*agence-blackswan.com*, `luneos` pour slug *agence-luneos*. Le filtre cherche
+désormais dans **le nom, le slug LinkedIn et le domaine** réunis, et couvre
+aussi netlinking, SEA, Google Ads, lead gen, influence, brand strategy.
+Résultat du test : 10 agences sur 19 attrapées automatiquement. Les 9 autres
+(`semjuice`, `abaseo`, `target web`, `edilead`, `oka media`, `kaizzen`,
+`i-media`, `netdev`, `la fabrique du net`) n'ont rien d'exploitable dans leur
+nom — les cas certains sont en dur, les autres passent en alerte.
+**Seule la lecture du site tranche de façon fiable.**
+
+⚠️ **`nb_employes` vaut toujours la borne haute du bucket** (50 ou 200), jamais
+l'effectif réel. Inutilisable pour le critère « moins de 3 salariés » du §2.8.
+
+⚠️ **Nomenclature** : les fichiers bruts portent l'ancien étiquetage. Le
+remappage se fait à la lecture dans `filtre_sourcing.py` — l'ancien
+`ZELIQ-BRUT-B-FINANCE.csv` devient la famille **C**, `ZELIQ-BRUT-C-ENERGIE.csv`
+la famille **D**, et la sécurité passe en **E**, abandonnée.
