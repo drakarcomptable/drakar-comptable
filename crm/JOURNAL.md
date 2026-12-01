@@ -934,3 +934,32 @@ ambiguïté suffisent seuls. Contrôle passé : les 10 associations étudiantes
 connues sont bien écartées, les 4 faux positifs bien gardés.
 
 Après correction : **606 contacts nets** — A 287, B 139, C 144, D 36.
+
+### Lancement du scrape du 1er décembre
+
+**Objectif fixé par Brice : 700 numéros** — 450 en famille A (tech/SaaS) et
+250 en famille B (formation). Familles C et D non concernées pour ce lot.
+Cibles : **C-level uniquement** cette fois, e-mail **et** téléphone.
+
+Crédits Zeliq au lancement : **10 771** (pack 10 000 souscrit le 01/12 à
+442,80 € TTC/mois via Stripe, plus le solde de 771).
+
+| | Crédits |
+|---|---|
+| 700 numéros × 10 | 7 000 |
+| ~840 e-mails × 1 | ~840 |
+| **Estimé** | **~7 840** |
+| Pire cas (930 contacts rendant les deux) | 10 230 |
+
+Ça tient, mais le pire cas ne laisse que 541 crédits de marge :
+**enrichir par lots de 100**, mesurer le taux de réussite réel sur le premier
+lot, ajuster ensuite.
+
+Pour obtenir 700 numéros il faut en soumettre ~930 (taux de réussite ~75 %), et
+le filtrage mange ~55 % du brut. D'où le besoin de sourcer ~700 lignes brutes
+en A et ~1 100 en B.
+
+⚠️ **À résilier** : la ligne Stripe « Credit subscription (×10000) » à
+442,80 €/mois, prochaine facture le 1er janvier 2027. Les crédits restent
+acquis sans expiration. **Ne pas résilier** la ligne « Starter » à 70,80 €/mois
+(prochaine facture le 26 décembre), c'est le plan de base. Rappel programmé.

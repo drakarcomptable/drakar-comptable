@@ -69,7 +69,11 @@ chantier avance, modifier ce fichier et committer.
    d'environnement ou les secrets réseau de l'environnement.
 4. **Ne jamais utiliser l'import « Liste de désinscription » de HubSpot** :
    l'opération est irréversible, même pour le propriétaire du compte.
-5. **FullEnrich** : n'enrichir que `contact.phones`.
+5. **Enrichissement** : chez **FullEnrich**, n'enrichir que `contact.phones`.
+   Chez **Zeliq**, prendre **e-mail + téléphone** (`enrichment_type: ADVANCED`)
+   — tranché par Brice le 01/12. La règle « téléphone seul » datait de
+   FullEnrich, où l'e-mail coûtait 0,051 € ; chez Zeliq il est à 0,037 € et
+   ouvre le cold email en plus de l'appel.
 6. Cible de prospection : dirigeants / C-level, sociétés d'environ 3 à 60
    salariés.
 7. **Finance — à écarter** : banque d'affaires, conseil en fusion-acquisition
