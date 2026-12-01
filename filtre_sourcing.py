@@ -1,0 +1,81 @@
+import csv,re,unicodedata,os,sys,collections
+def nk(s): return unicodedata.normalize('NFD',(s or '').lower()).encode('ascii','ignore').decode()
+def norm_dom(d):
+    d=(d or '').strip().lower()
+    d=re.sub(r'^https?://','',d); d=re.sub(r'^www\.','',d); d=d.split('/')[0]
+    return d
+
+CRM={norm_dom(r['domain_normalise']) for r in csv.DictReader(open('crm/dedup/CRM-DOMAINES.csv',encoding='utf-8-sig'))}
+
+# §2.1 concurrents — avec les faux positifs déjà tranchés
+CONC=re.compile(r'(?<![a-z])(agence|marketing|communication|publicite|\bseo\b|referencement|growth|webdesign|community manag|content marketing|web ?agency|digital agency)')
+CONC_OK=re.compile(r'(agence immobilier|agencement|agence d.emploi|agence interim|agence de voyage|georeferencement|referencement fournisseur)')
+# concurrents nommement identifies : le nom seul ne les trahit pas (§2.1)
+CONC_NOM={'empirik','semjuice','omniarank','webloom','acseo','agence norry'}
+# noms ambigus : web/digital/media/studio — a arbitrer sur le site, pas a exclure seul
+AMBIG=re.compile(r'(?<![a-z])(web|digital|brand|media|studio|creative|acquisition|netlinking|social media)')
+# §2.2 hors cible : organismes, assos, junior-entreprises, public, ESN, réseautage
+ORG=re.compile(r'(?<![a-z])(association|federation|syndicat|\bcci\b|chambre de commerce|ordre des|club\b|forum\b|cluster|comite\b|fondation|foundation|fonds de garantie|mission locale|prefecture|metropole|collectivite|direction des|agence rhone-alpes|junior|junior-entreprise|incubateur|french tech|reseau entreprendre|medef|cpme)')
+ECOLE=re.compile(r'(?<![a-z])(edhec|\bhec\b|essec|sciences po|centrale|centralesupelec|telecom|epita|efrei|isep|ieseg|audencia|emlyon|eslsca|dauphine|ensae|\bece\b|\bpsb\b|\btbs\b|\besc\b|mines |universite|ecole|etudiant|campus|\butt\b|\biae\b|\bx-|binet)')
+# §2.7 finance à écarter
+FIN=re.compile(r'(?<![a-z])(banque|\bbank\b|capital\b|private equity|venture|club deal|family office|\bm&a\b|fusion-acquisition|corporate finance|investment|asset manag|gestion de fonds|avocat|\blaw\b|cabinet d.avocats)')
+# §2.8 indépendants / bien-être
+INDEP=re.compile(r'(?<![a-z])(freelance|independant|auto-entrepreneur|praticien|therapeute|naturopathe|sophrologue|coach de vie|coach sportif|formateur independant|hypnose|sophrologie|naturopathie)')
+
+def soc_of(r): return nk(r['societe'])
+def motif(r):
+    soc=nk(r['societe']); tit=nk(r['titre']); fam=r['famille']
+    if ORG.search(soc): return 'organisme / association / junior-entreprise (§2.2)'
+    if ECOLE.search(soc): return 'ecole ou structure etudiante (§2.2)'
+    if soc.strip() in CONC_NOM: return 'concurrent SEO identifie (§2.1)'
+    if CONC.search(soc) and not CONC_OK.search(soc): return 'concurrent (§2.1)'
+    if fam=='B' and FIN.search(soc): return 'finance ecartee (§2.7)'
+    if INDEP.search(tit) or INDEP.search(soc): return 'independant / bien-etre (§2.8)'
+    pn=nk(r['prenom']+' '+r['nom']).strip()
+    if pn and soc and (pn==soc or (nk(r['nom']) and nk(r['nom'])==soc)): return 'societe au nom de la personne (§2.8)'
+    return None
+
+rows=[]
+for f,fam in [('crm/sourcing/ZELIQ-BRUT-A-TECH.csv','A'),('crm/sourcing/ZELIQ-BRUT-B-FINANCE.csv','B')]:
+    if os.path.exists(f): rows += list(csv.DictReader(open(f,encoding='utf-8-sig')))
+print('lignes brutes          %4d'%len(rows))
+
+stat=collections.Counter(); garde=[]; ecarte=[]
+vus=set()
+for r in rows:
+    d=norm_dom(r['domaine'])
+    if not d: r['_motif']='domaine manquant'; stat['domaine manquant']+=1; ecarte.append(r); continue
+    if d in vus: r['_motif']='doublon interne'; stat['doublon interne']+=1; ecarte.append(r); continue
+    vus.add(d)
+    if d in CRM: r['_motif']='deja dans le CRM'; stat['deja dans le CRM']+=1; ecarte.append(r); continue
+    m=motif(r)
+    if m: r['_motif']=m; stat[m]+=1; ecarte.append(r); continue
+    r['_motif']=''
+    al=[]
+    if nk(r['pays'])!='fr': al.append('personne hors France (%s)'%r['pays'])
+    if AMBIG.search(soc_of(r)): al.append('nom evoquant une agence web : verifier le site (§2.1)')
+    r['_alerte']=' ; '.join(al)
+    garde.append(r)
+
+print()
+for k,v in stat.most_common(): print('  ecarte : %-45s %4d'%(k,v))
+print()
+print('NETS A PROSPECTER      %4d'%len(garde))
+print('  dont famille A       %4d'%sum(1 for r in garde if r['famille']=='A'))
+print('  dont famille B       %4d'%sum(1 for r in garde if r['famille']=='B'))
+print('  a verifier (alerte)  %4d'%sum(1 for r in garde if r.get('_alerte')))
+print()
+lv=collections.Counter(r['job_title_levels'] for r in garde)
+print('niveaux :', ', '.join('%s %d'%(k or '(vide)',v) for k,v in lv.most_common()))
+
+COLS=['famille','_alerte','prenom','nom','titre','job_title_levels','societe','domaine','ville','pays','industrie','nb_employes','linkedin_url','societe_linkedin','external_id']
+os.makedirs('crm/sourcing',exist_ok=True)
+for fam in ['A','B']:
+    g=[r for r in garde if r['famille']==fam]
+    fn='crm/sourcing/NET-%s-%d.csv'%(fam,len(g))
+    with open(fn,'w',newline='',encoding='utf-8-sig') as fh:
+        w=csv.DictWriter(fh,fieldnames=COLS,extrasaction='ignore'); w.writeheader(); w.writerows(g)
+    print(fn)
+with open('crm/sourcing/ECARTES-AB-%d.csv'%len(ecarte),'w',newline='',encoding='utf-8-sig') as fh:
+    w=csv.DictWriter(fh,fieldnames=['_motif']+COLS,extrasaction='ignore'); w.writeheader(); w.writerows(ecarte)
+print('crm/sourcing/ECARTES-AB-%d.csv'%len(ecarte))

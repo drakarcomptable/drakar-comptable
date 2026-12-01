@@ -842,3 +842,40 @@ doivent être repassées après export.
 L'`export_contacts` a été refusé par la validation de l'environnement (il
 consomme des crédits). Rien n'a été dépensé. Solde FullEnrich : **500 crédits**
 (il était à 0, il a été rechargé entre-temps).
+
+### Sourcing Zeliq — familles A et B
+
+Sourcing gratuit via `search_new_contacts` (France, 11-50 salariés, décideurs,
+une société par contact). **899 lignes brutes** : 625 en A (tech/SaaS, vivier
+annoncé 12 635), 274 en B (finance, vivier 4 758).
+
+Filtrage par `filtre_sourcing.py` : dédoublonnage contre les 31 120 domaines du
+CRM, puis règles §2.1, §2.2, §2.7, §2.8 sur le nom de société et l'intitulé de
+poste.
+
+| | |
+|---|---|
+| **Déjà dans le CRM** | **375 (42 %)** |
+| Domaine manquant, donc non dédoublonnable | 58 |
+| Organisme, association, junior-entreprise (§2.2) | 16 |
+| École ou structure étudiante (§2.2) | 13 |
+| Finance écartée (§2.7) | 6 |
+| Concurrent (§2.1) | 6 |
+| Indépendant (§2.8) | 2 |
+| **Nets à prospecter** | **423** — 284 en A, 139 en B |
+
+**Le taux de recouvrement avec le CRM est de 42 %.** Pour 100 contacts sourcés,
+47 sont exploitables. Pour 500 nets il faut en sourcer ~1 060.
+
+⚠️ **Trois concurrents SEO ont franchi le filtre par nom** : `empirik`,
+`semjuice`, `omniarank`. Aucun ne contient « agence », « seo » comme mot ni
+« référencement ». Ils ont été ajoutés en dur à la liste `CONC_NOM` du script,
+mais c'est un rustine : **seul l'enrichissement des mots-clés par lecture du
+site attrape ce cas**, comme pour Nocta.
+
+16 fiches portent une alerte : 11 personnes hors France (société française,
+personne à l'étranger) et 5 noms évoquant une agence web — à arbitrer sur le
+site, pas à écarter sur le nom seul.
+
+**Les 58 lignes sans domaine sont perdues pour le dédoublonnage** : on ne peut
+pas savoir si elles sont déjà au CRM. Elles sont dans le fichier des écartés.
