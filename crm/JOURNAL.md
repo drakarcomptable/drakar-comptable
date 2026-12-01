@@ -879,3 +879,33 @@ site, pas à écarter sur le nom seul.
 
 **Les 58 lignes sans domaine sont perdues pour le dédoublonnage** : on ne peut
 pas savoir si elles sont déjà au CRM. Elles sont dans le fichier des écartés.
+
+### Sourcing Zeliq — familles C et D, et filtrage des quatre
+
+1 346 lignes brutes au total (A 625, B 274, C 272, D 175). Après filtrage :
+**604 contacts nets** — A 284, B 139, C 145, D 36.
+
+| Écarté | |
+|---|---|
+| Déjà dans le CRM | 456 |
+| Domaine manquant | 113 |
+| Famille D, route `search_text` (bruit) | 99 |
+| Organisme, association, junior-entreprise (§2.2) | 38 |
+| École ou structure étudiante (§2.2) | 14 |
+| Finance écartée (§2.7) | 6 |
+| Concurrent (§2.1) | 7 |
+| Société au nom de la personne (§2.8) | 4 |
+| Domaine mutualisé | 3 |
+| **Client protégé §8** | **1 — Publidata** |
+| Indépendant (§2.8) | 1 |
+
+**Publidata est remonté dans le sourcing énergie** (`publidata.io`, Guillaume
+Juvenet, CTO). Il a bien été attrapé par le dédoublonnage CRM, mais un filet
+de sécurité en dur sur les neuf domaines du §8 a été ajouté au script : ces
+sociétés ne doivent jamais ressortir, quel que soit l'état du CRM.
+
+La famille C est chargée à ~10 % d'agences locales de l'énergie, de syndicats
+mixtes, de conservatoires et de CPIE — tous publics ou associatifs, donc §2.2.
+Les motifs d'exclusion du §2.1 n'y ont trouvé aucun vrai concurrent : les
+« agences » y sont toutes des agences locales de l'énergie, faux positif déjà
+arbitré.

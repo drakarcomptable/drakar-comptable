@@ -486,3 +486,49 @@ option de palier supérieur chez Zeliq. Avant tout `save_contacts` en volume,
 vérifier qu'aucune synchro Zeliq → HubSpot n'est active, sinon les prospects
 remonteraient dans le CRM sans passer par le dédoublonnage ni par les règles
 du §2.
+
+### Zeliq — pièges et TAM mesuré le 1er décembre 2026
+
+⚠️ **La liste d'industries documentée dans `search_new_contacts` est
+incomplète, pas restrictive.** Le back-end accepte des valeurs absentes de
+l'énumération : `security and investigations`, `security systems services`,
+`civil engineering`, `building construction`, `specialty trade contractors`,
+`renewable energy power generation`, `services for renewable energy`,
+`solar electric power generation`. Ne jamais conclure qu'un secteur est
+inaccessible parce qu'il manque dans la doc — **tester la valeur**.
+
+⚠️ **La route `search_text` n'est pas une méthode de ciblage.** Testée sur la
+sécurité physique : `sécurité incendie` renvoie 347 résultats mais matche le
+token *securite* seul — page 2 quasi entièrement du gardiennage, plus
+`incendie films` (production audiovisuelle) et `heli securite` (compagnie
+d'hélicoptères). Les cinq autres textes donnent 26 résultats cumulés. Passer
+par l'industrie, toujours.
+
+⚠️ **Le filtre pays porte sur la société, pas sur la personne** — même piège
+qu'avec `current_company_headquarters` chez FullEnrich. 16 lignes sur 175 en
+famille D avaient une personne hors de France (Tunisie, Côte d'Ivoire,
+Sénégal…). Vérifier la colonne `pays` après coup.
+
+⚠️ **Domaines mutualisés** : `wixsite.com`, `google.com`, `linkedin.com`
+apparaissent comme domaine de société sur certaines fiches. Le dédoublonnage
+par domaine y est aveugle — les écarter.
+
+### TAM Zeliq — France, décideurs, par tranche d'effectif
+
+| Famille | 11-50 | 51-200 | Total |
+|---|---|---|---|
+| **A — Tech / SaaS / IT / cyber / data / IA** | 12 635 | 9 828 | **22 463** |
+| **B — Finance / compta / assurance** | 4 758 | 4 582 | **9 340** |
+| **C — Énergie, environnement, construction, BTP** | 9 140 | 6 325 | **15 465** |
+| **D — Sécurité physique** | 428 | n.m. | **428** |
+| | | | **~47 700** |
+
+**Entonnoir mesuré sur 1 346 lignes brutes** : 34 % déjà dans le CRM, 11 % sans
+domaine exploitable, 5 % écartés par les règles → **45 % de nets**. Puis le
+taux de réussite à l'enrichissement (70 à 80 %) → **~35 % du brut finit
+appelable**.
+
+**Soit ~16 000 à 17 000 contacts appelables encore disponibles.**
+
+⚠️ **La famille D est le maillon faible** : 428 contacts seulement sur
+11-50. À elle seule elle ne tient pas un rythme mensuel.
