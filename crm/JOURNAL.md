@@ -1035,3 +1035,46 @@ Aucun plafond de prospects sur le plan STARTER, contrairement au FREE.
 **Lot 1 d'enrichissement lancé** : 100 contacts famille A, mode ADVANCED
 (e-mail + téléphone), `enrichment_id` `0a0327f7-0ba6-48f8-800f-209a6fe1b67d`,
 estimation Zeliq **1 000 crédits**. Solde avant : 10 771.
+
+### Télécom et infogérance ajoutés à la famille A
+
+658 lignes de plus. **Quatre codes industrie absents de la documentation Zeliq
+mais acceptés par le back-end** : `telecommunications` (261 fiches),
+`information technology & services` (383), `computer networking` (4),
+`blockchain services` (10). Vivier : 746 en 11-50 (épuisé) et 413 en 51-200
+(entamé sur 137).
+
+C'était le seul écart identifié avec le profil de la liste 301, où
+l'IT / infogérance / cloud / télécom pesait 24 % des mots-clés.
+
+**Trois filtres ajoutés** à partir de ce lot :
+- **ESN / régie / staffing** (§2.2) — `esn`, régie informatique, portage
+  salarial, staffing, plus une liste de sociétés auto-déclarées (Ceoris se
+  présente littéralement comme « l'ESN lyonnaise », Easylink a pour slug
+  `esn-easylink`). 9 écartées.
+- **Faux noms de personne** (§5) — « Satoshi Nakamoto » chez Ternoa, « France
+  Telecom » en prénom+nom, « Ano Nyme », « Jules Dupond ». 7 écartées. Deux
+  sociétés concentrent des faux comptes en série, `saloon` (6) et `granit` (4),
+  sans domaine : elles ne rendraient rien à l'enrichissement.
+- **Groupes hors calibre PME** (§2.9) — Orange et ses filiales, SFR, Oppo,
+  Honor, Alcatel, Netgem, Telehouse, Axians, Eutelsat, Apave. **Signalés, pas
+  écartés**, conformément à la règle.
+
+La liste des domaines mutualisés est passée de 7 à 33 entrées : `koesio.com`
+portait deux sociétés différentes, `maniacpanda.com` est un domaine parking,
+`tylebongdakeonhacai.com` un site de paris sportifs vietnamien détourné.
+
+**État après filtrage, sur 3 406 lignes brutes cumulées :**
+
+| Famille | Nets |
+|---|---|
+| **A — Tech, SaaS, cyber, IA, télécom, infogérance** | **854** |
+| **B — Formation** | **382** |
+| C — Finance (hors périmètre de ce lot) | 145 |
+| D — Énergie, BTP (hors périmètre) | 144 |
+
+1 192 contacts sont C-level. 152 portent une alerte à arbitrer.
+
+**Taux de réussite mesuré sur le lot 1 (100 contacts)** : 78 % de numéros
+(73 français, 5 étrangers), 88 % d'e-mails, **868 crédits**, soit **0,32 € le
+contact complet**. Meilleur que les 75 % supposés.

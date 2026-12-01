@@ -10,7 +10,11 @@ CRM={norm_dom(r['domain_normalise']) for r in csv.DictReader(open('crm/dedup/CRM
 PROTEGES={'framesdealer.com','energyway.fr','eventtia.com','ideta.io','kairntech.com',
           'publidata.io','skyted.io','spinalcom.com','ubigreen.com'}
 # domaines mutualises : un hebergeur n'identifie pas une societe, le dedup y est aveugle
-HEBERG={'wixsite.com','google.com','linkedin.com','wordpress.com','squarespace.com','sites.google.com','blogspot.com'}
+HEBERG={'wixsite.com','google.com','linkedin.com','wordpress.com','squarespace.com','sites.google.com',
+        'blogspot.com','linktr.ee','odoo.com','notion.site','netlify.app','vercel.app','lovable.app',
+        'github.com','x.com','webflow.io','reply.com','calendly.com','hubspot.com','microsoft.com',
+        'jobteaser.com','eventbrite.fr','billetweb.fr','leadconnectorhq.com','10web.cloud','eu.com',
+        'datadoghq.com','koesio.com','expireddomains.com','maniacpanda.com','orange.com','taap.it'}
 
 # §2.1 concurrents — avec les faux positifs déjà tranchés
 CONC=re.compile(r'(?<![a-z])(agence|\bagency\b|marketing|communication|publicite|\bseo\b|seo-|-seo|referencement|growth|webdesign|community manag|content marketing|netlinking|\bsea\b|google ads|adwords|social ads|lead ?gen|influenceur|influencer|\bbrand strategy\b|web ?agency|digital agency)')
@@ -19,7 +23,8 @@ CONC_OK=re.compile(r'(agence immobilier|agencement|agence d.emploi|agence interi
 # Concurrents SEO/web averes dont le nom seul ne dit rien. Liste en dur, a
 # completer : seule la lecture du site les attrape de facon fiable.
 CONC_NOM={'empirik','semjuice','omniarank','webloom','acseo','agence norry',
-          'abaseo','rankwell','linkfluencer.io','linkfluencer'}
+          'abaseo','rankwell','linkfluencer.io','linkfluencer','digidop','web&design',
+          'vitrinemedia','kardham digital','apptamin','useo','copycat group','hello pomelo'}
 # noms ambigus : web/digital/media/studio — a arbitrer sur le site, pas a exclure seul
 # Signales comme agences par le sourcing mais sans certitude : on alerte, on n'ecarte pas.
 ARBITRER={'target web','edilead','oka media','kaizzen','la fabrique du net',
@@ -33,6 +38,22 @@ ECOLE_FORT=re.compile(r'(?<![a-z])(edhec|\bhec\b|essec|escp|neoma|skema|audencia
 # Mots courants qui sont AUSSI des noms d'ecole : exigent un marqueur etudiant.
 ECOLE_FAIBLE=re.compile(r'(?<![a-z])(telecom|centrale|dauphine|campus|vinci|mines|\bece\b|\bpsb\b|\btbs\b|\butt\b|\biae\b|\besc\b)')
 ETUDIANT=re.compile(r'(?<![a-z])(junior|\betude|\bprojet|\bclub\b|association|\basso\b|\bbde\b|\bbds\b|student|union|alumni|ventures|forum|gala|joute|incubateur)')
+
+
+# §2.2 : les ESN sont hors cible. Marqueurs sur le nom, le slug et le domaine.
+ESN=re.compile(r"(?<![a-z])(\besn\b|esn-|-esn|regie informatique|portage salarial|"
+               r"staffing|it staffing|placement de consultants|freelancing)")
+ESN_NOM={'ceoris','easylink','skill partner','talent alliance hub','talhent',
+ 'mobile tech people','hr-itconsulting','xhr','timework-it','it mates','trend-it',
+ 'storm group','third level france','synergates group','abak partners','swood partners',"well'd"}
+# Groupes et operateurs manifestement hors du calibre PME. §2.9 : on signale, on n'ecarte pas.
+GROS=re.compile(r"(?<![a-z])(orange |sfr\b|bouygues|\bfree\b|\bsncf\b|\bedf\b|\boppo\b|honor |"
+                r"alcatel|netgem|telehouse|axians|vinci |eutelsat|chapsvision|thomson|crosscall|"
+                r"wireless logic|\bkddi\b|apave)")
+# §5 : faux noms de personne reperes dans la data. Ces fiches ne rendront rien.
+FAUXNOM={'satoshi nakamoto','france telecom','ano nyme','think different','sassy two',
+ 'jules dupond','adesoft llc','orange fab','easylink france','vmark france','adines france',
+ 'tele surveillance','e-sat sas','media graphland','toolip telecom','pierrick telecoms'}
 
 # §2.8 elargi : coaching, bien-etre, trading, closing, preparation mentale.
 # Mesure sur la famille B : ~40 fiches sur 649. C'est le bruit que Brice
@@ -82,7 +103,10 @@ def motif(r):
     if soc.strip() in CONC_NOM: return 'concurrent SEO identifie (§2.1)'
     if nk(r['societe']).strip() in EDTECH:
         r['famille']='A'; r['_alerte']='edtech reaffecte de B vers A'
+    pn=nk(r['prenom']+' '+r['nom']).strip()
+    if pn in FAUXNOM: return 'faux nom de personne (§5)'
     emp=empreinte(r)
+    if ESN.search(emp) or nk(r['societe']).strip() in ESN_NOM: return 'ESN / regie / staffing (§2.2)'
     if CONC.search(emp) and not CONC_OK.search(emp): return 'concurrent (§2.1)'
     if fam=='B' and FIN.search(soc): return 'finance ecartee (§2.7)'
     if INDEP.search(tit) or INDEP.search(soc): return 'independant / bien-etre (§2.8)'
@@ -95,6 +119,7 @@ rows=[]
 # Les fichiers bruts portent l'ancien etiquetage, on remappe a la lecture.
 SOURCES=[('crm/sourcing/ZELIQ-BRUT-A-TECH.csv','A'),
          ('crm/sourcing/ZELIQ-BRUT-A2-TECH-CLEVEL.csv','A'),
+         ('crm/sourcing/ZELIQ-BRUT-A3-TELECOM.csv','A'),
          ('crm/sourcing/ZELIQ-BRUT-B-FORMATION.csv','B'),
          ('crm/sourcing/ZELIQ-BRUT-B-FINANCE.csv','C'),
          ('crm/sourcing/ZELIQ-BRUT-C-ENERGIE.csv','D'),
@@ -124,6 +149,7 @@ for r in rows:
     if nk(r['pays'])!='fr': al.append('personne hors France (%s)'%r['pays'])
     if AMBIG.search(empreinte(r)): al.append('evoque une agence web ou un studio : verifier le site (§2.1)')
     if nk(r['societe']).strip() in ARBITRER: al.append('signale comme agence par le sourcing : a trancher (§2.1)')
+    if GROS.search(empreinte(r)): al.append('groupe ou operateur hors calibre PME : priorite basse (§2.9)')
     r['_alerte']=' ; '.join(al)
     garde.append(r)
 
