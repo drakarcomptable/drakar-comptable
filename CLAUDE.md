@@ -610,3 +610,49 @@ resserré (`technical and vocational training`, `e-learning providers`,
 `education management`), le vivier tombe à 790 mais le bruit à ~30 %.
 **Garder le périmètre large et filtrer dur** : 3 762 × 30 % ≈ 1 130 nets,
 contre 790 × 70 % ≈ 550. Le large gagne.
+
+### Enrichissement Zeliq — mesures du 1er décembre 2026
+
+**850 contacts enrichis en mode ADVANCED, 8 236 crédits.**
+
+| | Résultat |
+|---|---|
+| **Numéros français obtenus** | **702** — 82,6 % |
+| **E-mails vérifiés obtenus** | **712** — 83,8 % |
+| Coût réel par contact | **9,69 crédits, soit 0,36 €** |
+| Coût par numéro obtenu | **0,43 €** |
+
+⚠️ **Le coût réel n'est pas le coût affiché.** Zeliq **bloque 10 crédits par
+contact** à l'appel — le plafond du mode ADVANCED — puis **rembourse
+partiellement au règlement**. Les lots sont passés de 1 000 crédits bloqués à
+969-988 réellement débités. Taux réalisé **9,82** au lieu des 8,68 attendus.
+Conséquence : prévoir **10 crédits par contact** pour le budget, pas le taux
+observé, sinon le plancher de crédits se déclenche trop tôt. C'est ce qui a
+fait tenir 750 contacts au lieu de 809 dans l'enveloppe.
+
+⚠️ **`save_contacts` : le rapprochement par position est un piège.** La réponse
+**n'échoie pas `external_id`**, `contacts[]` ne contient **que les succès**, et
+les échecs sont rapportés à part par `index` d'entrée. Un rapprochement
+positionnel naïf décale donc **toutes les lignes après le premier échec**. La
+règle correcte : **retirer les index en échec de l'entrée, puis rapprocher par
+position**. Vérifié sur un lot où les échecs étaient aux index 0 et 1 :
+`contacts[0]` correspondait à `input[2]`.
+
+Motif d'échec rencontré : *« Not created: it already exists in the organization
+or its company could not be resolved »* — contact déjà présent.
+
+⚠️ **Zeliq réattribue mal les domaines à l'enregistrement** : « twist sas » →
+`twistlab.ch`, « quicksort » → `netlify.com`, « lingo » → `lingo.com`.
+Le domaine du CSV source reste la clé de dédoublonnage, jamais celui de Zeliq.
+
+⚠️ **Le piège de la description du §2.2 frappe encore, sur le nom cette fois.**
+Sur 7 fiches suspectes en famille B, **2 sont des faux positifs** :
+- `iformap — institut de formation aux marchés publics` : c'est un **organisme
+  de formation privé** dont le *sujet* est la commande publique. Le terme
+  décrit la clientèle, pas l'entreprise. **À garder.**
+- `master lingua` : « master » est ici une marque d'école de langues, pas un
+  diplôme universitaire. **À garder.**
+Les 4 vraies exclusions : `double master droit - finance`, `pépite provence`
+(univ-amu.fr), `master droit de l'action administrative` (univ-fcomte.fr),
+`bnem — bureau national des étudiants`. `nuevo cfa` reste à arbitrer : la règle
+écarte les CFA **publics**, celui-ci semble privé.

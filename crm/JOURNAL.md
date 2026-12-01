@@ -1078,3 +1078,30 @@ portait deux sociétés différentes, `maniacpanda.com` est un domaine parking,
 **Taux de réussite mesuré sur le lot 1 (100 contacts)** : 78 % de numéros
 (73 français, 5 étrangers), 88 % d'e-mails, **868 crédits**, soit **0,32 € le
 contact complet**. Meilleur que les 75 % supposés.
+
+### Enrichissement terminé — 702 numéros, objectif atteint
+
+| Lot | Contacts | Crédits | Solde après |
+|---|---|---|---|
+| 1 (test) | 100 | 868 | 9 903 |
+| E1 à E7 | 700 | 6 927 | 2 965 |
+| E8 | 50 | 441 | 2 524 |
+| **Total** | **850** | **8 236** | **2 524** |
+
+| | |
+|---|---|
+| **Numéros français** | **702** — 496 en famille A, 206 en famille B |
+| **E-mails vérifiés** | **712** |
+| Taux numéro | 82,6 % |
+| Taux e-mail | 83,8 % |
+| Coût par numéro | **0,43 €** |
+
+L'objectif de 700 numéros est atteint. La répartition penche vers la tech
+(496 au lieu des 450 visés) au détriment de la formation (206 au lieu de 250).
+
+**Arrêt volontaire au plancher de crédits** : 52 contacts de la famille B
+restent à enrichir, listés dans `ZELIQ-RESTE-A-ENRICHIR-52.csv`. Un lot de plus
+aurait fait passer le solde sous le plancher de 2 400.
+
+**Reste à faire** : les mots-clés par lecture des sites, le désherbage des
+4 fiches §2.2 confirmées en famille B, et la mise en forme pour import HubSpot.
