@@ -48,6 +48,23 @@ chantier avance, modifier ce fichier et committer.
    C'est le même piège qu'au §8 ci-dessous.
    **Le recrutement, lui, est quali** et va en P1 : cabinets de recrutement,
    chasse de têtes, staffing, intérim spécialisé, management de transition.
+   ⚠️ **Les écoles privées et les organismes de formation sont CIBLES**, décidé
+   par Brice le 01/12. C'est une exception explicite à la règle « organismes ».
+   La ligne de partage :
+   - **cible** — école privée, centre de formation, organisme certifiant, qui
+     **vend des places** dans un cursus et doit recruter une promotion chaque
+     année (Oteria, Metisports, voir §10) ;
+   - **hors cible** — junior-entreprise, association étudiante, BDE, club de
+     filière, réseau d'alumni, et l'**enseignement public** (lycée, EPLEFPA,
+     GRETA, université, CFA public).
+   ⚠️ **Piège mesuré sur le nom** : « telecom », « centrale », « dauphine »,
+   « campus », « vinci », « mines » sont des noms d'école *et* des mots
+   courants. Écarter sur ce seul mot sort des faux positifs — `hegotech.fr`
+   (audit informatique), `avipur.com` (dératisation), `ypareo.com` (logiciel
+   pour centres de formation). Ces mots-là exigent **en plus** un marqueur
+   étudiant (junior, étude, projet, club, asso, BDE, union, alumni, ventures).
+   Les noms sans ambiguïté — EDHEC, ESSEC, ESCP, NEOMA, SKEMA, Audencia,
+   emlyon, IÉSEG, Sciences Po, EPITA, EFREI, ISEP, ESTP — suffisent seuls.
 3. **Jamais de clé API dans le chat.** Elles passent par les variables
    d'environnement ou les secrets réseau de l'environnement.
 4. **Ne jamais utiliser l'import « Liste de désinscription » de HubSpot** :
@@ -532,3 +549,60 @@ appelable**.
 
 ⚠️ **La famille D est le maillon faible** : 428 contacts seulement sur
 11-50. À elle seule elle ne tient pas un rythme mensuel.
+
+---
+
+## 10. Les quatre familles de prospection — nomenclature arrêtée le 01/12
+
+| Liste | Périmètre | Vivier Zeliq 11-50 | 51-200 | Total |
+|---|---|---|---|---|
+| **A** | Tech, SaaS, IT, cyber, data, IA | 12 635 | 9 828 | **22 463** |
+| **B** | **Formation** | 3 762 | 3 691 | **7 453** |
+| **C** | Finance, compta, assurance | 4 758 | 4 582 | **9 340** |
+| **D** | Énergie, environnement, construction, BTP | 9 140 | 6 325 | **15 465** |
+| | | | | **~54 700** |
+
+La sécurité physique est abandonnée comme famille : 428 contacts au total,
+insuffisant pour nourrir un rythme mensuel.
+
+Répartition voulue par Brice : la part la plus grosse sur A, puis B, et
+compléter avec C et D.
+
+### Les deux clients de référence en formation
+
+Brice les donne comme l'étalon de ce qu'on veut signer.
+
+**Metisports** (`metisports.com`, Bron) — recrutement, paie et **formation
+professionnelle** dans le sport. Catalogue du **CQP au bac+3**, en alternance
+ou non, **VAE BPJEPS**, centre de formation physique. Vend aussi du
+recrutement et de la paie aux clubs.
+
+**Oteria** (`oteria.fr`, Paris) — **école de cybersécurité**. Bachelor bac+3,
+Expert bac+5, **titre RNCP 39999 niveau 7**, alternance, campus, journées
+portes ouvertes, « Candidater », « Télécharger la brochure ».
+
+**Ce qu'ils ont en commun, et qui est le vrai signal d'achat** : tous deux
+**vendent des places dans un cursus diplômant et doivent recruter une
+promotion entière chaque année**. Leur besoin SEO est un besoin d'admissions —
+saisonnier, récurrent, à forte intention (« école cybersécurité Paris »,
+« BPJEPS », « alternance »), avec un tunnel mesurable JPO → candidature →
+inscription. C'est pour ça qu'ils achètent.
+
+### Les marqueurs qui séparent la bonne formation du coaching
+
+| | Cible | À écarter |
+|---|---|---|
+| Diplôme ou certification | RNCP, CQP, BPJEPS, Qualiopi, bachelor, mastère, titre professionnel, bac+3/+5 | aucun |
+| Alternance, apprentissage, VAE | oui | non |
+| Lieu physique | campus, centre de formation | aucun |
+| Qui paie | OPCO, CPF, entreprise, étudiant | le particulier |
+| Vocabulaire rédhibitoire | — | coach de vie, coach personnel, coach mental, développement personnel, PNL, sophrologie, naturopathie, hypnose, bien-être |
+
+⚠️ **Le bruit de la famille B est son problème principal.** Sur le périmètre
+large (6 codes industrie, 3 762 contacts), **7 des 10 premiers résultats sont
+des associations étudiantes** — LinkedIn classe les BDE et clubs de filière en
+*Higher Education* et *Professional Training and Coaching*. Sur un périmètre
+resserré (`technical and vocational training`, `e-learning providers`,
+`education management`), le vivier tombe à 790 mais le bruit à ~30 %.
+**Garder le périmètre large et filtrer dur** : 3 762 × 30 % ≈ 1 130 nets,
+contre 790 × 70 % ≈ 550. Le large gagne.

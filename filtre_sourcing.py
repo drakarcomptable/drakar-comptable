@@ -20,8 +20,14 @@ CONC_NOM={'empirik','semjuice','omniarank','webloom','acseo','agence norry'}
 # noms ambigus : web/digital/media/studio — a arbitrer sur le site, pas a exclure seul
 AMBIG=re.compile(r'(?<![a-z])(web|digital|brand|media|studio|creative|acquisition|netlinking|social media)')
 # §2.2 hors cible : organismes, assos, junior-entreprises, public, ESN, réseautage
-ORG=re.compile(r'(?<![a-z])(association|\basso\b|federation|syndicat|\bcci\b|chambre de commerce|ordre des|club\b|cercle\b|forum\b|cluster|comite\b|fondation|foundation|fonds de garantie|mission locale|prefecture|metropole|collectivite|communaute de communes|direction des|ministere|autorite de|agence locale|agence regionale|agence bretonne|agence rhone-alpes|\balec\b|alec[0-9]|conservatoire|parc naturel|\bcpie\b|\bcaue\b|\bepcc\b|usines municipales|territoire d.energie|observatory|observatoire|junior|incubateur|french tech|reseau entreprendre|medef|cpme|pole de competitivite|\bpole \b|cooperative de transition)')
-ECOLE=re.compile(r'(?<![a-z])(edhec|\bhec\b|essec|sciences po|centrale|centralesupelec|telecom|epita|efrei|isep|ieseg|audencia|emlyon|eslsca|dauphine|ensae|\bece\b|\bpsb\b|\btbs\b|\besc\b|mines |universite|ecole|etudiant|campus|\butt\b|\biae\b|\bx-|binet)')
+ORG=re.compile(r'(?<![a-z])(association|\basso\b|federation|syndicat|\bcci\b|chambre de commerce|ordre des|club\b|cercle\b|forum\b|cluster|comite\b|fondation|foundation|fonds de garantie|mission locale|prefecture|metropole|collectivite|communaute de communes|direction des|ministere|autorite de|agence locale|agence regionale|agence bretonne|agence rhone-alpes|\balec\b|alec[0-9]|conservatoire|parc naturel|\bcpie\b|\bcaue\b|\bepcc\b|usines municipales|territoire d.energie|observatory|observatoire|junior|incubateur|french tech|reseau entreprendre|medef|cpme|\bcjd\b|centre des jeunes dirigeants|reseau ingenieur|pole de competitivite|\bpole \b|cooperative de transition)')
+# Noms d'ecole sans ambiguite : aucune vraie societe ne s'appelle comme ca.
+ECOLE_FORT=re.compile(r'(?<![a-z])(edhec|\bhec\b|essec|escp|neoma|skema|audencia|emlyon|eslsca|ieseg|sciences po|ensae|epita|efrei|isep|estp|epmi|polytechnique|ensam|arts et metiers|\bessca\b|\bedc\b|kedge|grenoble em|\binseec\b)')
+# Mots courants qui sont AUSSI des noms d'ecole : exigent un marqueur etudiant.
+ECOLE_FAIBLE=re.compile(r'(?<![a-z])(telecom|centrale|dauphine|campus|vinci|mines|\bece\b|\bpsb\b|\btbs\b|\butt\b|\biae\b|\besc\b)')
+ETUDIANT=re.compile(r'(?<![a-z])(junior|\betude|\bprojet|\bclub\b|association|\basso\b|\bbde\b|\bbds\b|student|union|alumni|ventures|forum|gala|joute|incubateur)')
+# enseignement public : hors cible (§2.2 secteur public)
+PUBLIC=re.compile(r'(?<![a-z])(lycee|college\b|eplefpa|\bgreta\b|rectorat|academie de|education nationale|universite\b|\bcfa \b|ecole publique)')
 # §2.7 finance à écarter
 FIN=re.compile(r'(?<![a-z])(banque|\bbank\b|capital\b|private equity|venture|club deal|family office|\bm&a\b|fusion-acquisition|corporate finance|investment|asset manag|gestion de fonds|avocat|\blaw\b|cabinet d.avocats)')
 # §2.8 indépendants / bien-être
@@ -31,7 +37,12 @@ def soc_of(r): return nk(r['societe'])
 def motif(r):
     soc=nk(r['societe']); tit=nk(r['titre']); fam=r['famille']
     if ORG.search(soc): return 'organisme / association / junior-entreprise (§2.2)'
-    if ECOLE.search(soc): return 'ecole ou structure etudiante (§2.2)'
+    dom=norm_dom(r['domaine'])
+    if re.search(r'(?<![a-z])junior',soc) or '.asso.' in dom or 'student' in dom:
+        return 'junior-entreprise ou asso etudiante (§2.2)'
+    if ECOLE_FORT.search(soc): return 'structure liee a une ecole (§2.2)'
+    if ECOLE_FAIBLE.search(soc) and ETUDIANT.search(soc): return 'junior-entreprise ou asso etudiante (§2.2)'
+    if PUBLIC.search(soc): return 'enseignement public (§2.2)'
     if soc.strip() in CONC_NOM: return 'concurrent SEO identifie (§2.1)'
     if CONC.search(soc) and not CONC_OK.search(soc): return 'concurrent (§2.1)'
     if fam=='B' and FIN.search(soc): return 'finance ecartee (§2.7)'

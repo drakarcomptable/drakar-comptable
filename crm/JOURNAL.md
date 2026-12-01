@@ -909,3 +909,28 @@ mixtes, de conservatoires et de CPIE — tous publics ou associatifs, donc §2.2
 Les motifs d'exclusion du §2.1 n'y ont trouvé aucun vrai concurrent : les
 « agences » y sont toutes des agences locales de l'énergie, faux positif déjà
 arbitré.
+
+### Famille formation : analyse des deux clients de référence
+
+Brice a donné `metisports.com` et `oteria.fr` comme étalon. Analyse et
+marqueurs discriminants dans CLAUDE.md §10.
+
+Nomenclature arrêtée : **A tech · B formation · C finance · D énergie,
+environnement, construction, BTP**. La sécurité physique est abandonnée
+(428 contacts, insuffisant).
+
+**Changement de règle** : les écoles privées et organismes de formation
+deviennent des cibles, alors que le §2.2 écartait les « organismes ». La ligne
+passe entre une structure qui vend des places dans un cursus (cible) et une
+association étudiante, un réseau d'alumni ou l'enseignement public (hors
+cible).
+
+**Le filtre école a été refait.** La première version écartait sur le nom
+d'école seul et sortait des faux positifs : `hegotech.fr` (audit informatique,
+attrapé par « telecom »), `avipur.com` (dératisation, par « dauphine »),
+`ypareo.com` (logiciel pour centres de formation, par « campus »). Désormais
+les mots courants exigent en plus un marqueur étudiant ; les noms d'école sans
+ambiguïté suffisent seuls. Contrôle passé : les 10 associations étudiantes
+connues sont bien écartées, les 4 faux positifs bien gardés.
+
+Après correction : **606 contacts nets** — A 287, B 139, C 144, D 36.
