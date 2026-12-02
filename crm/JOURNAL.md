@@ -1105,3 +1105,24 @@ aurait fait passer le solde sous le plancher de 2 400.
 
 **Reste à faire** : les mots-clés par lecture des sites, le désherbage des
 4 fiches §2.2 confirmées en famille B, et la mise en forme pour import HubSpot.
+
+### Oteria est un ancien client
+
+Signalé par Brice le 02/12. Il reste l'étalon du profil formation recherché —
+diplômant, RNCP, alternance, campus, besoin d'admissions — mais il est ajouté
+au §8 : **ne doit jamais ressortir en prospection**. Vérifié, il n'était
+présent dans aucun fichier de sourcing, c'était uniquement un exemple.
+
+### Mots-clés : l'outil FindKeywords plutôt que SerpApi
+
+Trois routes examinées. **Zeliq** ne stocke aucune description d'entreprise,
+piste fermée. **SerpApi** est déjà payé (plan Developer, 3 137 recherches
+restantes) et donne titres et extraits, mais c'est un extrait de résultat de
+recherche, pas le site. **FindKeywords**, l'outil de Brice, scrape le site et
+rend exactement le format attendu — retenu. Son API est appelable directement,
+détails en §10 de CLAUDE.md.
+
+Brice a préféré passer le fichier lui-même dans son interface. Livré :
+`POUR-FINDKEYWORDS-750.csv`, aux colonnes attendues par l'outil, avec la
+colonne `contact_id` en tête pour pouvoir refusionner le résultat sans
+ambiguïté.

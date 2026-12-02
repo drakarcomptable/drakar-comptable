@@ -341,6 +341,7 @@ jamais ressortir en prospection, quelle que soit la liste construite.**
 | Skyted | Stéphane Hersen (2 fiches, dont une sans e-mail) | client |
 | Spinalcom | Jérémie Bellec | client |
 | **Ubigreen** | Caroline Vong Legrand (**ancienne cliente**) et Julien Meriaudeau (client) | les deux |
+| **Oteria** (`oteria.fr`) | — | **ancien client**, signalé par Brice le 02/12 |
 
 Détail et motif de rejet pour chacun : `crm/suppression/CLIENTS-NON-PROTEGES.csv`.
 
@@ -584,6 +585,8 @@ recrutement et de la paie aux clubs.
 **Oteria** (`oteria.fr`, Paris) — **école de cybersécurité**. Bachelor bac+3,
 Expert bac+5, **titre RNCP 39999 niveau 7**, alternance, campus, journées
 portes ouvertes, « Candidater », « Télécharger la brochure ».
+⚠️ **Oteria est un ANCIEN client** (Brice, 02/12). Il reste l'étalon du profil
+recherché, mais **ne doit jamais ressortir en prospection** — voir §8.
 
 **Ce qu'ils ont en commun, et qui est le vrai signal d'achat** : tous deux
 **vendent des places dans un cursus diplômant et doivent recruter une
@@ -656,3 +659,51 @@ Les 4 vraies exclusions : `double master droit - finance`, `pépite provence`
 (univ-amu.fr), `master droit de l'action administrative` (univ-fcomte.fr),
 `bnem — bureau national des étudiants`. `nuevo cfa` reste à arbitrer : la règle
 écarte les CFA **publics**, celui-ci semble privé.
+
+### L'outil FindKeywords de Brice — API utilisable directement
+
+`https://findkeywords.onrender.com` est une application React servie en SPA :
+toutes les routes renvoient `index.html`, il n'y a ni `/docs` ni
+`/openapi.json`. **Mais le back-end existe sur le même domaine** (`Hy=""` dans
+le bundle) :
+
+| Endpoint | Usage |
+|---|---|
+| `POST /api/generate-keywords-batch` | génération, flux **SSE** |
+| `POST /api/generate-keywords-retry` | reprise des prospects revenus vides |
+
+Corps attendu : `{"prospects":[{name, website, linkedin, personalLinkedin,
+jobFunction, domain, location}]}`. Lots de **100**, 3 appels en parallèle dans
+l'interface. Aucune authentification observée. La réponse est un flux
+`data: {...}` avec `{"result":{index,keywords,source}}`, puis
+`{"chunk":true,...}` et enfin `{"done":true,"stats":{...}}`.
+
+Test concluant : OGI77 donne « Gestion parc informatique, Sécurité réseau et
+données ». `source` vaut `Site web`, l'outil scrape donc bien le site.
+
+**Colonnes attendues en entrée** (l'interface propose un mappage, mais ces
+noms-là passent directement) : `Prénom` · `Nom` · `Fonction` · `Société` ·
+`domaine (entreprise)` · `site web (entreprise)` · `URL LinkedIn` ·
+`Localisation` · `mots-clés`.
+
+⚠️ **Ça tourne sur le Render de Brice et consomme ses crédits d'IA**, pas les
+nôtres. Demander avant de lancer un gros volume.
+
+Le script `motscles_findkeywords.py` à la racine fait l'appel par lots avec
+reprise sur fichier existant.
+
+### Export Zeliq des contacts enrichis — 02/12
+
+| | Famille A | Famille B |
+|---|---|---|
+| Contacts | 579 | 325 |
+| **Avec numéro** | **517 — 89,3 %** | **233 — 71,7 %** |
+| Avec e-mail | 501 — 86,5 % | 216 — 66,5 % |
+| Les deux | 462 | 197 |
+| Second numéro | 75 | 32 |
+| Numéro non français | 27 | 13 |
+
+**750 contacts appelables**, dont 710 avec un numéro français.
+
+⚠️ `search_contacts` ne renvoie **aucun champ `city`** : la ville est vide sur
+toutes les lignes. La reprendre des fichiers de sourcing, qui l'ont.
