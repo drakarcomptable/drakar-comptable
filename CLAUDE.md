@@ -755,16 +755,25 @@ exigeait `_alerte` vide, donc **aucune n'a été enregistrée, enrichie ni
 livrée**. Vérifié : 0 sur les 727 contacts livrés. Ce sont des fiches **mises
 de côté au sourcing**, une réserve inexploitée, pas un défaut des listes.
 
-**297 fiches au total**, réparties ainsi :
+**155 fiches uniques** (le chiffre de « 297 » qui figurait ici était une somme
+de lignes sur quatre passes successives du même pipeline — les fichiers
+`NET-A-287 / 491 / 537 / 854` se recouvrent. Compter sur `external_id`
+distinct) :
 
 | Motif | Nombre | Quoi en faire |
 |---|---|---|
-| **Personne hors de France** | **221** | la société est française, le dirigeant vit aux États-Unis, en Inde, au Canada… Le numéro serait étranger. À trancher : prospectables ou non ? |
-| Nom évoquant une agence web ou un studio | 68 | `shodo studio`, `campfire digital`, mais aussi `isart digital` et `école française digitale` qui sont des **écoles**. Indécidable sur le nom. |
-| Signalées comme agences par le sourcing | 18 | `i-media`, `target web`, `oka media`… même problème |
+| **Personne hors de France** | **120** | la société est française, le dirigeant vit aux États-Unis (30), au Canada (8), en Allemagne, en Inde… 49 en zone anglophone, 22 en zone francophone, 49 ailleurs. À trancher : prospectables ou non ? |
+| Nom évoquant une agence web ou un studio | 30 | `shodo studio`, `campfire digital`, mais aussi `isart digital` et `école française digitale` qui sont des **écoles**. Indécidable sur le nom. |
+| Signalées comme agences par le sourcing | 6 | `i-media`, `target web`, `oka media`… même problème |
 | Groupe hors calibre PME | 8 | Oppo, Alcatel, Thomson, groupe Apave. §2.9 : priorité basse, pas exclusion |
 
-**La bonne méthode pour les 86 « agence ? »** : les passer dans FindKeywords au
+⚠️ **Elles n'ont ni numéro ni e-mail.** Vérifié : 0 des 155 figure dans
+`ZELIQ-ENRICHI-A/B` ni dans les deux listes livrées. Ce sont des lignes de
+sourcing brut — nom, poste, société, domaine, ville, pays, LinkedIn. Les
+enrichir coûterait **10 crédits par fiche**, soit ~1 200 crédits pour les 120
+hors France.
+
+**La bonne méthode pour les 36 « agence ? »** : les passer dans FindKeywords au
 prochain lot et laisser les règles trancher sur les mots-clés. C'est ce qui a
 sorti 10 vrais concurrents sur 750 là où le nom n'en trahissait aucun.
 

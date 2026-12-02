@@ -1327,3 +1327,21 @@ nom@fake-linkedin.com` — 87 posées, aucune collision.
 5. **Les 58 contacts e-mail-sans-numéro n'ont pas de mots-clés** : à passer
    dans FindKeywords avant toute séquence e-mail, sinon les règles du §2 ne
    peuvent pas être appliquées.
+
+### Correction du 02/12 : 155 fiches en alerte, pas 297
+
+Brice demande si on a leur numéro. **Non — aucune n'a de numéro ni d'e-mail.**
+Vérifié : 0 des fiches en alerte figure dans `ZELIQ-ENRICHI-A/B` ni dans les
+deux listes livrées. Ce sont des lignes de sourcing brut (nom, poste, société,
+domaine, ville, pays, LinkedIn). Les enrichir coûte 10 crédits la fiche.
+
+**Et le compte était faux** : « 297 » était une somme de lignes sur quatre
+passes successives du même pipeline — `NET-A-287 / 491 / 537 / 854` se
+recouvrent. Sur `external_id` distinct il y a **155 fiches**, dont **120
+« personne hors France »** (et non 221).
+
+Répartition des 120 : 69 famille A, 49 famille B, 2 famille C. Pays : us 30,
+ca 8, de 7, in 6, it 5, tn 5, ch 4, tr 4. Soit 49 en zone anglophone, 22 en
+zone francophone, 49 ailleurs.
+
+Coût pour les enrichir : ~1 200 crédits sur les 2 524 restants.
