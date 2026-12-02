@@ -1126,3 +1126,46 @@ Brice a préféré passer le fichier lui-même dans son interface. Livré :
 `POUR-FINDKEYWORDS-750.csv`, aux colonnes attendues par l'outil, avec la
 colonne `contact_id` en tête pour pouvoir refusionner le résultat sans
 ambiguïté.
+
+### Listes finales livrées
+
+Brice a passé les 750 contacts dans son outil FindKeywords : **750 / 750 ont
+des mots-clés**, couverture totale.
+
+**La passe par les mots-clés a révélé 10 concurrents que le nom ne trahissait
+pas** — c'était tout l'enjeu de l'étape :
+
+| Société | Ce que les mots-clés révèlent |
+|---|---|
+| `develink` | « Achat de backlinks, Articles sponsorisés, Monitoring de liens SEO » |
+| `kubiweb` | « Création site web, Référencement SEO, Gestion réseaux sociaux » |
+| `mahi-mahi` | « Développement web, Optimisation performance et SEO » |
+| `hirondo` | « Consulting marketing, Fractional CMO, Expertise SEO » |
+| `#nocomment` | « Stratégie Social Media, Publicité digitale » |
+| `restopro` | « Site internet restaurant, Référencement local » |
+| `ctrl+reach`, `discordera`, `team-x` | publicité, community management, création de sites |
+
+Aucun n'aurait été attrapé par le filtre sur le nom.
+
+**Trois faux positifs de mes propres règles, corrigés** — tous le même piège :
+le terme décrit la **clientèle ou le sujet**, pas l'entreprise.
+- **PE Cube** — « Logiciel portfolio monitoring, Reporting investisseurs ».
+  Éditeur pour fonds, **explicitement listé comme à garder au §2.7**. Ma règle
+  finance l'avait écarté.
+- **iformap** — organisme de formation privé dont le sujet est la commande
+  publique. Ma règle « marchés publics » l'avait écarté.
+- **octopusmind** — éditeur d'IA pour la commande publique, même motif.
+
+**Quatre écoles mises de côté pour arbitrage** : Ades Bootcamp, ESCM, le quatre
+by ISCOM, Educademy, Stratégie Escape. Elles **enseignent** le marketing ou la
+communication sans vendre de prestation SEO. La règle §2.1 les attrape à la
+lettre, mais c'est le même piège que ci-dessus. **À trancher par Brice.**
+
+| Liste | Contacts |
+|---|---|
+| **LISTE-A-TECH** | **505** |
+| **LISTE-B-FORMATION** | **222** |
+| Écartés | 23 |
+
+15 colonnes : nom, fonction, société, site, domaine, deux téléphones, deux
+e-mails, **Notes sur l'inscription**, LinkedIn, pays, ID Zeliq.
