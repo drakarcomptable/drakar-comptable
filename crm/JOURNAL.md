@@ -1219,3 +1219,111 @@ comme à arbitrer avant livraison. C'est faux — la sélection pour Zeliq exige
 `_alerte` vide, donc aucune n'a jamais été enrichie ni livrée. Vérifié : 0 sur
 les 727 livrés. Il y en a 297 au total, c'est une réserve inexploitée, pas un
 défaut des listes. Détail et traitement recommandé au §10.
+
+---
+
+## 02/12 — Le domaine Zeliq ment : mots-clés refaits et trou de dédoublonnage
+
+### Signalé par Brice sur les mots-clés
+
+« parcontre rien a voir les mots clés » — sur la fiche `zola`, mots-clés
+« Site web mariage, registre cadeaux mariage » alors que le contact est
+`raphael@zola.fr`, un logiciel RH français. Zeliq avait enregistré `zola.com`,
+le site de mariage américain.
+
+**Cause racine** : FindKeywords scrape le domaine fourni. On lui avait donné
+celui de Zeliq, qui est reconstruit à partir du *nom* de société et se trompe
+souvent (`twist sas` → `twistlab.ch`, `quicksort` → `netlify.com`).
+
+**Mesure** : sur 727 contacts, **173 ont un domaine d'e-mail différent** de
+celui de Zeliq, dont 16 un domaine étranger (`utopia.sa`, `promatec.it`,
+`orizon.com.br`).
+
+**Correction** : re-scrape des 84 fiches les plus suspectes sur le domaine de
+l'e-mail → **68 corrigées**. Exemples : `PAIRE` passait de « vêtements haute
+performance » à « détection automatique de lésions TEP-Scanner », `signos` de
+« capteurs glucose » à « formation management », `nocturne` de « mode
+féminine » à « jeux vidéo », `KAPSDATA` de « vos services » à « analyse de
+données massives, audit de solvabilité ».
+
+**Règle consignée au §10** : le domaine de l'e-mail prime toujours sur celui
+de Zeliq.
+
+**4 fiches à retirer, invisibles tant que les mots-clés étaient faux** :
+`hiscale` (`hiscale.agency`, génération de leads et cold email), `moriah`
+(prospection B2B), `FLYAWAY` (conseil marketing), `utopia` (structure
+étudiante de l'ESSCA, domaine réel `essca.eu`).
+
+**Garde-fou ajouté sur les sorties FindKeywords** : rejeter un résultat de
+moins de 18 caractères sans virgule — Shadline était revenu avec le seul mot
+« Cependant ». Et `vos services` reste la sortie par défaut d'un scrape
+infructueux : 6 cas sur 723 après correction.
+
+### Le trou de dédoublonnage, soulevé par Brice
+
+Il signale Laurent Dumont / `podcastics.com`, contact depuis janvier 2025,
+alors que le dédoublonnage l'avait laissé passer.
+
+**Cause** : on dédoublonnait sur `CRM-DOMAINES.csv`, soit les **31 156
+sociétés**. Mais le CRM compte **43 108 contacts** : des milliers n'ont pas de
+société rattachée, ou une société sans domaine, et sont donc invisibles à ce
+croisement.
+
+**Extraction faite** :
+
+| Fichier | Contenu |
+|---|---|
+| `crm/dedup/CRM-EMAILS.csv` | 43 108 e-mails de contacts, avec id, nom, date |
+| `crm/dedup/CRM-DOMAINES-EMAIL.csv` | 28 841 domaines distincts tirés de ces e-mails |
+
+Les deux ensembles se recouvrent largement mais **aucun ne contient l'autre**.
+Croisement des 727 livrés sur le nouveau fichier : **40 contacts** avaient un
+domaine d'e-mail déjà en base alors que leur domaine Zeliq n'y était pas.
+
+**Deux correctifs de chiffres au passage** :
+- **5 781 contacts** ont un e-mail `@fake-linkedin` — **13,4 % de la base**.
+  CLAUDE.md §5 disait « ~70 » : faux d'un facteur 80. Corrigé.
+- Seules **39 adresses sur 43 108** sont chez un fournisseur grand public
+  (0,09 %). Le dédoublonnage par domaine d'e-mail est donc presque sans perte.
+
+**Position de Brice** : ce n'est pas bloquant. Ses filtres de segment excluent
+déjà quiconque est ou a été en séquence, donc un doublon jamais appelé ne gêne
+personne. **L'enjeu est l'argent** — ne pas repayer 0,43 € le numéro pour un
+contact déjà en base.
+
+### L'import HubSpot : le téléphone n'est pas passé
+
+Brice : « Je pense savoir ce que tu as fait, tu n'as pas mis les numéros sur
+la même colonne. » Vérification : sur 503 contacts importés, **22 seulement
+ont un numéro**, et il n'est **dans aucune** propriété téléphone (`phone`,
+`mobilephone`, WhatsApp toutes vides) alors que société, site et mots-clés
+sont bien arrivés. La colonne a sauté au mapping.
+
+**À refaire** : réimport avec `E-mail` + `Téléphone` seuls, mappés sur
+**`phone`** (« Numéro de téléphone »), pas sur `mobilephone` — c'est la
+propriété des fiches existantes et celle qu'affiche la vue de liste des
+commerciaux.
+
+### Livraison finale
+
+| Liste | Contacts | Téléphone | E-mail | Mots-clés |
+|---|---|---|---|---|
+| `LISTE-A-TECH-SAAS-502.csv` | 502 | 502 | 502 | 502 |
+| `LISTE-B-FORMATION-221.csv` | 221 | 221 | 221 | 221 |
+
+E-mails manquants comblés au format arrêté par Brice : `prénom + initiale du
+nom@fake-linkedin.com` — 87 posées, aucune collision.
+
+### Reste ouvert
+
+1. **Réimporter le téléphone dans HubSpot** sur `phone`.
+2. **Résilier l'abonnement crédits Zeliq** — 442,80 €, prochaine facture le
+   1er janvier 2027. Ne pas toucher à « Starter » (70,80 €, le 26 décembre).
+3. **53 contacts à rajouter au prochain scrape** : les 52 formation non
+   enrichis + ESCM.
+4. **297 fiches en alerte** — réserve inexploitée. Question ouverte pour
+   Brice : les dirigeants de sociétés françaises vivant à l'étranger (221 des
+   297) sont-ils prospectables ?
+5. **Les 58 contacts e-mail-sans-numéro n'ont pas de mots-clés** : à passer
+   dans FindKeywords avant toute séquence e-mail, sinon les règles du §2 ne
+   peuvent pas être appliquées.

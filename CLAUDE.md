@@ -276,8 +276,15 @@ l'indique. **C'est un marqueur fiable de fiche morte** : sur 6 cas testés, 4 on
 
 ## 5. Défauts connus de la donnée
 
-- **~70 contacts ont un e-mail `@fake-linkedin.com`** — adresses fabriquées lors
-  d'un import LinkedIn.
+- ⚠️ **5 781 contacts ont un e-mail `@fake-linkedin.com` ou `.fr`** — soit
+  **13,4 % de toute la base**. Mesuré le 02/12 sur les 43 108 contacts avec
+  e-mail. **Le chiffre de « ~70 » qui figurait ici était faux d'un facteur 80.**
+  Ce sont des adresses fabriquées lors d'un import LinkedIn, et désormais aussi
+  celles que nous posons nous-mêmes sur les contacts sans e-mail trouvé
+  (format `prénom + initiale@fake-linkedin.com`, voir §10).
+  **Conséquence : tout décompte de « contacts avec un e-mail » est gonflé de
+  plus de cinq mille tant qu'on ne les soustrait pas.** Aucune campagne
+  d'e-mailing ne doit les inclure.
 - **Le champ `phone` contient parfois le nom de la société** (Opscidia, Wisetax,
   Cognitive Design Systems…).
 - **`statut_du_lead` est pollué par des numéros de téléphone** — inutilisable.
@@ -760,3 +767,87 @@ de côté au sourcing**, une réserve inexploitée, pas un défaut des listes.
 **La bonne méthode pour les 86 « agence ? »** : les passer dans FindKeywords au
 prochain lot et laisser les règles trancher sur les mots-clés. C'est ce qui a
 sorti 10 vrais concurrents sur 750 là où le nom n'en trahissait aucun.
+
+### ⚠️ Le domaine enregistré par Zeliq ment, et ça casse DEUX choses
+
+Découvert le 02/12 : la fiche `zola` portait les mots-clés « Site web mariage,
+registre cadeaux mariage ». Zeliq avait enregistré `zola.com` — le site de
+mariage américain — alors que le contact est `raphael@zola.fr`, un logiciel RH
+français.
+
+**Règle : le domaine de l'e-mail prime toujours sur celui de Zeliq.**
+
+1. **Les mots-clés sont générés sur le mauvais site.** Sur 727 contacts,
+   **173 avaient un domaine d'e-mail différent** de celui de Zeliq, et 16 un
+   domaine étranger (`utopia.sa`, `promatec.it`, `orizon.com.br`…). Re-scrape
+   des 84 fiches suspectes : **68 corrigées**. `PAIRE` passait de « vêtements »
+   à « détection de lésions TEP-Scanner », `signos` de « capteurs glucose » à
+   « formation management », `nocturne` de « mode féminine » à « jeux vidéo ».
+2. **Le dédoublonnage est aveugle.** 40 contacts livrés avaient un domaine
+   d'e-mail déjà dans le CRM alors que le domaine Zeliq n'y était pas.
+
+### Dédoublonner sur DEUX fichiers, pas un
+
+| Fichier | Contenu |
+|---|---|
+| `crm/dedup/CRM-DOMAINES.csv` | **31 120** domaines, depuis les 31 156 sociétés |
+| `crm/dedup/CRM-EMAILS.csv` | **43 108** e-mails de contacts, avec id, nom et date |
+| `crm/dedup/CRM-DOMAINES-EMAIL.csv` | **28 841** domaines tirés des e-mails |
+
+Le CRM compte 31 156 sociétés mais 43 108 contacts : des milliers de contacts
+n'ont pas de société rattachée, ou une société sans domaine, et sont donc
+**invisibles** à un dédoublonnage par société seule. Cas type :
+`laurent@podcastics.com`, contact depuis janvier 2025, alors que
+`podcastics.com` n'est nulle part dans `CRM-DOMAINES.csv`.
+
+**Les deux ensembles se recouvrent largement mais aucun ne contient l'autre.**
+Croiser avec les deux, plus une passe par nom de société pour le motif
+`410-Gone` / `410-Gone.fr` du §5.
+
+⚠️ **Seules 39 adresses sur 43 108 sont chez un fournisseur grand public**
+(0,09 %). La base est quasi intégralement professionnelle, donc le
+dédoublonnage par domaine d'e-mail est **presque sans perte**.
+
+⚠️ **Ce n'est pas bloquant pour la prospection**, précisé par Brice le 02/12 :
+ses filtres de segment excluent déjà quiconque est ou a été en séquence. Un
+doublon jamais appelé ne gêne personne. **L'enjeu est l'argent** — ne pas
+repayer 0,43 € le numéro pour un contact déjà en base.
+
+### Vérifier une sortie FindKeywords avant de la garder
+
+- **`vos services`** — sortie par défaut quand le scrape ne donne rien.
+  6 cas sur 723 après correction, souvent des sites en JavaScript pur.
+- **Sortie dégradée** — Shadline est revenu avec le seul mot « Cependant ».
+  Garde-fou : rejeter un résultat de moins de 18 caractères sans virgule.
+
+**Toujours repasser les règles du §2 sur les mots-clés corrigés.** La
+correction du 02/12 a fait apparaître 4 fiches à retirer, invisibles tant que
+les mots-clés étaient faux : `hiscale` (`hiscale.agency`, génération de leads
+et cold email), `moriah` (prospection B2B), `FLYAWAY` (conseil marketing),
+`utopia` (structure étudiante de l'ESSCA, domaine réel `essca.eu`).
+
+### L'import HubSpot du 02/12 : le téléphone n'est pas passé
+
+Sur 503 contacts importés, **22 seulement avaient un numéro** dans HubSpot,
+toutes propriétés confondues, alors que société, site et mots-clés étaient bien
+arrivés. Seule la colonne téléphone a sauté au mapping.
+
+**Mettre le numéro sur `phone` (« Numéro de téléphone »), pas sur
+`mobilephone`** : c'est la propriété déjà utilisée par les fiches existantes et
+celle qu'affiche la vue de liste des commerciaux.
+
+### Livraison finale du 02/12
+
+| Liste | Contacts | Téléphone | E-mail | Mots-clés |
+|---|---|---|---|---|
+| `LISTE-A-TECH-SAAS-502` | **502** | 502 | 502 | 502, dont 3 « vos services » |
+| `LISTE-B-FORMATION-221` | **221** | 221 | 221 | 221, dont 3 « vos services » |
+
+Colonnes identiques, 100 % des numéros au format international. **37 numéros ne
+sont pas français** (27 + 10) : dirigeants de sociétés françaises basés à
+l'étranger, piège du filtre pays.
+
+**Format des e-mails manquants**, arrêté par Brice : `prénom + initiale du nom
+@fake-linkedin.com`, minuscules sans accents — Charles Albisson devient
+`charlesa@fake-linkedin.com`. 87 posées, aucun doublon ; prévoir un suffixe
+numérique en cas de collision.
