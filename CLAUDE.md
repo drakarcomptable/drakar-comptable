@@ -862,6 +862,42 @@ n'ont pas de société rattachée, ou une société sans domaine, et sont donc
 Croiser avec les deux, plus une passe par nom de société pour le motif
 `410-Gone` / `410-Gone.fr` du §5.
 
+### ⚠️ Le vrai défaut : on dédoublonne AVANT d'avoir la bonne clé
+
+Cas Julien Philibin (02/12), plus instructif que Zola : `modulotech.fr` était
+dans **les deux** fichiers de dédoublonnage, et il est passé quand même. Zeliq
+l'avait sourcé sous la société « fast & fourrière », domaine
+`fast-fourriere.com`, absent du CRM. Son e-mail `julien@modulotech.fr`
+**n'existait pas encore** au moment du croisement : il n'apparaît qu'après
+l'enrichissement, donc après la dépense.
+
+**La clé gratuite au sourcing (le domaine Zeliq) est la clé peu fiable ; la
+clé fiable (l'e-mail) n'arrive qu'après avoir payé.**
+
+**Procédure corrigée, à appliquer à chaque lot :**
+1. dédoublonnage sur le domaine au sourcing, comme aujourd'hui ;
+2. **deuxième passe sur le domaine de l'e-mail après l'enrichissement, avant
+   livraison.** Gratuite. Elle ne récupère pas les crédits mais empêche la
+   fiche d'arriver dans la liste d'appel.
+
+Mesure sur les 723 livrés le 02/12 (`DOUBLONS-DEJA-EN-BASE.csv`) :
+
+| | Nombre |
+|---|---|
+| Même contact déjà en base | **30** (4,1 %) |
+| dont **déjà appelés** | **26** |
+| dont déjà en séquence | 3 |
+| Même société, autre personne | 25 |
+
+Les plus récents : Lionel Auroux (`ecole2600.com`) appelé la veille, Iliès
+Zaoui le 25/11, Julien Philibin le 30/01 — 6 min 56 avec Charles, « Pas
+convaincu ». Le coût n'est pas l'argent (30 × 0,43 € ≈ 13 €) mais le
+commercial qui rappelle quelqu'un ayant déjà dit non.
+
+⚠️ **Piège de mesure** : un comptage fait après l'import du lot trouve 88 % de
+doublons — ce sont nos propres contacts fraîchement importés. Toujours filtrer
+sur la date de création de la fiche CRM antérieure au jour de l'import.
+
 ⚠️ **Seules 39 adresses sur 43 108 sont chez un fournisseur grand public**
 (0,09 %). La base est quasi intégralement professionnelle, donc le
 dédoublonnage par domaine d'e-mail est **presque sans perte**.
