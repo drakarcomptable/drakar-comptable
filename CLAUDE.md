@@ -508,7 +508,17 @@ chers n'a aucun intérêt puisque **les crédits n'expirent jamais**.
 10K le mois où l'on scrape, puis résilier dans la foulée. On ne paie que les
 mois de production.
 
-Solde conservé après résiliation : **2 721 crédits**, soit ~272 contacts.
+Solde conservé après résiliation : **2 721 crédits**, soit ~272 contacts. Le
+plan Starter apporte en plus **750 crédits par mois** inclus (75 numéros),
+versés le 26 de chaque mois.
+
+⚠️ **Après la résiliation, Zeliq envoie un e-mail « Votre abonnement a été
+annulé (paiement échoué) ».** C'est un message de rétention au libellé
+trompeur : aucune carte n'a été refusée, aucune échéance n'était due. Vérifié
+le 02/12 — les deux lignes Stripe étaient intactes et le compte toujours en
+Starter avec ses crédits. **Ne pas cliquer sur « Mettre à jour mes
+informations de paiement »** : le lien peut réactiver la ligne crédits à
+442,80 €/mois.
 
 ### Prix du crédit : Zeliq gagne, et c'est tranché
 
