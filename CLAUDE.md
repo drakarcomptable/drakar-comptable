@@ -490,6 +490,26 @@ contacts dans HubSpot contournerait le dédoublonnage et polluerait le CRM.
 `Nazar-seo`, id `41b58478-8a46-41d1-a54e-d2f0e3ecb58a`. Plan **STARTER**, qui
 inclut 750 crédits par mois (75 numéros + 750 e-mails).
 
+### Abonnement crédits Zeliq — résilié le 02/12
+
+La facturation passe par **Stripe / GetHeroes**. Deux lignes distinctes :
+
+| Ligne | Montant | Quoi |
+|---|---|---|
+| **Credit subscription (×10000)** | **442,80 €/mois** | les crédits d'enrichissement — **résiliée le 02/12**, active jusqu'au 1er janvier 2027 |
+| Starter | 70,80 €/mois | l'accès à l'outil — **à garder**, prochaine facture le 26 décembre |
+
+⚠️ **Ne pas confondre résiliation et downgrade.** Le downgrade proposé par
+l'interface descend à 500 crédits/mois pour 25 €, soit **0,050 € le crédit**
+contre 0,037 € au palier 10K. Payer 300 €/an pour un filet de crédits plus
+chers n'a aucun intérêt puisque **les crédits n'expirent jamais**.
+
+**La bonne manœuvre, documentée par Zeliq lui-même** : resouscrire le palier
+10K le mois où l'on scrape, puis résilier dans la foulée. On ne paie que les
+mois de production.
+
+Solde conservé après résiliation : **2 721 crédits**, soit ~272 contacts.
+
 ### Prix du crédit : Zeliq gagne, et c'est tranché
 
 | | Zeliq | FullEnrich |
@@ -739,13 +759,32 @@ comme l'ESCM reste une cible.
 
 ### À rappeler au prochain scrape — demandé par Brice le 02/12
 
-**53 contacts à rajouter** :
+**173 contacts à rajouter** :
 - les **52 contacts formation** non enrichis, arrêtés au plancher de crédits le
   01/12 (`ZELIQ-RESTE-A-ENRICHIR-52.csv`, ~520 crédits) ;
-- **ESCM**, la seule école réintégrée à l'arbitrage ci-dessus.
+- **ESCM**, la seule école réintégrée à l'arbitrage ci-dessus ;
+- les **120 fiches « personne hors de France »** mises en réserve au sourcing
+  (voir plus bas), ~1 200 crédits.
 
 Brice ne veut pas régénérer les listes pour un seul contact : ESCM part dans le
 lot suivant.
+
+### Dirigeant français vivant à l'étranger : c'est le NUMÉRO qui tranche
+
+Tranché par Brice le 02/12 : *« si c'est dans notre cible et que juste ils
+vivent aux États-Unis, mais ils ont des numéros français, on les garde »*.
+
+**Le pays de résidence n'est donc plus un motif d'exclusion** — seul le
+préfixe du numéro l'est. Conséquence pratique : on ne peut pas trancher au
+sourcing, puisque le numéro n'apparaît qu'après enrichissement, **à 10 crédits
+la fiche, dépensés même si le numéro revient étranger**.
+
+**Méthode à appliquer** : enrichir d'abord un échantillon d'une vingtaine de
+fiches (~200 crédits) pour mesurer le taux de numéros `+33`, puis décider du
+reste sur ce taux. Repère disponible : sur les 750 livrés — des gens dont le
+filtre pays disait « France » — 37 numéros sont revenus étrangers, soit 5 %.
+Sur des gens réellement domiciliés à l'étranger la proportion s'inverse, mais
+on n'a pas la mesure.
 
 ### Les fiches « en alerte » : ce que c'est, et pourquoi elles ne sont pas livrées
 

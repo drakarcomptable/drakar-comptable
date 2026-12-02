@@ -1345,3 +1345,28 @@ ca 8, de 7, in 6, it 5, tn 5, ch 4, tr 4. Soit 49 en zone anglophone, 22 en
 zone francophone, 49 ailleurs.
 
 Coût pour les enrichir : ~1 200 crédits sur les 2 524 restants.
+
+### 02/12 — Abonnement crédits Zeliq résilié, et la règle sur les expatriés
+
+**Résiliation.** Brice résilie « Credit subscription (×10000) » à 442,80 €/mois
+sur Stripe / GetHeroes. Active jusqu'au 1er janvier 2027, pas de nouvelle
+facture ensuite. L'abonnement « Starter » à 70,80 € (accès à l'outil) est
+conservé. Solde acquis : **2 721 crédits**, qui n'expirent jamais.
+
+Le downgrade à 500 crédits / 25 € que proposait l'interface a été écarté :
+0,050 € le crédit contre 0,037 € au palier 10K. La bonne manœuvre, documentée
+par Zeliq, est de resouscrire le palier 10K le mois du scrape puis de résilier
+aussitôt — on ne paie que les mois de production.
+
+**Règle nouvelle sur les dirigeants expatriés.** Brice : « si c'est dans notre
+cible et que juste ils vivent aux États-Unis, mais ils ont des numéros
+français, on les garde ». Le pays de résidence n'est donc plus un motif
+d'exclusion, **seul le préfixe du numéro l'est**.
+
+⚠️ Conséquence : on ne peut pas trancher au sourcing, le numéro n'apparaît
+qu'après enrichissement — 10 crédits la fiche, dépensés même si le numéro
+revient étranger. Méthode retenue : enrichir une vingtaine de fiches
+(~200 crédits) pour mesurer le taux de `+33`, puis décider du reste.
+
+**Les 120 rejoignent donc la liste de rappel du prochain scrape**, qui passe de
+53 à **173 contacts** : 52 formation non enrichis + ESCM + les 120 expatriés.
