@@ -1202,3 +1202,20 @@ Livré : `EMAIL-SANS-NUMERO-58.csv`.
    prestation SEO.
 4. **Résilier l'abonnement crédits Zeliq** — « Credit subscription (×10000) »
    à 442,80 €, prochaine facture le 1er janvier 2027.
+
+### Arbitrage écoles + correction sur les fiches en alerte
+
+Brice tranche : **seule ESCM est gardée** sur les cinq écoles soumises. Ades
+Bootcamp, Le Quatre by ISCOM, Stratégie Escape et Educademy sont écartées —
+leur enseignement porte spécifiquement sur le marketing ou l'acquisition.
+Règle consignée au §10.
+
+ESCM ne justifie pas de régénérer les listes : elle part avec le lot suivant,
+soit **53 contacts à rajouter au prochain scrape** (52 formation non enrichis
++ ESCM). Rappel demandé par Brice.
+
+**Correction sur les « 152 fiches en alerte »** : elles avaient été présentées
+comme à arbitrer avant livraison. C'est faux — la sélection pour Zeliq exigeait
+`_alerte` vide, donc aucune n'a jamais été enrichie ni livrée. Vérifié : 0 sur
+les 727 livrés. Il y en a 297 au total, c'est une réserve inexploitée, pas un
+défaut des listes. Détail et traitement recommandé au §10.

@@ -707,3 +707,56 @@ reprise sur fichier existant.
 
 ⚠️ `search_contacts` ne renvoie **aucun champ `city`** : la ville est vide sur
 toutes les lignes. La reprendre des fichiers de sourcing, qui l'ont.
+
+### Arbitrage du 02/12 : écoles qui enseignent le marketing
+
+Question posée : une école qui **enseigne** le marketing ou la communication
+est-elle un concurrent au sens du §2.1 ? Ses mots-clés contiennent les termes
+interdits, mais elle ne vend aucune prestation SEO.
+
+**Réponse de Brice : non, sauf exception.** Sur les cinq soumises, **une seule
+est gardée** :
+
+| Société | Verdict |
+|---|---|
+| **ESCM — École Supérieure de Commerce et de Management** | **gardée** |
+| Ades Bootcamp | écartée |
+| Le Quatre by ISCOM | écartée |
+| Stratégie Escape | écartée |
+| Educademy | écartée |
+
+**Règle à retenir** : une école dont l'enseignement porte *spécifiquement* sur
+le marketing, la communication, le e-commerce ou l'acquisition est **écartée**
+— elle est trop proche de notre métier. Une école de commerce généraliste
+comme l'ESCM reste une cible.
+
+### À rappeler au prochain scrape — demandé par Brice le 02/12
+
+**53 contacts à rajouter** :
+- les **52 contacts formation** non enrichis, arrêtés au plancher de crédits le
+  01/12 (`ZELIQ-RESTE-A-ENRICHIR-52.csv`, ~520 crédits) ;
+- **ESCM**, la seule école réintégrée à l'arbitrage ci-dessus.
+
+Brice ne veut pas régénérer les listes pour un seul contact : ESCM part dans le
+lot suivant.
+
+### Les fiches « en alerte » : ce que c'est, et pourquoi elles ne sont pas livrées
+
+⚠️ **Formulation corrigée.** Elles avaient été présentées comme « à arbitrer
+avant livraison » : c'est faux. La sélection pour l'enregistrement dans Zeliq
+exigeait `_alerte` vide, donc **aucune n'a été enregistrée, enrichie ni
+livrée**. Vérifié : 0 sur les 727 contacts livrés. Ce sont des fiches **mises
+de côté au sourcing**, une réserve inexploitée, pas un défaut des listes.
+
+**297 fiches au total**, réparties ainsi :
+
+| Motif | Nombre | Quoi en faire |
+|---|---|---|
+| **Personne hors de France** | **221** | la société est française, le dirigeant vit aux États-Unis, en Inde, au Canada… Le numéro serait étranger. À trancher : prospectables ou non ? |
+| Nom évoquant une agence web ou un studio | 68 | `shodo studio`, `campfire digital`, mais aussi `isart digital` et `école française digitale` qui sont des **écoles**. Indécidable sur le nom. |
+| Signalées comme agences par le sourcing | 18 | `i-media`, `target web`, `oka media`… même problème |
+| Groupe hors calibre PME | 8 | Oppo, Alcatel, Thomson, groupe Apave. §2.9 : priorité basse, pas exclusion |
+
+**La bonne méthode pour les 86 « agence ? »** : les passer dans FindKeywords au
+prochain lot et laisser les règles trancher sur les mots-clés. C'est ce qui a
+sorti 10 vrais concurrents sur 750 là où le nom n'en trahissait aucun.
