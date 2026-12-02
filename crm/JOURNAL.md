@@ -1169,3 +1169,36 @@ lettre, mais c'est le même piège que ci-dessus. **À trancher par Brice.**
 
 15 colonnes : nom, fonction, société, site, domaine, deux téléphones, deux
 e-mails, **Notes sur l'inscription**, LinkedIn, pays, ID Zeliq.
+
+### Contacts avec e-mail mais sans numéro — pour la séquence d'e-mails
+
+**58 contacts** : 39 en famille A, 19 en famille B. Ils ont un e-mail vérifié
+mais aucun numéro n'a été trouvé à l'enrichissement — inexploitables au
+téléphone, exploitables en cold email.
+
+Écartés au passage : les 10 clients du §8, et les adresses `@fake-linkedin.com`
+du §5. Aucun n'est sans domaine.
+
+⚠️ **Ils n'ont pas de mots-clés** : ils n'étaient pas dans le fichier envoyé à
+FindKeywords, qui ne couvrait que les 750 appelables. À repasser dans l'outil
+si on veut personnaliser les e-mails.
+
+⚠️ **Les règles du §2 n'ont pas été repassées sur leurs mots-clés**, faute de
+mots-clés. Seuls le nom et le domaine ont été filtrés au sourcing. Le risque
+qu'un concurrent du type Develink s'y cache est donc réel — 10 en ont été
+sortis sur 750 par cette seule passe.
+
+Livré : `EMAIL-SANS-NUMERO-58.csv`.
+
+### Reste ouvert au 02/12
+
+1. **152 fiches en alerte** du sourcing — noms évoquant une agence web,
+   personnes hors de France malgré une société française, groupes hors calibre
+   PME (Orange, Axians, Eutelsat…). Brice veut qu'on les lui rappelle.
+2. **52 contacts formation non enrichis**, arrêtés au plancher de crédits.
+   Solde Zeliq 2 524, le lot coûterait ~520 crédits.
+3. **4 écoles à arbitrer** : Ades Bootcamp, ESCM, Le Quatre by ISCOM,
+   Educademy, Stratégie Escape — elles enseignent le marketing sans vendre de
+   prestation SEO.
+4. **Résilier l'abonnement crédits Zeliq** — « Credit subscription (×10000) »
+   à 442,80 €, prochaine facture le 1er janvier 2027.
