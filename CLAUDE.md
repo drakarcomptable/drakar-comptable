@@ -920,6 +920,24 @@ les mots-clés étaient faux : `hiscale` (`hiscale.agency`, génération de lead
 et cold email), `moriah` (prospection B2B), `FLYAWAY` (conseil marketing),
 `utopia` (structure étudiante de l'ESSCA, domaine réel `essca.eu`).
 
+⚠️ **Ne JAMAIS re-scraper un échantillon : refaire les 100 %.** Le 02/12 j'ai
+re-scrapé 84 des 173 contacts à domaine discordant, « les plus suspects ».
+Les **118 restants** sont partis en production avec de faux mots-clés, et
+c'est Charles qui les a trouvés au téléphone le 03/12 — COMIT (« gestion CSE »
+au lieu de recrutement IT), Holis (« éco-conception » au lieu de logiciel de
+gestion de crise) et **Veltech**, qui est en réalité une agence web/SEO, donc
+un concurrent passé à travers le filtre.
+
+Re-scrape complet des 118 le 03/12 : 108 exploitables, 107 changés, et
+**7 fiches à retirer** dont 6 concurrents (`veltech.io`, `marqueblanche.com`,
+`ma-holding.fr`, `thank-you.io`, `ultimedia.fr`, `europeancitiesmarketing.com`)
+et 1 hors cible (`fabpeda.org`). Script : `rescrape118.py`.
+
+**Le signal le plus fiable pour détecter un mot-clé faux, ce sont les
+commerciaux** : ils notent les vrais mots-clés dans les remarques HubSpot
+(« vrai mots clés », « mauvais mots clés ») en taguant Brice. Relire ces notes
+périodiquement et appliquer leurs corrections.
+
 ### L'import HubSpot du 02/12 : le téléphone n'est pas passé
 
 Sur 503 contacts importés, **22 seulement avaient un numéro** dans HubSpot,
