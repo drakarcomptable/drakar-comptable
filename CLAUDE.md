@@ -938,6 +938,27 @@ commerciaux** : ils notent les vrais mots-clés dans les remarques HubSpot
 (« vrai mots clés », « mauvais mots clés ») en taguant Brice. Relire ces notes
 périodiquement et appliquer leurs corrections.
 
+### Les contacts sans e-mail sont un angle mort du contrôle
+
+Le contrôle « domaine de l'e-mail ≠ domaine Zeliq » ne peut rien dire des
+contacts à `@fake-linkedin.com` : ils n'ont pas d'e-mail réel. Ils sont donc
+**mécaniquement exclus de la vérification**, alors que le taux de domaine
+Zeliq erroné mesuré sur les contacts vérifiables est de **19 %**.
+
+**La parade : repasser FindKeywords par l'URL LinkedIn de la société**
+(`linkedin`, avec `website` et `domain` vides), qui est une source
+indépendante du domaine. Tous les contacts sourcés chez Zeliq en ont une,
+récupérable dans les fichiers `NET-*.csv` — ⚠️ pas par `external_id`, qui
+diffère entre le sourcing (`zeliq_123…`) et l'export des contacts (UUID),
+mais par prénom + nom.
+
+Mesure du 03/12 sur les 87 : 80 exploitables, **54 concordent**,
+**18 corrections sûres**, **15 à arbitrer**. Script : `rescrape_fake87.py`.
+
+Marqueur le plus parlant d'un domaine Zeliq faux : un **TLD étranger pour une
+société française** — `nextgeneration.ie`, `minitel.pt`, `mirror.it` sont des
+homonymes, pas les bonnes sociétés.
+
 ### L'import HubSpot du 02/12 : le téléphone n'est pas passé
 
 Sur 503 contacts importés, **22 seulement avaient un numéro** dans HubSpot,
