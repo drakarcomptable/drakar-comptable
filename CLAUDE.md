@@ -913,6 +913,26 @@ ses filtres de segment excluent déjà quiconque est ou a été en séquence. Un
 doublon jamais appelé ne gêne personne. **L'enjeu est l'argent** — ne pas
 repayer 0,43 € le numéro pour un contact déjà en base.
 
+### Nettoyer le nom de société : garder ce qui précède le tiret
+
+Demandé par Brice le 04/12 sur `iformap - institut de formation aux marchés
+publics`. Les annuaires et les balises `<title>` collent le slogan derrière le
+nom ; en liste d'appel, le commercial ne lit que le début et la colonne est
+illisible.
+
+**Règle : couper au premier séparateur et ne garder que ce qui précède** —
+tiret (`-`, `–`, `—`), barre verticale, deux-points, point médian, ou une
+parenthèse ouvrante. `aci technology : la maintenance informatique en
+Île-de-France` → `aci technology`. `Data&Data - The intelligence of luxury`
+→ `Data&Data`.
+
+⚠️ **Ne pas couper sur un tiret sans espaces** : `Nazar-Seo`, `be-infotech`,
+`thank-you` sont des noms entiers. Le séparateur, c'est un tiret **entouré
+d'espaces**.
+
+Mesure sur les 723 du 02/12 : **57 noms à raccourcir**. Fichier
+`NOMS-SOCIETES-A-NETTOYER.csv`. À appliquer au sourcing dès le prochain lot.
+
 ### Vérifier une sortie FindKeywords avant de la garder
 
 - **`vos services`** — sortie par défaut quand le scrape ne donne rien.
