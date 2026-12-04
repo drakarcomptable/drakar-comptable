@@ -36,7 +36,13 @@ chantier avance, modifier ce fichier et committer.
    d'intérim · agences de voyage · `géoréférencement` (topographie) ·
    `référencement fournisseurs` (centrale d'achat).
 2. **Hors cible** : organismes, fédérations, syndicats, CCI, associations,
-   clubs, ordres professionnels. Et les **ESN**.
+   clubs, ordres professionnels.
+   ⚠️ **Les ESN ne sont PLUS hors cible** — tranché par Brice le 04/12 :
+   « si c'est des ESN, on peut les laisser… au pire on les a déjà, autant
+   essayer ». Sur les 64 fiches que la relecture du 04/12 proposait d'écarter,
+   il n'a retenu que les **14 agences marketing / web**. Les 17 ESN, les
+   organismes et le reste sont **conservés**. Ne plus les soumettre à
+   l'arbitrage : seul le §2.1 (concurrent) écarte désormais.
    S'y ajoutent, tranchés le 26/11 : le **réseautage** (clubs d'affaires,
    cercles d'entrepreneurs, rencontres business) et le **secteur public**
    (marchés publics, commande publique, collectivités).
