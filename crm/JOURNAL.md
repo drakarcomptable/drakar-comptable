@@ -1370,3 +1370,83 @@ revient étranger. Méthode retenue : enrichir une vingtaine de fiches
 
 **Les 120 rejoignent donc la liste de rappel du prochain scrape**, qui passe de
 53 à **173 contacts** : 52 formation non enrichis + ESCM + les 120 expatriés.
+
+---
+
+## 03-04/12 — Relecture des 723 sites dans un vrai navigateur
+
+### Le déclencheur
+
+Charles remonte trois fiches aux mots-clés faux (COMIT, Holis, Veltech) et
+Brice montre son extension FindKeywords qui, elle, trouve les bons mots-clés
+sur `as-coproma.fr`. Diagnostic : **l'API lit le HTML brut côté serveur**, donc
+sur un site en JavaScript elle ne trouve rien et bascule en « Recherche web »,
+c'est-à-dire qu'elle devine. L'extension, elle, lit la page **rendue**.
+
+Le champ `source` de l'API le disait depuis le début : sur les 118 re-scrapés,
+seuls 75 venaient de « Site web », 34 de « Recherche web » et 9 de rien.
+
+### Ce qui a été fait
+
+Réseau de la session ouvert (liste blanche → accès libre, approuvé par Brice),
+puis `render_sites.cjs` : les 723 sites rendus avec Playwright, 6 en parallèle,
+titre + meta + H1/H2/H3 + menu extraits.
+
+⚠️ **Piège Playwright** : réutiliser une page d'un site à l'autre provoque des
+« Execution context was destroyed » dès qu'un site redirige. Taux de lecture
+5 % avec une page partagée, **86 % avec un contexte neuf par site**.
+
+**643 sites lus (89 %)**, 618 exploitables, 25 bloqués (Cloudflare, pages
+vides). Mots-clés rédigés depuis le texte réel, règles du §2 appliquées dans
+la même passe.
+
+| | Nombre |
+|---|---|
+| Mots-clés refaits | **486** |
+| Fiches proposées à l'exclusion | 64 |
+| À arbitrer | 43 |
+| Domaine douteux (le site lu n'est pas celui de la société) | 25 |
+
+### Arbitrage de Brice sur les 64
+
+**Seules les 14 agences marketing / web sont écartées.** Les 17 ESN, les
+organismes et le reste sont conservés — « au pire on les a déjà, autant
+essayer ». Le §2.2 est modifié en conséquence.
+
+### Le mécanisme de blocage, remis d'aplomb
+
+Les 14 concurrents étaient pour 5 d'entre eux **dans les séquences de
+prospection actives d'Adam et Charles**. Breeze les a désinscrits, puis :
+
+1. les 14 entreprises passées en `statut_prospection = Concurrent` ;
+2. les 14 contacts exclus **des deux listes d'appel seulement** ;
+3. ⚠️ refus de la proposition de Breeze d'exclure des **76 listes actives, dont
+   NE PAS PROSPECTER** — cette liste est dynamique sur
+   `statut_prospection ∈ (Ne jamais recontacter, Concurrent, Client)`, elle
+   doit justement les contenir ;
+4. **`NE PAS PROSPECTER` ajoutée en exclusion sur les listes 345 et 346.**
+   Vérifié : `excludedSegmentIds = [284]`.
+
+C'est le point le plus durable de la journée : toute entreprise marquée
+Concurrent, Client ou Ne jamais recontacter sort désormais automatiquement des
+listes d'appel, pour ce lot comme pour les suivants.
+
+### Imports HubSpot
+
+486 mots-clés (485 mises à jour, 1 création), puis 38 récupérés. Vérifiés dans
+le CRM à chaque fois.
+
+⚠️ **Un doublon créé** : `eugenie.billette@relaisante.com` au lieu de mettre à
+jour `contact@relaisante.com`. Mon fichier portait une adresse, le CRM une
+autre. La fiche créée est vide, à supprimer.
+
+### Reste ouvert
+
+1. **57 noms de société à raccourcir** (`NOMS-SOCIETES-A-NETTOYER.csv`).
+2. **43 fiches à arbitrer** et **25 au domaine douteux**.
+3. **12 fiches illisibles** gardent des mots-clés faux : à vider ou à refaire.
+4. Filtre « Dernier contact est inconnu » sur les deux listes, pour sortir les
+   26 déjà appelés.
+5. Supprimer le doublon RelaiSanté.
+6. Prochain scrape : **173 contacts** à rajouter (52 formation + ESCM + 120
+   expatriés).
