@@ -645,8 +645,21 @@ inscription. C'est pour ça qu'ils achètent.
 | Diplôme ou certification | RNCP, CQP, BPJEPS, Qualiopi, bachelor, mastère, titre professionnel, bac+3/+5 | aucun |
 | Alternance, apprentissage, VAE | oui | non |
 | Lieu physique | campus, centre de formation | aucun |
-| Qui paie | OPCO, CPF, entreprise, étudiant | le particulier |
+| Qui paie | OPCO, CPF, entreprise, étudiant | — *(voir correction ci-dessous)* |
 | Vocabulaire rédhibitoire | — | coach de vie, coach personnel, coach mental, développement personnel, PNL, sophrologie, naturopathie, hypnose, bien-être |
+
+⚠️ **« Vendre au particulier » n'est PAS un motif d'exclusion** — corrigé par
+Brice le 04/12 : *« si ça vend aux particuliers mais que c'est une entreprise
+qui a au moins 7-8 salariés, c'est OK. C'est si c'est une personne seule dans
+sa boîte »*. Le vrai critère est le **§2.8 (structure solo)**, pas le client
+final. Artesane, Axonia, Play-Well, Prepfection vendent à des particuliers et
+sont des cibles normales.
+
+⚠️ **Et le risque solo est structurellement nul sur un lot Zeliq** : le
+sourcing ne tire que les tranches **11-50 et 51-200 salariés**. Vérifié sur les
+43 fiches mises en arbitrage le 04/12 — **0 portait un marqueur du §2.8**
+(société au nom de la personne, intitulé freelance ou coach). Ne plus mettre
+une fiche en arbitrage pour ce motif.
 
 ⚠️ **Le bruit de la famille B est son problème principal.** Sur le périmètre
 large (6 codes industrie, 3 762 contacts), **7 des 10 premiers résultats sont
