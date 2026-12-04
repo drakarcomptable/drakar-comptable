@@ -1019,6 +1019,59 @@ arrivés. Seule la colonne téléphone a sauté au mapping.
 `mobilephone`** : c'est la propriété déjà utilisée par les fiches existantes et
 celle qu'affiche la vue de liste des commerciaux.
 
+### L'association contact ↔ entreprise : quatre pièges, mesurés le 04/12
+
+Quatre imports successifs (87, 87, 78, puis 78) ont échoué à rattacher des
+contacts à leur entreprise. Aucun n'était un problème de mappage. Dans l'ordre
+où ils mordent :
+
+1. **L'écran « Plusieurs objets » n'existe pas dans l'import simplifié.**
+   Le flux par défaut s'intitule « Importer un fichier pour créer et mettre à
+   jour **contacts** », en 3 étapes. Il ne sait faire qu'un seul objet, et ne
+   dit jamais qu'il refuse les associations : la colonne **New Associations**
+   de l'historique d'import reste simplement à `--`. La sortie est le lien
+   **« flux d'import avancé »**, en bas de ce premier écran. Le flux avancé a
+   4 étapes (Type → Chargement → Plan → Détails) et c'est à l'étape **Type**
+   qu'on coche **Contacts ET Entreprises**.
+
+2. **Un import de contacts seuls ne touche JAMAIS l'association.** Il réécrit
+   la propriété texte `company` du contact — qui s'affiche dans la vue de
+   liste — sans rien changer à l'entreprise rattachée, celle qu'affiche
+   l'en-tête de la fiche. D'où le symptôme : « Kaspr » dans la liste,
+   « Cto chez fake-linkedin.com » sur la fiche.
+
+3. **L'outil d'import refuse la création d'entreprises, même à un super
+   admin.** Au « Choisir comment importer Entreprises », les deux options
+   *Créer* sont grisées : « Vous n'avez pas l'autorisation requise pour créer
+   Entreprises ». La page Utilisateurs affiche pourtant l'encadré « Les super
+   administrateurs peuvent accéder à presque tout », et
+   `discover_hubspot_schema` renvoie `writeAccess: AVAILABLE` sur COMPANY.
+   C'est donc une restriction propre à l'outil d'import, pas au compte.
+   **La parade : passer par `manage_crm_objects`**, qui crée l'entreprise et
+   l'association en un seul appel, par lots de 10 maximum. 78 fiches créées
+   et associées en 8 appels, 0 échec.
+
+4. **Recocher « Créer et associer des Entreprises à des Contacts » déclenche
+   un balayage immédiat de toute la base.** Le libellé le dit : « Associer les
+   Contacts **actuels** et nouvellement ajoutés ». Les fiches
+   `fake-linkedin.com` (297 contacts) et `fake-linkedin.fr` ont été recréées
+   à la seconde où la case a été recochée, avant que la liste noire ne soit
+   enregistrée.
+   **Toujours remplir la liste noire AVANT de recocher.** Le lien est
+   accessible case décochée.
+
+**La liste noire existe et c'est le bon outil** : ⚙ → Gestion des données →
+Objets → **Entreprises** → Automatisation → **« Désactiver les associations
+automatiques pour un domaine »**. Y figurent désormais `fake-linkedin.com`,
+`fake-linkedin.fr` et `gmail.com`. Ne pas décocher la case elle-même : c'est
+ce mécanisme qui rattache correctement `julien@modulotech.fr` à Modulotech.
+
+⚠️ **Les ~219 autres contacts `@fake-linkedin.com` sont réparables
+gratuitement.** Les vieilles fiches de l'import LinkedIn de 2024-2025 ont déjà
+le bon nom dans le champ texte `company` — Moovency, Greenitsolutions, Bys
+Maquillage… Il suffit de l'exporter et de le réinjecter par `manage_crm_objects`
+comme pour les 78. Rien à chercher, rien à payer.
+
 ### Livraison finale du 02/12
 
 | Liste | Contacts | Téléphone | E-mail | Mots-clés |

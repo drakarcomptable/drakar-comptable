@@ -1450,3 +1450,72 @@ autre. La fiche créée est vide, à supprimer.
 5. Supprimer le doublon RelaiSanté.
 6. Prochain scrape : **173 contacts** à rajouter (52 formation + ESCM + 120
    expatriés).
+
+---
+
+## 04/12 — Réparation des associations entreprise (87 fiches sans e-mail réel)
+
+### Passe « encore en poste » sur les 87
+
+`mcp__FullEnrich__search_people`, gratuit, un appel par personne. Méthode
+retenue après un faux départ : **nom seul + `limit: 3` sort des homonymes qui
+saturent les résultats** (Giuseppe De Santis : 186 fiches, toutes italiennes,
+la bonne n'apparaissait pas). La bonne requête est **`person_names` +
+`current_company_domains`, `limit: 1`** — un résultat = en poste, zéro = à
+vérifier. Les 5 « suspects » de la première passe étaient tous des faux
+positifs.
+
+| Verdict | Nb |
+|---|---|
+| Plus en poste (confirmé) | 3 |
+| Fiche à jeter (pas une personne / société étrangère) | 3 |
+| Hors cible (§2) | 3 |
+| Introuvable (doute, pas preuve) | 11 |
+| Domaine faux | 2 |
+| À arbitrer | 6 |
+| En poste, propre | 59 |
+
+Soit **9 retraits fermes sur 87 (10 %)**, 23 % avec les introuvables. Ordre de
+grandeur cohérent avec les 24 % mesurés sur la liste A1.
+
+Hypothèse validée : **l'absence d'e-mail professionnel trouvé par
+l'enrichisseur est un marqueur de départ**. Omar Ghorbel (Kaspr, parti en mai
+2025) venait de ce lot. C'est pourquoi les 87 ont été traités en priorité
+plutôt que les 723.
+
+⚠️ **Limite de l'outil** : `search_people` plafonne à 10 résultats sans
+pagination, donc un appel par contact. 87 passent dans une session, 723 non.
+Pour les 636 restants il faudra une clé API FullEnrich et un script.
+
+Fichiers : `crm/sourcing/VERIF-POSTE-FAKE-87.csv` / `.xlsx`,
+`crm/sourcing/CORRECTION-SOCIETES-FAKE-78.csv` / `.xlsx` (les 87 moins les 9
+retraits, plus la correction `mirror.it` → `mirrorforfashion.com`).
+
+### L'association réparée par l'API, pas par l'import
+
+Quatre imports pour rien avant de comprendre — détail des quatre pièges dans
+CLAUDE.md §10. Résumé : l'import simplifié ne fait qu'un objet, un import de
+contacts ne touche pas l'association, l'outil d'import refuse la création
+d'entreprises même à un super admin, et recocher l'association automatique
+relance un balayage de toute la base.
+
+Fait par `manage_crm_objects`, 8 lots de 10 : **78 entreprises créées, 78
+associations, 0 échec.** Puis suppression des deux fiches `fake-linkedin`
+(297 + 1 contacts), liste noire posée sur `fake-linkedin.com`,
+`fake-linkedin.fr` et `gmail.com`.
+
+Vérifié après coup : les 78 pointent sur leur vraie société, les deux fiches
+bidon n'existent plus.
+
+### Reste à faire
+
+- **219 contacts `@fake-linkedin.com`** encore sans entreprise : réparables
+  gratuitement depuis leur champ texte `company`, même méthode.
+- **9 fiches à retirer** des listes d'appel (voir `VERIF-POSTE-FAKE-87`).
+- **6 fiches à arbitrer** par Brice.
+- **636 contacts** à passer en vérification « encore en poste » — nécessite
+  une clé API FullEnrich.
+- Imports en attente : `MOTSCLES-ARBITRES-37`, `MOTSCLES-A-VIDER-37`,
+  `NOMS-SOCIETES-A-NETTOYER` (57), `CORRECTION-NOMS-ENTREPRISES` (47).
+- Filtre « Dernier contact — est inconnu » à ajouter aux listes 345 et 346.
+- Doublon RelaiSanté à supprimer (`945656029381`).
