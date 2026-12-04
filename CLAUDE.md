@@ -661,6 +661,17 @@ sourcing ne tire que les tranches **11-50 et 51-200 salariés**. Vérifié sur l
 (société au nom de la personne, intitulé freelance ou coach). Ne plus mettre
 une fiche en arbitrage pour ce motif.
 
+⚠️ **« Ça ne se voit pas de thune » : nouveau motif d'exclusion**, donné par
+Brice le 04/12 sur `artesane` (cours d'artisanat en ligne). Deux signaux
+cumulés sur le site du prospect :
+- **panier moyen affiché et petit** — cours à l'unité, abonnement à quelques
+  euros, pas de devis ni de tarif « sur demande » ;
+- **pas de réseau LinkedIn** — page absente, vide ou sans activité.
+
+Une société peut être une vraie entreprise, vendre à des particuliers et
+rester hors cible pour cette seule raison : elle n'a pas le budget d'une
+prestation SEO. À distinguer du §2.8, qui vise la structure solo.
+
 ⚠️ **Le bruit de la famille B est son problème principal.** Sur le périmètre
 large (6 codes industrie, 3 762 contacts), **7 des 10 premiers résultats sont
 des associations étudiantes** — LinkedIn classe les BDE et clubs de filière en
