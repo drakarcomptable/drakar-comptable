@@ -173,6 +173,49 @@ peut-être autant l'allocation du temps que la qualité intrinsèque de la donn�
 
 ---
 
+## 2ter. Relancer les prospects jamais convertis — chantier ouvert
+
+Idée de Brice, 09/12, déclenchée par **Robin Caillaud** (`robin@thefrankieshop.com`,
+CMO de The Frankie Shop) : il a pris un rendez-vous avec Maël le 14/12 alors
+qu'il était en séquence de phoning. Ce que dit sa fiche :
+
+| | |
+|---|---|
+| Fiche créée le | **24/04/2024** — deux ans et demi |
+| Inscrit en séquence | `Charles Data Tech B2B + autres`, le **26/10/2026** |
+| E-mails de séquence reçus | **5** |
+| Délai inscription → RDV | **6 semaines** |
+| Mots-clés | « Vêtements designer pour femmes, Manteaux et blazers » |
+
+⚠️ **Deux choses vont contre nos propres règles**, et c'est pour ça que le cas
+est intéressant :
+- la fiche est **antérieure à octobre 2026**, donc P3 au sens du §2bis — le
+  degré qui convertit à 0,4 % ;
+- The Frankie Shop est une marque de **mode**, hors des quatre familles du §10.
+
+**Vivier mesuré le 09/12** — contacts avec un téléphone, déjà passés en
+séquence, aujourd'hui hors séquence, et sans aucune transaction :
+
+| Période d'inscription | Contacts |
+|---|---|
+| 2026 | **9 030** |
+| **Total toutes années** | **19 041** |
+
+**C'est plus que les ~16 000 à 17 000 contacts achetables du TAM Zeliq (§9), et
+ça ne coûte rien.** D'où l'intérêt du chantier.
+
+**Ce qu'il faut mesurer avant de lancer**, et qui n'est pas fait : sur les
+contacts déjà passés en séquence sans résultat, combien ont fini par créer une
+transaction lors d'un second passage ? Un seul cas ne renverse pas la mesure
+du §2bis sur 2 420 contacts. Tant que ce taux n'est pas mesuré, on ne sait pas
+si la relance vaut mieux que de la data neuve.
+
+⚠️ Croiser impérativement avec le §8 (clients non protégés) et le §3 : beaucoup
+de ces 19 041 sont hors séquence **parce qu'ils ont été désinscrits**, pas
+parce qu'ils n'ont jamais répondu.
+
+---
+
 ## 3. Le mécanisme de blocage de la prospection
 
 Brice bloque clients, anciens clients et concurrents en les **inscrivant dans
