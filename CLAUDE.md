@@ -301,11 +301,50 @@ Charles Letellier `811240668` · Tyliann Tyrakowski `1793453769`
   erreur *« Result window is too large »*. Pour sortir une table entière,
   paginer par clé : `WHERE hs_object_id > <dernier id> ... ORDER BY hs_object_id
   ASC`, puis repartir à `OFFSET 0`. Vérifié sur les 31 156 sociétés.
-- **`hs_crm_search.ilsListIds` ne fonctionne plus** dans `query_crm_data` :
-  *« Could not resolve a CRM object type from 'hs_crm_search' »*, y compris sur
-  une requête mono-objet. Passer par `query_segments` —
-  `GetSegmentMembersQuery` pour les membres, `PreviewSegmentQuery` avec
-  `IN_LIST(list = N)` pour les comptages.
+- ⚠️ **`hs_crm_search.ilsListIds` refonctionne** (vérifié le 21/12). Il avait
+  renvoyé *« Could not resolve a CRM object type from 'hs_crm_search' »* début
+  décembre ; aujourd'hui `SELECT COUNT(hs_object_id) FROM CONTACT WHERE
+  hs_crm_search.ilsListIds = '95'` répond correctement. ⚠️ Le compte n'est pas
+  dans `results` mais dans la ligne **`instructions`** de la réponse
+  (« The total count is 2483. ») — `results` revient vide, ce qui peut faire
+  croire à tort que la liste est vide.
+  Pour les membres eux-mêmes, passer par `query_segments` —
+  `GetSegmentMembersQuery`. `SearchSegmentsQuery` trouve une liste par son nom,
+  `GetSegmentQuery` rend sa définition et, avec `includeUsage`, ce qui s'en sert.
+  ⚠️ Une liste interne de HubSpot (exclusions d'un segment, inscription d'un
+  workflow, enregistrements d'un import) est refusée par `GetSegmentQuery` :
+  elle n'est lisible que par ce qui l'utilise.
+
+### Les listes de cold call — inventaire du 21/12
+
+| ID | Nom | Type |
+|---|---|---|
+| **95** | **Liste Nazar SEO - COLD CALL** | dynamique, **2 483 contacts** |
+| 113 | Liste Nazar SEO - COLD CALL - Mots Clés | dynamique, **0 contact** |
+| 38 | [Call] All Contacts Cold Call | dynamique |
+| 76 | [Call] All Contacts Cold Call - non attribué | dynamique |
+| 40 / 41 | [Call] Liste Brice / Charles Cold Call | dynamiques |
+| 80 / 81 / 82 | [Call] Brice / Charles / Tyliann Cold Call - SEPTEMBRE | dynamiques |
+| 192 | All contact without - All Cold Call | dynamique |
+| 211 | Data Call - Brice ancien cold call | dynamique |
+| 155 | Liste COLD Call - Outils Louis | dynamique |
+| 28 / 29 | Cold Call Charles / #2 | statiques |
+| 151 | Liste Cold Call Relance 1.csv | statique |
+| 146 | Test 2 - Cold Call Relance | statique |
+
+**Filtre de la 95** — c'est la liste « pot commun » :
+`num_associated_deals` vide ou nul · `jobtitle` contient un intitulé de
+dirigeant (21 variantes : cofondateur, gérant, CEO, COO, PDG, associé, owner,
+président, dirigeant, partner…) · **`hubspot_owner_id IS NULL`** · l'entreprise
+associée n'a aucune transaction ouverte. Elle sert aussi de filtre à une liste
+interne (162).
+
+⚠️ **La 113 est la même chose plus `mots_cles_site_web IS NOT NULL` sur
+l'entreprise, et elle est vide.** Ce n'est pas que la propriété soit vide —
+**1 055 entreprises la renseignent** — c'est que l'intersection avec les autres
+critères ne sort rien. Et attention, `mots_cles_site_web` est une propriété
+**d'entreprise**, distincte de `hs_content_membership_notes` qui porte les
+mots-clés **du contact** et que nous alimentons (§4).
 
 ### Une séquence « Interrompue » ne libère pas le contact
 HubSpot marque l'inscription interrompue **sans écrire**
