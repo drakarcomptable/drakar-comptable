@@ -6,7 +6,29 @@ en lecture seule. Les règles et les identifiants vérifiés sont dans
 
 ---
 
-## 21 décembre 2026
+## 21 décembre 2026, 17h44
+
+Premier déclenchement réussi de la tâche depuis sa création le 16 novembre.
+Écart mesuré par rapport à la ligne de 9h45, le même jour.
+
+| indicateur | 9h45 | 17h44 | écart |
+|---|---|---|---|
+| Séquences bloquées | 3 577 | **3 526** | **-51** |
+| Clients non étiquetés | 13 | 13 | 0 |
+| Héritage Tyliann | 13 657 | 13 657 | 0 |
+| E-mails fabriqués | 5 779 | 5 779 | 0 |
+| Étape Mbrice | 38, dont 1 sans contact | 38, dont 1 | 0 |
+
+Cinquante et un contacts sont sortis de l'état « inscrit en séquence » dans la
+journée. C'est le seul mouvement, et il va dans le bon sens. Rien ne s'est
+dégradé.
+
+Les treize clients non étiquetés sont exactement les mêmes qu'à 9h45, mêmes
+entreprises, mêmes Record ID. Voir la liste dans l'entrée précédente.
+
+---
+
+## 21 décembre 2026, 9h45
 
 Première entrée. La veille était programmée depuis le 16 novembre mais
 n'avait jamais produit de ligne : elle lisait `CLAUDE.md`, qui vivait
