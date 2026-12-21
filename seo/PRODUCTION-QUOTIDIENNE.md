@@ -101,11 +101,37 @@ Aucun chiffre inventé. Les trous se marquent `[ ]` et se listent.
 
 ---
 
-## Où pousser
+## Où pousser, et comment la page arrive en ligne
 
 Branche de développement : `claude/youthful-dirac-hq8gun`.
-Jamais sur `main` sans autorisation explicite.
+**Jamais sur `main`.** Brice a tranché le 21 décembre 2026 : chaque
+page passe par une pull request qu'il valide lui-même.
 
-**Une page commitée n'est pas une page en ligne.** Tant que la branche
-n'est pas fusionnée, rien n'est publié et il n'y a rien à soumettre à
-l'indexation.
+Le cycle d'une journée :
+
+    git fetch origin
+    git checkout claude/youthful-dirac-hq8gun
+    git merge --ff-only origin/main     # repartir du main a jour
+    # ... ecrire, generer, controler ...
+    git push origin claude/youthful-dirac-hq8gun
+    # ... ouvrir la pull request ...
+
+L'avance rapide fonctionne parce que la pull request de la veille a été
+fusionnée. Si elle échoue, c'est qu'elle ne l'a pas été : on continue
+sur la branche telle quelle, et la pull request ouverte reçoit un
+commit de plus. **Ne jamais forcer un push, ne jamais réécrire
+l'historique** : la tentative a été refusée à juste titre le 21
+décembre, et l'avance rapide obtient le même résultat sans rien
+détruire.
+
+**Une page commitée n'est pas une page en ligne.** Tant que la pull
+request n'est pas fusionnée, rien n'est publié et il n'y a rien à
+soumettre à l'indexation.
+
+## Après la fusion
+
+Soumettre l'URL dans la Search Console, « Inspection de l'URL » puis
+« Demander une indexation ». Cette étape reste manuelle : l'API
+d'indexation de Google ne couvre officiellement que les offres
+d'emploi et les retransmissions en direct, pas les pages ordinaires.
+Vérifié le 21 décembre 2026.
