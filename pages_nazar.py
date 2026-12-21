@@ -72,6 +72,12 @@ def voisins(*slugs):
                                 'Comment ChatGPT sélectionne ce qu’il cite.'),
       'accueil': ('/', 'NAZAR, agence SEO et GEO',
                   'Qui nous sommes, ce que nous faisons et pour qui.'),
+      'ai-mode': ('/blog/ai-mode', 'AI Mode de Google',
+                  'Le mode IA de Google, et comment y être cité.'),
+      'geo-vs-seo': ('/blog/geo-vs-seo', 'GEO et SEO',
+                     'Ce qui sépare les deux, et pourquoi il faut les deux.'),
+      'llms-txt': ('/blog/llms-txt', 'llms.txt',
+                   'Le fichier destiné aux modèles, et ce qu’il change.'),
     }
     return [c[s] for s in slugs]
 
@@ -869,6 +875,220 @@ PAGES += [
    'bouton': 'Demander un audit gratuit'},
 },
 
+# --------------------------------------------------------------------------
+{
+ 'slug': 'ai-mode',
+ 'cible': {'mot': 'ai mode', 'volume': 22200, 'kd': 17,
+           'notes': 'mode ia google, ia mode. Intention mixte : beaucoup '
+                    'cherchent a UTILISER la fonctionnalite, pas a se '
+                    'referencer. Page de notoriete, pas d acquisition.'},
+ 'parent': 'blog', 'date': '2026-12-21',
+ 'fil': 'AI Mode',
+ 'titre': 'AI Mode de Google : comment y être cité | NAZAR',
+ 'desc': 'AI Mode, le mode IA de Google, est en France depuis juillet 2026. '
+         'Comment il fabrique ses réponses, et comment devenir une source '
+         'qu’il cite.',
+ 'kick': 'Article',
+ 'h1': 'AI Mode : le mode IA de Google, et ce qu’il change pour votre visibilité',
+ 'resume': 'Le mode IA de Google répond par un texte rédigé au lieu d’une liste '
+           'de liens. Comment il choisit ses sources, et ce qu’il faut faire '
+           'pour en être une.',
+ 'chapo': 'AI Mode est l’onglet de Google qui répond à votre question par un '
+          'texte rédigé, au lieu d’afficher une liste de liens. Il est '
+          'disponible en France depuis le 22 juillet 2026, gratuitement, dans '
+          'le navigateur et dans l’application Google. Pour une entreprise, il '
+          'déplace la question : il ne s’agit plus seulement d’être classé, il '
+          's’agit d’être cité.',
+ 'bouton': 'Demander un audit GEO gratuit',
+ 'prio': '0.8',
+ 'llms': 'AI Mode, le mode IA de Google : fonctionnement par query fan-out, '
+         'consequences pour les entreprises, et methode pour devenir une '
+         'source citee.',
+ 'blocs': [
+   {'note': 'L’essentiel',
+    'h2': 'AI Mode : l’essentiel en une minute',
+    'tete': 'AI Mode est un mode de recherche à part entière, accessible depuis '
+            'un onglet « Mode IA » à côté de « Tous », « Images » et '
+            '« Actualités ». Vous posez une question en langage naturel, et '
+            'Google renvoie une réponse rédigée accompagnée de quelques liens '
+            'sources.',
+    'pts': ['<b>Ce n’est pas l’aperçu IA.</b> L’aperçu IA est l’encadré qui '
+            's’affiche en haut des résultats classiques. AI Mode est un onglet '
+            'distinct, où il n’y a plus de résultats classiques du tout.',
+            '<b>C’est gratuit et c’est dans Google.</b> Pas d’abonnement, pas '
+            'd’application à installer. Les modèles les plus récents sont en '
+            'revanche réservés aux abonnés Google AI.',
+            '<b>La France a attendu.</b> La fonctionnalité existait aux '
+            'États-Unis depuis mai 2025. Son arrivée en France, le 22 juillet '
+            '2026, a été retardée par des obstacles réglementaires.'],
+    'tableau': {'entetes': ['', 'Aperçu IA', 'Mode IA'],
+                'lignes': [
+                  ['Où', 'En haut des résultats classiques', 'Un onglet séparé'],
+                  ['Résultats classiques', 'Toujours présents en dessous',
+                   'Absents'],
+                  ['Forme de la question', 'Une recherche ordinaire',
+                   'Une question en langage naturel, souvent longue'],
+                  ['Conversation', 'Non', 'Oui, on peut relancer']]},
+    'fin': ['La confusion entre les deux est la plus répandue, et elle a une '
+            'conséquence pratique : une entreprise citée dans l’aperçu IA n’est '
+            'pas forcément citée dans le Mode IA, et inversement. Ce sont deux '
+            'emplacements à vérifier séparément.']},
+
+   {'note': 'Mécanisme', 'sombre': True,
+    'h2': 'Comment ça fonctionne, étape par étape',
+    'tete': 'Google décompose votre question avant d’y répondre. Ce mécanisme '
+            'porte un nom, et Google le documente lui-même : le <i>query '
+            'fan-out</i>, l’éclatement de la requête en plusieurs recherches '
+            'lancées en parallèle.',
+    'etapes': [
+      {'t': 'Vous posez une question', 'part': '100%',
+       'd': 'En langage naturel, souvent plus longue qu’une recherche '
+            'ordinaire. Par exemple : quelle agence choisir pour être visible '
+            'sur ChatGPT.'},
+      {'t': 'Google la découpe en sous-questions', 'part': '72%',
+       'd': 'Pas une recherche, mais plusieurs, lancées en même temps sur des '
+            'angles différents. L’exemple donné par Google : pour « comment '
+            'réparer une pelouse envahie de mauvaises herbes », il lance aussi '
+            '« meilleurs herbicides » et « désherber sans produits chimiques ».'},
+      {'t': 'Il récupère des pages pour chacune', 'part': '40%',
+       'd': 'Dans son index habituel. Une page non indexée, ou inéligible à '
+            'l’affichage d’un extrait, ne peut pas entrer ici. C’est la '
+            'condition que Google énonce explicitement.'},
+      {'t': 'Il rédige une réponse unique', 'part': '15%', 'cle': True,
+       'ici': 'Quelques sources seulement sont citées',
+       'd': 'À partir de ces pages, puis il en cite une poignée. C’est à cette '
+            'étape que se joue votre présence, et elle ne dépend pas seulement '
+            'de votre position sur la requête de départ.'}],
+    'fin': ['Google documente l’existence du fan-out dans son '
+            '<a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" '
+            'rel="nofollow">guide d’optimisation pour les fonctionnalités d’IA '
+            'générative</a>, mais ne publie ni les sous-requêtes exécutées, ni '
+            'les critères de sélection des sources. Tout ce qui circule au-delà '
+            'relève de l’observation, pas de la documentation.',
+            'Le même guide contient un avertissement que peu de monde relaie : '
+            '<b>créer une page distincte pour chaque variation de sous-requête, '
+            'dans le but de peser sur les réponses, relève de la politique '
+            'anti-spam sur le contenu produit à grande échelle.</b> La bonne '
+            'réponse n’est donc pas de multiplier les pages, mais de couvrir '
+            'les sous-questions à l’intérieur de celles qui existent.']},
+
+   {'note': 'Conséquences', 'sombre': True,
+    'h2': 'Ce que ça change pour une entreprise',
+    'tete': 'Trois conséquences concrètes, dans l’ordre où elles vous '
+            'atteindront. Elles tiennent toutes à la même cause : une réponse '
+            'rédigée n’a de la place que pour quelques sources, là où une page '
+            'de résultats en affichait dix.',
+    'pts': ['<b>Le trafic de haut de tunnel se tarit.</b> Les questions de '
+            'définition trouvent leur réponse dans le Mode IA sans clic. Les '
+            'pages qui vivaient de ces questions perdront des visiteurs, même '
+            'en restant bien classées.',
+            '<b>La citation devient l’actif.</b> Être la quatrième source citée '
+            'n’a pas la même valeur qu’être la quatorzième d’une page de '
+            'résultats : au-delà de la poignée retenue, vous n’existez pas.',
+            '<b>Un concurrent peut être cité à votre place sur votre propre '
+            'marché.</b> C’est le cas que nous voyons le plus souvent en audit : '
+            'une question d’achat renvoie une réponse qui nomme trois '
+            'concurrents et pas vous, alors que vous êtes bien classé sur '
+            'Google. Les deux mécanismes sont distincts.'],
+    'fin': ['L’ampleur se mesure. Sur les 364 pages de résultats que nous avons '
+            'relevées les 18 et 19 décembre 2026 pour construire notre plan '
+            'éditorial, 357 affichaient déjà une réponse générée par Google. '
+            'Autrement dit, la question n’est plus de savoir si votre marché '
+            'est concerné.',
+            'Ce qu’il faut en faire : couvrir explicitement les sous-questions '
+            'probables de votre marché, écrire des passages qui se tiennent '
+            'seuls, et exister ailleurs que sur votre site, car Google compose '
+            'aussi à partir d’annuaires, d’avis et de pages tierces. C’est le '
+            'travail que nous appelons le GEO, et que nous '
+            '<a href="/blog/geo-vs-seo">distinguons du SEO classique</a>.']},
+
+   {'note': 'Accès',
+    'h2': 'Comment activer le Mode IA ?',
+    'tete': 'Il n’y a rien à activer. Sur une recherche Google, l’onglet '
+            '« Mode IA » apparaît dans la barre d’outils, à côté de « Tous » et '
+            '« Images ». Vous pouvez aussi aller directement sur google.com/ai, '
+            'ou utiliser l’application Google sur Android et iOS.',
+    'ol': ['Lancez une recherche sur Google, depuis un navigateur ou '
+           'l’application.',
+           'Repérez l’onglet « Mode IA » dans la barre d’outils, au-dessus des '
+           'résultats.',
+           'Posez votre question en entier, comme vous la diriez à quelqu’un.'],
+    'fin': ['Si l’onglet ne s’affiche pas : vérifiez que vous êtes connecté à un '
+            'compte Google, que la langue de l’interface est bien le français, '
+            'et que vous n’êtes pas en navigation privée. Le déploiement s’est '
+            'fait par vagues, et certains comptes l’ont reçu plus tard que '
+            'd’autres. Google détaille les conditions d’accès dans son '
+            '<a href="https://support.google.com/websearch/answer/16011537" '
+            'rel="nofollow">aide officielle</a>.']},
+
+   {'note': 'Définition',
+    'h2': 'C’est quoi AI Mode ?',
+    'tete': 'AI Mode est le nom anglais du Mode IA de Google : un mode de '
+            'recherche qui répond par un texte rédigé plutôt que par une liste '
+            'de liens. Il s’appuie sur les modèles Gemini et sur l’index de '
+            'Google.',
+    'corps': ['La différence avec un assistant comme ChatGPT tient en un point : '
+              'AI Mode est adossé à l’index de recherche de Google et cite ses '
+              'sources sous la réponse. Ce n’est pas une conversation libre, '
+              'c’est une recherche reformulée. La conséquence est directe pour '
+              'une entreprise : ce qui vous rend citable dans l’un ne vous rend '
+              'pas automatiquement citable dans l’autre. Nous détaillons ce '
+              'mécanisme de sélection sur <a href="/referencement-ia">cette '
+              'page</a>.']},
+
+   {'note': 'Homonymie',
+    'h2': 'Qu’est-ce que l’IA mode ?',
+    'tete': 'C’est la même chose, écrite dans l’autre sens, et c’est une requête '
+            'que beaucoup de gens tapent en cherchant le Mode IA de Google.',
+    'corps': ['Attention toutefois à une homonymie qui fausse les recherches : '
+              '« IA mode » désigne aussi, dans un tout autre contexte, '
+              'l’intelligence artificielle appliquée à l’industrie de la mode et '
+              'du vêtement. Si vous cherchez des outils de création de vêtements '
+              'par IA, ce n’est pas de cela qu’il est question ici.']},
+
+   {'note': 'À faire',
+    'h2': 'Ce que nous recommandons de faire dès maintenant',
+    'tete': 'Quatre gestes, dans cet ordre, et sans aucun outil payant. Le '
+            'premier compte plus que les trois autres : tant que vous n’avez pas '
+            'relevé ce que le Mode IA répond sur votre marché, tout le reste est '
+            'une supposition.',
+    'ol': ['Posez au Mode IA les cinq questions que posent vos prospects. Notez '
+           'qui est cité. Datez la capture.',
+           'Vérifiez que vos pages répondent en tête de section, et non après '
+           'trois paragraphes d’introduction.',
+           'Ajoutez un fichier <a href="/blog/llms-txt">llms.txt</a> à la racine '
+           'de votre site.',
+           'Refaites le relevé un mois plus tard. C’est la seule mesure qui '
+           'vaille : la position dans les réponses, pas le trafic.'],
+    'fin': ['Si vous préférez que ce relevé soit fait devant vous, c’est l’objet '
+            'de notre <a href="/audit-geo">audit GEO</a>, et il est gratuit.']}],
+ 'faq': [
+   ('Le Mode IA remplace-t-il les résultats de recherche classiques ?',
+    'Non. Le Mode IA est un onglet distinct, à côté de « Tous » et « Images ». '
+    'Les résultats classiques restent accessibles et continuent de fonctionner. '
+    'Ce qui change est la part des recherches qui trouvent leur réponse sans '
+    'passer par eux.'),
+   ('Y a-t-il de la publicité dans le Mode IA en France ?',
+    'Aucune publicité n’était prévue dans ce format en France au moment du '
+    'lancement, en juillet 2026. C’est une décision qui peut évoluer, et elle '
+    'diffère déjà de ce qui se pratique aux États-Unis.'),
+   ('Comment savoir si mon entreprise est citée dans le Mode IA ?',
+    'En posant vous-même les questions de vos acheteurs dans l’onglet Mode IA, '
+    'et en relevant les noms cités sous la réponse. Une mesure isolée ne dit '
+    'rien : ces réponses varient d’une semaine à l’autre, il faut donc répéter '
+    'le relevé.'),
+   ('Faut-il créer une page par sous-question du fan-out ?',
+    'Non, et Google l’écrit explicitement dans son guide : créer une page par '
+    'variation pour peser sur les réponses relève de sa politique anti-spam sur '
+    'le contenu produit à grande échelle. Les sous-questions se couvrent à '
+    'l’intérieur des pages existantes.')],
+ 'voisins': voisins('audit-geo', 'referencement-ia', 'geo-vs-seo', 'agence-geo'),
+ 'cend': {
+   'h2': 'Que répond le Mode IA quand on cherche votre métier ?',
+   'p': 'Nous posons la question devant vous, en direct, et vous repartez avec '
+        'le relevé. L’audit GEO est gratuit et sans engagement. Neuf minutes.',
+   'bouton': 'Demander un audit GEO gratuit'},
+},
 # --------------------------------------------------------------------------
 {
  'slug': 'generative-engine-optimization',

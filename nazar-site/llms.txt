@@ -35,6 +35,7 @@
 - [Référencement IA](https://nazar-seo.fr/referencement-ia) : Référencement IA : définition, méthode en trois temps, et relevés du nombre de sources citées par les réponses génératives.
 - [Référencement ChatGPT](https://nazar-seo.fr/referencement-chatgpt) : Référencement ChatGPT : le mécanisme de sélection des sources, les cinq leviers qui agissent, et ce qui ne sert à rien.
 - [Blog](https://nazar-seo.fr/blog) : Blog NAZAR : articles de fond sur le GEO, le référencement IA, llms.txt et le vocabulaire du marché.
+- [AI Mode](https://nazar-seo.fr/blog/ai-mode) : AI Mode, le mode IA de Google : fonctionnement par query fan-out, consequences pour les entreprises, et methode pour devenir une source citee.
 - [Generative engine optimization](https://nazar-seo.fr/blog/generative-engine-optimization) : Definition du generative engine optimization, origine du terme, difference avec le SEO et methode en cinq chantiers.
 - [llms.txt](https://nazar-seo.fr/blog/llms-txt) : Guide du fichier llms.txt : contenu, utilite reelle, limites et exemple complet.
 - [GEO et SEO](https://nazar-seo.fr/blog/geo-vs-seo) : Comparatif GEO et SEO : objectif, nombre de gagnants, unite de travail, role des tiers, mesure, et repartition du budget.
