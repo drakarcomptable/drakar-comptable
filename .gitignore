@@ -22,6 +22,15 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Fichier de references clients : liste nominative, garde hors depot
+crm/references/
+crm/okay-prosp/
+crm/emailing/
+crm/no-show/
+crm/dedup/
+crm/sourcing/
+
 # Python met en cache les modules importes : ce sont des artefacts de
 # construction, ils ne doivent pas vivre dans le depot.
 __pycache__/
