@@ -130,3 +130,208 @@ footer a{color:var(--dim);text-decoration:none}
 footer a:hover{color:#fff}
 footer .sep{flex:1}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ------------------------------------------------------------------
+   Pages de contenu : piliers et articles.
+   Elles reprennent la topbar, les .bloc et le .cend des rapports de
+   mission. Ce qui suit est ce qui leur manquait.
+   ------------------------------------------------------------------ */
+
+/* fil d'Ariane : il double le BreadcrumbList en donnees structurees,
+   qui ne doit jamais decrire un chemin que la page n'affiche pas */
+.fil{font-size:.84rem;color:var(--steel);padding-block:14px 0}
+.fil ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fil li{display:flex;align-items:center;gap:8px}
+.fil li+li::before{content:"/";color:rgba(0,67,88,.3)}
+.fil a{text-decoration:none;color:var(--steel)}
+.fil a:hover{color:var(--ink)}
+.fil [aria-current]{color:var(--ink);font-weight:600}
+
+/* en-tete d'une page de contenu : pas de photo, donc pas de .chero.
+   Le fond sombre suffit a poser la page sans rien promettre. */
+.phero{background:var(--night);color:#fff;padding-block:clamp(34px,4.6vw,62px)}
+.phero .fil,.phero .fil a,.phero .fil li+li::before{color:rgba(223,242,249,.62)}
+.phero .fil a:hover,.phero .fil [aria-current]{color:#fff}
+.phero .kick{margin-top:22px}
+.pts li>span{min-width:0}
+.phero h1{color:#fff;font-size:clamp(2rem,4.6vw,3.3rem);max-width:19ch;margin-top:16px}
+.phero .chapo{margin-top:18px;max-width:60ch;font-size:clamp(1.02rem,1.4vw,1.16rem);
+  line-height:1.6;color:var(--on-night);opacity:.9}
+.phero .btn{margin-top:clamp(22px,2.6vw,30px)}
+
+/* la reponse tient dans les deux premieres phrases sous le titre :
+   c'est cette forme que les moteurs generatifs extraient */
+.bloc .tete{font-size:1.1rem;line-height:1.6;color:var(--ink);font-weight:600;margin-bottom:1.05em}
+.bloc.sombre .tete{color:#fff}
+.bloc h3{margin-top:1.6em;margin-bottom:.5em}
+.bloc ol{padding-left:1.15rem;margin:0 0 1.05em;color:var(--ink-2)}
+.bloc ol li{margin-bottom:.5em;line-height:1.6}
+.bloc a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;
+  text-decoration-color:rgba(0,67,88,.35)}
+.bloc a:hover{text-decoration-color:var(--ink)}
+.bloc.sombre a{color:#fff;text-decoration-color:rgba(255,255,255,.45)}
+
+/* tableau : il sert a comparer, donc il doit rester lisible au pouce */
+.tab{overflow-x:auto;margin:0 0 1.05em}
+.tab table{border-collapse:collapse;width:100%;min-width:30rem;font-size:.96rem}
+.tab th,.tab td{text-align:left;padding:.7rem .8rem;border-bottom:1px solid rgba(0,67,88,.12);
+  vertical-align:top;line-height:1.5}
+.tab th{font-weight:700;color:var(--ink);white-space:nowrap}
+.tab td{color:var(--ink-2)}
+.tab tr:last-child td{border-bottom:0}
+
+/* FAQ : les questions sont ouvrables, mais la reponse reste dans le
+   HTML meme fermee, donc lisible par un robot comme par un lecteur
+   d'ecran. Le JSON-LD ne reprend que ce qui est ecrit ici. */
+.faq{display:flex;flex-direction:column;gap:10px}
+.faq details{background:#fff;border-radius:14px;padding:4px 20px;
+  box-shadow:0 20px 46px -40px rgba(0,67,88,.6)}
+.faq summary{list-style:none;cursor:pointer;padding:16px 0;font-weight:700;
+  font-size:1.02rem;display:flex;align-items:flex-start;gap:14px;line-height:1.45}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;margin-left:auto;margin-top:5px;width:11px;height:11px;
+  border-right:2px solid var(--steel);border-bottom:2px solid var(--steel);
+  transform:rotate(45deg);transition:transform .22s ease}
+.faq details[open] summary::after{transform:rotate(-135deg)}
+.faq .rep{padding:0 0 18px;color:var(--ink-2);line-height:1.66}
+.faq .rep p{font-size:1rem}
+
+/* liens vers les pages voisines : le maillage interne, visible */
+.voisins{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));
+  gap:12px;margin-top:clamp(16px,2vw,26px)}
+.voisins a{display:block;background:#fff;border-radius:14px;padding:18px 20px;
+  text-decoration:none;box-shadow:0 20px 46px -40px rgba(0,67,88,.6);
+  transition:transform .22s ease}
+.voisins a:hover{transform:translateY(-2px)}
+.voisins b{display:block;font-size:1rem;margin-bottom:5px;color:var(--ink)}
+.voisins span{display:block;font-size:.9rem;color:var(--steel);line-height:1.5}
+
+/* pied de page des pages de contenu : trois lignes, pas la grille de
+   la home, mais la meme adresse et le meme telephone */
+footer .fadr{font-style:normal;color:var(--dim)}
+
+/* liste des articles du blog */
+.artl{display:flex;flex-direction:column}
+.artl a{display:block;text-decoration:none;padding:22px 0;
+  border-bottom:1px solid rgba(0,67,88,.12)}
+.artl a:last-child{border-bottom:0;padding-bottom:0}
+.artl a:first-child{padding-top:0}
+.artl time{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--steel);margin-bottom:8px}
+.artl b{display:block;font-size:clamp(1.1rem,1.7vw,1.3rem);line-height:1.3;
+  color:var(--ink);letter-spacing:-.02em;margin-bottom:7px}
+.artl a:hover b{color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.artl span{display:block;color:var(--steel);line-height:1.6;font-size:.98rem}
+
+/* Schema d'un enchainement d'etapes.
+   Volontairement en HTML et non en image : le texte reste lisible par un
+   moteur generatif, il se reflow sur telephone, et il ne pese rien. Une
+   image ferait l'inverse des trois. La barre donne l'echelle, elle ne
+   porte aucune information que le texte ne dise deja. */
+.etapes{display:flex;flex-direction:column;gap:2px;margin:4px 0 1.05em;
+  counter-reset:et}
+.et{position:relative;display:grid;grid-template-columns:auto 1fr;
+  gap:16px;align-items:start;padding:18px 20px;background:var(--cream);
+  border-radius:4px}
+.et:first-child{border-radius:14px 14px 4px 4px}
+.et:last-child{border-radius:4px 4px 14px 14px}
+.et .n{counter-increment:et;width:28px;height:28px;border-radius:50%;
+  background:var(--night);color:var(--acc);display:grid;place-items:center;
+  font-family:var(--mono);font-size:.76rem;font-weight:600;flex:none}
+.et .n::before{content:counter(et)}
+.et b{display:block;color:var(--ink);font-size:1rem;margin-bottom:4px}
+.et span{display:block;color:var(--ink-2);font-size:.97rem;line-height:1.55}
+.et .jauge{grid-column:2;margin-top:11px;height:5px;border-radius:999px;
+  background:rgba(0,67,88,.13);overflow:hidden}
+.et .jauge i{display:block;height:100%;border-radius:999px;background:var(--steel)}
+.et.cle{background:var(--night)}
+.et.cle b{color:#fff}
+.et.cle span{color:var(--on-night);opacity:.9}
+.et.cle .n{background:var(--acc);color:var(--night)}
+.et.cle .jauge{background:rgba(255,255,255,.16)}
+.et.cle .jauge i{background:var(--acc)}
+.et .ici{display:inline-block;margin-top:9px;font-family:var(--mono);
+  font-size:.64rem;letter-spacing:.17em;text-transform:uppercase;color:var(--acc)}
+.sombre .et{background:var(--night-3)}
+.sombre .et b{color:#fff}
+.sombre .et span{color:var(--on-night);opacity:.88}
+
+/* ------------------------------------------------------------------
+   Apparition au defilement.
+   Repris tel quel de la page d'accueil, pour que les pages de contenu
+   bougent comme elle. La classe « anim » est posee sur <html> par un
+   script en tete de page : sans elle, rien n'est masque. Donc si le
+   script echoue, si le JavaScript est coupe ou si le visiteur demande
+   moins d'animations, tout le contenu reste visible. Une animation ne
+   doit jamais pouvoir cacher un texte.
+   ------------------------------------------------------------------ */
+.anim .rv{opacity:0;transform:translateY(22px)}
+.anim .rv.in{opacity:1;transform:none;
+  transition:opacity .7s ease,transform .85s cubic-bezier(.22,1,.36,1)}
+.anim .rv.d1.in{transition-delay:.06s}
+.anim .rv.d2.in{transition-delay:.12s}
+.anim .rv.d3.in{transition-delay:.18s}
+.anim .rv.d4.in{transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){
+  .anim .rv{opacity:1;transform:none;transition:none}
+}
+
+/* ------------------------------------------------------------------
+   Document commercial : couverture, photos, bande de references.
+   ------------------------------------------------------------------ */
+.couv{background:var(--night);color:#fff;padding-block:clamp(54px,8vw,110px)}
+.couv .couv-logo{width:clamp(54px,6vw,70px);height:auto;margin-bottom:clamp(26px,3vw,38px)}
+.couv .kick{color:var(--acc)}
+.couv h1{color:#fff;font-size:clamp(2.1rem,5vw,3.6rem);max-width:17ch;margin-top:14px}
+.couv .chapo{margin-top:20px;max-width:56ch;font-size:clamp(1.04rem,1.5vw,1.2rem);
+  line-height:1.6;color:var(--on-night);opacity:.92}
+.couv .couv-pied{margin-top:clamp(32px,4vw,52px);font-family:var(--mono);
+  font-size:.7rem;letter-spacing:.17em;text-transform:uppercase;
+  color:var(--on-night);opacity:.62}
+
+.bphoto{margin:0 0 1.05em;border-radius:14px;overflow:hidden}
+/* une photo de brochure est une bande, pas une pleine page : la source
+   est en portrait (896x1120), on la recadre. Le point de mire est haut,
+   la ou se trouve un visage. */
+.bphoto img{width:100%;display:block;height:clamp(220px,30vw,360px);
+  object-fit:cover;object-position:center 62%}
+@media print{.bphoto img{height:150px}}
+.bphoto figcaption{padding-top:10px;font-size:.88rem;color:var(--steel);line-height:1.5}
+
+.blogos{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5rem,1fr));
+  gap:clamp(18px,3vw,38px);align-items:center;margin:4px 0 1.05em}
+.blogos img{width:100%;height:auto;max-height:46px;object-fit:contain;
+  filter:grayscale(1);opacity:.62}
+.sombre .blogos img{filter:grayscale(1) invert(1) brightness(2);opacity:.78}
+
+/* ------------------------------------------------------------------
+   Impression. Un document envoye par lien finit souvent en PDF, et les
+   navigateurs n'impriment PAS les fonds par defaut : un bloc sombre
+   deviendrait du blanc sur blanc. On ne force donc pas les fonds, on
+   repasse ces blocs en clair, ce qui fonctionne dans tous les cas.
+   ------------------------------------------------------------------ */
+@media print{
+  .topbar,.cend .btn,.couv .btn,.voisins{display:none}
+  body{background:#fff;color:#000;font-size:11pt}
+  .couv,.bloc.sombre,.cend{background:#fff!important;color:#000!important}
+  .couv h1,.couv .chapo,.bloc.sombre h2,.bloc.sombre p,.bloc.sombre b,
+  .bloc.sombre span,.cend h2,.cend p{color:#000!important;opacity:1}
+  .couv .kick,.bloc.sombre .note,.couv .couv-pied{color:#555!important;opacity:1}
+  .couv{border-bottom:2px solid #000;padding-block:0 28px;margin-bottom:28px}
+  .bloc{box-shadow:none;border:1px solid #ccc;padding:16px 18px;
+    margin-bottom:14px;break-inside:avoid;page-break-inside:avoid}
+  .bloc h2{break-after:avoid;page-break-after:avoid}
+  .et,.et.cle{background:#f3f3f3!important;color:#000!important}
+  .et.cle b,.et.cle span,.et .n{color:#000!important;background:none!important}
+  .et .jauge{display:none}
+  .faq details{box-shadow:none;border:1px solid #ddd;padding:2px 14px}
+  .faq details[open] summary::after,.faq summary::after{display:none}
+  .blogos img{filter:grayscale(1)!important;opacity:.85!important}
+  /* un lien imprime ne sert a rien si son adresse n'apparait pas */
+  .bloc a[href^="http"]::after,.bloc a[href^="/"]::after{
+    content:" (" attr(href) ")";font-size:.82em;color:#555;word-break:break-all}
+  footer{background:#fff!important;color:#000!important;
+    border-top:1px solid #ccc;padding-block:14px}
+  footer a{color:#000!important}
+  @page{margin:16mm 14mm}
+}

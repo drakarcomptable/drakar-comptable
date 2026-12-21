@@ -48,18 +48,8 @@ cut=s.rfind('</style>',0,first)+len('</style>')
 open(p,'w',encoding='utf-8').write(s[:cut]+'\n</head>\n<body>'+s[cut:])
 PY
 cd "$OUT"
-# plan du site, pour Google et pour les moteurs generatifs
-python3 - <<'SITEMAP'
-import datetime, io
-j = datetime.date.today().isoformat()
-# les pages legales portent une balise noindex : les annoncer ici reviendrait
-# a demander a Google d'indexer ce qu'on lui demande d'ignorer
-pages = [('', '1.0')]
-x = ['<?xml version="1.0" encoding="UTF-8"?>',
-     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-for p, pr in pages:
-    x += ['  <url>', '    <loc>https://nazar-seo.fr/' + p + '</loc>',
-          '    <lastmod>' + j + '</lastmod>', '    <priority>' + pr + '</priority>', '  </url>']
-x.append('</urlset>')
-io.open('sitemap.xml', 'w', encoding='utf-8').write('\n'.join(x) + '\n')
-SITEMAP
+# Les pages de contenu, le plan du site et la fiche de lecture des moteurs
+# sortent toutes du meme registre, dans gen_pages.py : une page ne peut pas
+# exister sans etre annoncee, ni etre annoncee sans exister.
+echo "pages de contenu :"
+python3 "$SP/gen_pages.py"

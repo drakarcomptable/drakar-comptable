@@ -109,7 +109,9 @@ header{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;justify-conte
 .nav a.nl{text-decoration:none;font-size:.9rem;font-weight:500;color:var(--ink-2);padding:.55rem .72rem;
   border-radius:999px;white-space:nowrap;transition:background .2s}
 .nav a.nl:hover{background:rgba(227,247,254,.95)}
-@media(max-width:1080px){.nav a.nl{display:none}}
+@media(max-width:1080px){.nav a.nl:not(.np){display:none}
+  .nav a.np{padding:.55rem .5rem;font-size:.84rem}}
+@media(max-width:380px){.nav a.np{padding:.55rem .34rem;font-size:.8rem}}
 
 .sky{position:absolute;inset:0;overflow:hidden;z-index:0;
   background:linear-gradient(175deg,#f7fdff 0%,#e0f4fd 38%,#c7e9f7 68%,#abdaec 100%)}
@@ -589,10 +591,11 @@ form{display:flex;flex-direction:column;gap:12px}
 @media(max-width:560px){.f2{grid-template-columns:1fr}}
 
 footer{background:#001923;color:var(--dim);padding-block:clamp(38px,4.6vw,58px);font-size:.9rem}
-.fgrid{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:clamp(20px,2.6vw,36px)}
+.fgrid{display:grid;grid-template-columns:1.35fr repeat(4,1fr);gap:clamp(20px,2.6vw,36px)}
 .fgrid h4{margin:0 0 16px;font-size:.92rem;font-weight:700;color:#fff}
 .fgrid a{display:block;text-decoration:none;padding:.32rem 0;color:var(--dim);transition:color .2s}
 .fgrid a:hover{color:#fff}
+.fadr{font-style:normal;padding:.32rem 0;color:var(--dim);line-height:1.5}
 .fbrand{display:flex;align-items:center}
 .fbrand img{width:clamp(66px,7vw,84px);height:clamp(66px,7vw,84px);object-fit:contain;
   background:var(--ice);border-radius:20px;padding:9px}
@@ -631,6 +634,8 @@ footer{background:#001923;color:var(--dim);padding-block:clamp(38px,4.6vw,58px);
     <a class="nl" href="#audit">L'audit</a>
     <a class="nl" href="#consultant">Vos consultants</a>
     <a class="nl" href="#cas">Résultats</a>
+    <a class="nl np" href="/agence-geo">Le GEO</a>
+    <a class="nl np" href="/blog">Blog</a>
     <a class="btn btn-dark" href="https://meetings-eu1.hubspot.com/mael-gallais/auditgeonazar?uuid=35289a56-0d65-4dc5-8725-29da4834660a" target="_blank" rel="noopener">Audit gratuit
       <span class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
   </div>
@@ -917,6 +922,7 @@ footer{background:#001923;color:var(--dim);padding-block:clamp(38px,4.6vw,58px);
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization",
+ "@id":"https://nazar-seo.fr/#organisation",
  "name":"NAZAR","legalName":"NAZAR DEV","alternateName":"NAZAR SEO",
  "url":"https://nazar-seo.fr/",
  "logo":"https://nazar-seo.fr/logo.png",
@@ -926,7 +932,18 @@ footer{background:#001923;color:var(--dim);padding-block:clamp(38px,4.6vw,58px);
  "vatID":"FR17931478812",
  "address":{"@type":"PostalAddress","streetAddress":"10 rue de Penthi\u00e8vre",
             "postalCode":"75008","addressLocality":"Paris","addressCountry":"FR"},
- "sameAs":["https://www.linkedin.com/company/nazar-seo/"]}
+ "areaServed":{"@type":"Country","name":"France"},
+ "knowsAbout":["Generative engine optimization","Search engine optimization","Référencement naturel","Visibilité dans ChatGPT","Visibilité dans Perplexity","AI Overviews"],
+ "sameAs":["https://www.linkedin.com/company/nazar-seo/",
+           "https://share.google/krjDukY9gTodKf88C"]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite",
+ "@id":"https://nazar-seo.fr/#site",
+ "url":"https://nazar-seo.fr/",
+ "name":"NAZAR SEO & GEO",
+ "inLanguage":"fr-FR",
+ "publisher":{"@id":"https://nazar-seo.fr/#organisation"}}
 </script>
 <script type="application/ld+json">
 {
@@ -1017,12 +1034,22 @@ footer{background:#001923;color:var(--dim);padding-block:clamp(38px,4.6vw,58px);
             <span>LinkedIn</span>
           </a>
       </div>
+      <div>
+        <h4>Le GEO</h4>
+        <a href="/agence-geo">Agence GEO</a>
+        <a href="/consultant-geo">Consultant GEO</a>
+        <a href="/referencement-ia">Référencement IA</a>
+        <a href="/referencement-chatgpt">Référencement ChatGPT</a>
+        <a href="/audit-geo">Audit GEO</a>
+        <a href="/blog">Blog</a>
+      </div>
       <div><h4>L'agence</h4><a href="#consultant">Vos consultants</a><a href="#plateforme">Notre outil</a><a href="#faq">Questions fréquentes</a></div>
       <div><h4>L'audit</h4><a href="#surfaces">Les moteurs couverts</a><a href="#audit">Comment ça marche</a><a href="#cas">Nos résultats</a><a href="https://meetings-eu1.hubspot.com/mael-gallais/auditgeonazar?uuid=35289a56-0d65-4dc5-8725-29da4834660a" target="_blank" rel="noopener">Demander l'audit</a></div>
       <div>
         <h4>Contact</h4>
         <a href="mailto:contact@seo-nazar.fr">contact@seo-nazar.fr</a>
         <a href="tel:+33743392574">+33 7 43 39 25 74</a>
+        <address class="fadr">10 rue de Penthièvre<br>75008 Paris, France</address>
         <a href="https://meetings-eu1.hubspot.com/mael-gallais/auditgeonazar?uuid=35289a56-0d65-4dc5-8725-29da4834660a" target="_blank" rel="noopener">Demander l'audit</a>
       </div>
     </div>
@@ -1191,12 +1218,16 @@ window.NZ.Copilot.hue = "<path d=\"M17.533 1.829A2.528 2.528 0 0015.11 0h-.737a2
     var VITESSE = 100;   // pixels par seconde, la cadence constatee sur grand ecran
 
     function cale(){
-      var reps = 1;
+      /* On mesure une seule serie, puis on deduit le nombre de repetitions au
+         lieu de les essayer une par une : neuf ecritures successives dans le
+         DOM, c'etaient neuf occasions de voir le bandeau se vider. */
       row.innerHTML = one;
-      for(var i=0;i<8 && row.scrollWidth < window.innerWidth*1.35; i++){
-        reps++; row.innerHTML = one.repeat(reps);
+      var largeurUne = row.scrollWidth;
+      var reps = 1;
+      if(largeurUne > 0){
+        reps = Math.min(8, Math.max(1, Math.ceil(window.innerWidth * 1.35 / largeurUne)));
       }
-      row.innerHTML = one.repeat(reps) + one.repeat(reps);
+      row.innerHTML = one.repeat(reps * 2);
       row.style.animationDuration = Math.max(18, Math.round(periode(row)/VITESSE)) + 's';
     }
 
@@ -1220,8 +1251,16 @@ window.NZ.Copilot.hue = "<path d=\"M17.533 1.829A2.528 2.528 0 0015.11 0h-.737a2
 
     row.innerHTML = one;
     quandCharges(cale);
+    /* Safari sur iPhone emet un resize a chaque fois que la barre d'adresse
+       se retracte ou reapparait au defilement : seule la hauteur change, pas
+       la largeur. Reconstruire la piste a ce moment-la vidait le bandeau puis
+       le refabriquait, ce qui se voyait comme un clignotement a chaque scroll.
+       On ne recalcule donc que sur un vrai changement de largeur. */
+    var largeurVue = window.innerWidth;
     var minuteurBande;
     addEventListener('resize', function(){
+      if(window.innerWidth === largeurVue) return;
+      largeurVue = window.innerWidth;
       clearTimeout(minuteurBande); minuteurBande = setTimeout(cale, 220);
     });
   })();

@@ -608,6 +608,15 @@ footer{background:#001923;color:var(--dim);padding-block:clamp(38px,4.6vw,58px);
 }
 </style>
 <style>
+/* iOS Safari agrandit le texte de son propre chef quand le lecteur a choisi
+   « Texte plus grand » dans ses reglages, ou quand il juge un bloc trop
+   etroit. Le facteur n'est pas borne et il s'applique APRES nos vw, donc un
+   titre calcule pour tenir sur deux lignes repartait en quatre sur l'iPhone
+   de Brice alors qu'il tenait partout en laboratoire. On rend la decision a
+   la feuille de style. Le lecteur garde le zoom de la page, qui lui est bien
+   proportionnel. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
 :root{--coche:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.2 8.4l4 4 7.6-9' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 
 /* ---------- page d'atterrissage publicitaire ---------- */
@@ -671,6 +680,7 @@ footer{background:#001923;color:var(--dim);padding-block:clamp(38px,4.6vw,58px);
 .badge1 i{transition:opacity .23s ease, transform .23s ease}
 .badge1 i.mue{opacity:0;transform:scale(.72)}
 
+.resam{display:none}
 .agbox{background:var(--white);border-radius:24px;padding:clamp(6px,.8vw,12px);
   box-shadow:0 24px 70px -30px rgba(0,67,88,.45);overflow:hidden}
 #agframe{display:block;width:100%;border:0;height:584px}
@@ -804,9 +814,93 @@ footer{background:#001923;color:var(--dim);padding-block:clamp(38px,4.6vw,58px);
      agrandie par le navigateur. Avec min(), il retrecit toujours, et la plus
      longue des deux moities garde partout un cinquieme de marge. */
   .duo h1{order:2;max-width:none;text-align:center;
-    font-size:min(7.6vw,2.5rem)}
-  .duo h1 .tl{display:block}
+    font-size:min(7.3vw,2.5rem)}
+  /* Chaque moitie prend sa ligne ET devient insecable : le navigateur n'a
+     plus le droit de couper « rendez-vous » au trait d'union ni de detacher
+     « GEO ». Deux moities, donc deux lignes, sur tout appareil, quelle que
+     soit la police qui a eu le temps de se charger. La taille passe de 7,6 a
+     7,3 pour cent de la largeur : avec l'insecable, la marge doit couvrir le
+     pire cas, soit la police de secours, plus large de 2 pour cent. */
+  .duo h1 .tl{display:block;white-space:nowrap}
   .agbox{order:3}
+
+  /* L'agenda HubSpot disparait du telephone. Son iframe est sur un autre
+     domaine : la regle d'origine identique nous interdit d'agir sur son
+     defilement interne, et ce defilement capturait le geste du pouce. La
+     page entiere paraissait donc se resumer au calendrier. On le remplace
+     par notre propre bloc, qui renvoie sur la page HubSpot en plein ecran. */
+  #agframe{display:none}
+  /* min-width:0 est indispensable : un element de grille vaut min-width:auto
+     par defaut, donc il refuse de descendre sous la largeur de son contenu
+     et la bande de jours, large de 1373 pixels, etirait tout le bloc au lieu
+     de defiler. Il faut le poser sur toute la chaine. */
+  .agbox{background:none;padding:0;box-shadow:none;border-radius:0;overflow:visible;min-width:0}
+  .resam{display:block;background:var(--night);border-radius:20px;padding:18px 16px;
+    color:#fff;box-shadow:0 20px 44px -26px rgba(0,33,44,.9)}
+  .rtete{display:flex;align-items:center;gap:12px}
+  .rtete img{width:52px;height:52px;border-radius:50%;flex:none;object-fit:cover}
+  .rtete b{display:block;font-size:1.02rem;font-weight:700;letter-spacing:-.02em}
+  .rtete i{display:block;font-style:normal;font-size:.83rem;color:var(--acc);
+    margin-top:2px;font-weight:600}
+  .rmois{margin:14px 0 8px;font-size:.78rem;font-weight:700;color:var(--acc);
+    text-transform:uppercase;letter-spacing:.05em}
+  .resam{min-width:0}
+  .rbande{position:relative;margin-bottom:14px;min-width:0}
+  /* La bande ne defile qu'en horizontal : overflow-y reste cache, donc un
+     geste vertical traverse et fait defiler la page. C'est toute la
+     difference avec l'iframe qu'elle remplace. */
+  .rjours{display:flex;gap:7px;overflow-x:auto;overflow-y:hidden;scroll-behavior:smooth;
+    scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;padding-right:40px;min-width:0;max-width:100%}
+  .rjours::-webkit-scrollbar{display:none}
+  .rj{flex:0 0 auto;width:60px;scroll-snap-align:start;background:var(--night-3);
+    border:1.5px solid transparent;border-radius:13px;padding:9px 2px;text-align:center;
+    color:#fff;font-family:inherit;cursor:pointer}
+  .rj i{display:block;font-style:normal;font-size:.66rem;font-weight:700;
+    text-transform:uppercase;letter-spacing:.03em;opacity:.72}
+  .rj b{display:block;font-size:1.18rem;font-weight:800;margin-top:1px;letter-spacing:-.03em}
+  .rj[aria-pressed="true"]{background:var(--acc);color:var(--night);border-color:#fff}
+  .rj[aria-pressed="true"] i{opacity:.8}
+  .rfl{position:absolute;right:0;top:50%;transform:translateY(-50%);width:34px;height:34px;
+    border-radius:50%;border:0;background:var(--night-2);color:var(--acc);
+    display:grid;place-items:center;cursor:pointer;
+    box-shadow:-9px 0 11px 5px var(--night)}
+  .rfl svg{width:15px;height:15px}
+  .rcta{display:block;background:var(--acc);color:var(--night);border-radius:14px;
+    padding:14px;font-size:1.02rem;font-weight:800;letter-spacing:-.02em;
+    text-align:center;text-decoration:none}
+  .rsous{text-align:center;font-size:.78rem;color:#9fc4d2;margin:10px 0 0;font-weight:600}
+  .rheures{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));
+    gap:7px;margin-bottom:14px}
+  .rh{background:var(--night-3);border:1.5px solid transparent;border-radius:11px;
+    padding:10px 4px;text-align:center;color:#fff;font-family:inherit;font-weight:700;
+    font-size:.95rem;cursor:pointer}
+  .rh[aria-pressed="true"]{background:var(--acc);color:var(--night);border-color:#fff}
+  .rvide{font-size:.86rem;color:#9fc4d2;font-weight:600;margin:0 0 12px}
+  .rform{display:flex;flex-direction:column;gap:9px;margin-bottom:12px}
+  /* 16 pixels, pas un de moins : sous ce seuil, Safari sur iOS agrandit la
+     page des que le doigt entre dans un champ. L'agrandissement rend la page
+     plus large que l'ecran, et tout glisse vers la droite. Chromium ne
+     reproduit pas ce comportement, le defaut ne se voyait donc qu'en vrai. */
+  .rform input,.rform textarea{width:100%;background:var(--night-3);
+    border:1.5px solid rgba(127,216,238,.25);border-radius:11px;padding:11px 12px;
+    color:#fff;font-family:inherit;font-size:16px}
+  .rform textarea{min-height:62px;resize:vertical;line-height:1.45}
+  .rform input::placeholder,.rform textarea::placeholder{color:#7fa3b2}
+  .rform input:focus,.rform textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
+  .rduo{display:flex;gap:9px}
+  .rduo input{min-width:0;flex:1}
+  .rchoisi{display:flex;justify-content:space-between;align-items:center;gap:10px;
+    margin:0 0 3px;font-size:.86rem;font-weight:700;color:var(--acc)}
+  .rchoisi button{background:none;border:0;color:#9fc4d2;font-family:inherit;
+    font-size:.8rem;text-decoration:underline;cursor:pointer;padding:0;flex:none}
+  .rerr{margin:0;font-size:.84rem;color:#ffc2c2;font-weight:600}
+  .rok{text-align:center;padding:4px 0 2px}
+  .rok b{display:block;font-size:1.08rem;font-weight:800;margin-bottom:6px}
+  .rok span{display:block;font-size:.89rem;color:#9fc4d2;line-height:1.5}
+  /* hidden doit l'emporter sur les display poses au-dessus */
+  .rform[hidden],.rok[hidden],.rfl[hidden],.rvide[hidden],.rerr[hidden],
+  #retape1[hidden]{display:none}
   .lpsub{order:4;max-width:none}
   .lplist{order:5;max-width:none}
   .tel{order:6}
@@ -848,7 +942,44 @@ footer{background:#001923;color:var(--dim);padding-block:clamp(38px,4.6vw,58px);
       </div>
     </div>
     <div class="agbox rv d1">
-      <iframe id="agframe" src="https://meetings-eu1.hubspot.com/mael-gallais/auditnazargeo?uuid=a0d8d83c-fb50-40d7-bb86-985a8633a7eb&amp;embed=true" title="Choisir un créneau avec Maël" loading="eager"></iframe>
+      <div class="resam">
+        <div class="rtete">
+          <img src="hote-mael.webp" width="52" height="52" alt="Maël Gallais" decoding="async">
+          <span><b>Maël Gallais</b><i id="rduree">30 minutes en visio</i></span>
+        </div>
+
+        <div id="retape1">
+          <p class="rmois" id="rmois">Chargement des créneaux…</p>
+          <div class="rbande">
+            <div class="rjours" id="rjours" role="group" aria-label="Choisir un jour"></div>
+            <button class="rfl" id="rfl" type="button" aria-label="Voir les jours suivants" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          </div>
+          <div class="rheures" id="rheures" role="group" aria-label="Choisir une heure"></div>
+          <p class="rvide" id="rvide" hidden>Aucun créneau ce jour-là.</p>
+        </div>
+
+        <form class="rform" id="rform" hidden>
+          <p class="rchoisi"><span id="rchoisi"></span>
+            <button type="button" id="rchange">changer</button></p>
+          <div class="rduo">
+            <input id="rprenom" type="text" placeholder="Prénom" autocomplete="given-name" required>
+            <input id="rnom" type="text" placeholder="Nom" autocomplete="family-name" required>
+          </div>
+          <input id="remail" type="email" placeholder="Email professionnel" autocomplete="email" required>
+          <input id="rtel" type="tel" placeholder="Téléphone" autocomplete="tel" required>
+          <textarea id="rmot" placeholder="Avez-vous un projet en cours ? Si oui, pouvez-vous m'en dire un peu plus ?"></textarea>
+          <p class="rerr" id="rerr" hidden></p>
+          <button class="rcta" id="rvalide" type="submit">Confirmer mon rendez-vous</button>
+        </form>
+
+        <div class="rok" id="rok" hidden>
+          <b>C'est réservé.</b>
+          <span id="roktexte"></span>
+        </div>
+
+        <p class="rsous" id="rsous">Gratuit, sans engagement</p>
+      </div>
+      <iframe id="agframe" data-src="https://meetings-eu1.hubspot.com/mael-gallais/auditnazargeo?uuid=a0d8d83c-fb50-40d7-bb86-985a8633a7eb&amp;embed=true" title="Choisir un créneau avec Maël" loading="eager"></iframe>
     </div>
   </div>
 </section>

@@ -2,6 +2,21 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
+      "source": "/index.php/2024/12/04/fil-ariane/",
+      "destination": "/blog/fil-ariane-seo",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/:chemin*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/notre-team",
       "destination": "/#consultant",
       "permanent": true
@@ -90,21 +105,6 @@
       "source": "/prestations/",
       "destination": "/#surfaces",
       "permanent": true
-    },
-    {
-      "source": "/blog",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/blog/",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/blog/:chemin*",
-      "destination": "/",
-      "permanent": true
     }
   ],
   "headers": [
@@ -152,6 +152,23 @@
           "value": "public, max-age=31536000, immutable"
         }
       ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
     }
   ],
   "rewrites": [
@@ -162,6 +179,139 @@
     {
       "source": "/audit-gratuit/",
       "destination": "/audit-gratuit.html"
+    },
+    {
+      "source": "/audit-geo",
+      "destination": "/audit-geo.html"
+    },
+    {
+      "source": "/audit-geo/",
+      "destination": "/audit-geo.html"
+    },
+    {
+      "source": "/agence-geo",
+      "destination": "/agence-geo.html"
+    },
+    {
+      "source": "/agence-geo/",
+      "destination": "/agence-geo.html"
+    },
+    {
+      "source": "/agence-seo",
+      "destination": "/agence-seo.html"
+    },
+    {
+      "source": "/agence-seo/",
+      "destination": "/agence-seo.html"
+    },
+    {
+      "source": "/consultant-geo",
+      "destination": "/consultant-geo.html"
+    },
+    {
+      "source": "/consultant-geo/",
+      "destination": "/consultant-geo.html"
+    },
+    {
+      "source": "/referencement-ia",
+      "destination": "/referencement-ia.html"
+    },
+    {
+      "source": "/referencement-ia/",
+      "destination": "/referencement-ia.html"
+    },
+    {
+      "source": "/referencement-chatgpt",
+      "destination": "/referencement-chatgpt.html"
+    },
+    {
+      "source": "/referencement-chatgpt/",
+      "destination": "/referencement-chatgpt.html"
+    },
+    {
+      "source": "/blog",
+      "destination": "/blog.html"
+    },
+    {
+      "source": "/blog/",
+      "destination": "/blog.html"
+    },
+    {
+      "source": "/blog/ai-mode",
+      "destination": "/blog/ai-mode.html"
+    },
+    {
+      "source": "/blog/ai-mode/",
+      "destination": "/blog/ai-mode.html"
+    },
+    {
+      "source": "/blog/generative-engine-optimization",
+      "destination": "/blog/generative-engine-optimization.html"
+    },
+    {
+      "source": "/blog/generative-engine-optimization/",
+      "destination": "/blog/generative-engine-optimization.html"
+    },
+    {
+      "source": "/blog/llms-txt",
+      "destination": "/blog/llms-txt.html"
+    },
+    {
+      "source": "/blog/llms-txt/",
+      "destination": "/blog/llms-txt.html"
+    },
+    {
+      "source": "/blog/geo-vs-seo",
+      "destination": "/blog/geo-vs-seo.html"
+    },
+    {
+      "source": "/blog/geo-vs-seo/",
+      "destination": "/blog/geo-vs-seo.html"
+    },
+    {
+      "source": "/blog/aeo-geo-llmo",
+      "destination": "/blog/aeo-geo-llmo.html"
+    },
+    {
+      "source": "/blog/aeo-geo-llmo/",
+      "destination": "/blog/aeo-geo-llmo.html"
+    },
+    {
+      "source": "/blog/fil-ariane-seo",
+      "destination": "/blog/fil-ariane-seo.html"
+    },
+    {
+      "source": "/blog/fil-ariane-seo/",
+      "destination": "/blog/fil-ariane-seo.html"
+    },
+    {
+      "source": "/blog/meilleures-agences-geo",
+      "destination": "/blog/meilleures-agences-geo.html"
+    },
+    {
+      "source": "/blog/meilleures-agences-geo/",
+      "destination": "/blog/meilleures-agences-geo.html"
+    },
+    {
+      "source": "/formation-geo",
+      "destination": "/formation-geo.html"
+    },
+    {
+      "source": "/formation-geo/",
+      "destination": "/formation-geo.html"
+    },
+    {
+      "source": "/brochure",
+      "destination": "/brochure.html"
+    },
+    {
+      "source": "/brochure/",
+      "destination": "/brochure.html"
     }
-  ]
+  ],
+  "functions": {
+    "api/*.js": {
+      "maxDuration": 30
+    }
+  }
 }
