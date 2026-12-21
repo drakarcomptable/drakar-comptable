@@ -464,234 +464,365 @@ PAGES += [
  'cible': {'mot': 'referencement ia', 'volume': 390, 'kd': 'n/a',
            'notes': 'seo ia (480, KD 0)'},
  'fil': 'Référencement IA',
- 'titre': 'Référencement IA : comment un modèle choisit ses sources',
- 'desc': 'Référencement IA et SEO IA : comment ChatGPT, Perplexity et Gemini '
-         'sélectionnent les sources qu’ils citent, et comment travailler '
-         'cette sélection.',
- 'kick': 'La méthode',
- 'h1': 'Comment une IA choisit ce qu’elle cite',
- 'chapo': 'Le référencement dans les IA ne se joue pas sur les mêmes leviers '
-          'que le référencement Google. Comprendre comment un modèle '
-          'sélectionne ses sources est la condition pour en faire partie.',
- 'bouton': 'Faire mesurer mon site',
+ 'titre': 'Référencement IA : la méthode et les chiffres mesurés',
+ 'desc': 'Référencement IA (GEO) : la définition, la méthode en trois temps, '
+         'et nos relevés sur le nombre de sources que citent réellement les '
+         'réponses IA. Audit gratuit en 9 minutes.',
+ 'kick': 'Relevés du 8 décembre 2026',
+ 'h1': 'Référencement IA : définition, méthode et chiffres mesurés',
+ 'chapo': 'Le référencement IA, aussi appelé GEO, consiste à faire citer une '
+          'entreprise dans les réponses générées par ChatGPT, Google et les '
+          'autres moteurs d’IA. Il se distingue du SEO sur un point précis : '
+          'une réponse générative ne retient que trois à treize sources, '
+          'contre dix liens sur une page de résultats. L’objectif n’est donc '
+          'pas d’être bien classé, mais d’être retenu.',
+ 'bouton': 'Savoir si les IA vous citent',
  'prio': '0.85',
- 'llms': 'Référencement IA : le mécanisme de sélection des sources par les '
-         'moteurs génératifs, et les leviers qui agissent dessus.',
+ 'llms': 'Référencement IA : définition, méthode en trois temps, et relevés '
+         'du nombre de sources citées par les réponses génératives.',
  'service': 'Référencement dans les IA',
+ 'maj': '2026-12-09',
  'blocs': [
-   {'note': 'Mécanisme',
-    'h2': 'Comment un moteur génératif choisit ses sources',
-    'tete': 'Un assistant moderne ne répond pas uniquement de mémoire : face à '
-            'une question d’achat, il lance une recherche, lit quelques pages, '
-            'puis rédige une synthèse en citant celles qu’il a retenues. La '
-            'bataille se joue à l’étape de lecture, pas à l’étape de rédaction.',
-    'etapes': [
-      {'t': 'La question est reformulée',
-       'd': 'Le modèle transforme votre question en plusieurs requêtes, '
-            'souvent plus précises et plus nombreuses que ce que '
-            'l’utilisateur a tapé.',
-       'part': '100%'},
-      {'t': 'Quelques pages sont récupérées',
-       'd': 'Un nombre réduit de résultats, bien inférieur aux dix liens '
-            'd’une page de recherche classique. Une page absente du web '
-            'ouvert ne passe pas cette étape.',
-       'part': '46%'},
-      {'t': 'Les passages qui répondent sont extraits',
-       'd': 'Le modèle ne retient pas des pages mais des fragments. Une page '
-            'qui tourne autour du sujet sans y répondre franchement est '
-            'écartée ici, même très bien positionnée.',
-       'part': '20%', 'cle': True,
-       'ici': 'C’est ici que se joue la citation'},
-      {'t': 'La réponse est rédigée',
-       'd': 'Deux ou trois sources sont nommées. Les autres n’existent pas '
-            'pour la personne qui a posé la question.',
-       'part': '9%'}],
-    'fin': [
-      'Deux conséquences suivent de cet enchaînement. La première est qu’une '
-      'page excellente mais lente à répondre perd au troisième filtre contre '
-      'une page plus faible qui répond dès sa première phrase. La seconde est '
-      'qu’un contenu enfermé derrière un formulaire ou une application ne '
-      'passe jamais le premier.']},
+  {'note': 'Vocabulaire',
+   'h2': 'Comment s’appelle le SEO pour l’IA ?',
+   'tete': 'On l’appelle GEO, pour <i>generative engine optimization</i>. Deux '
+           'autres sigles circulent pour la même chose : AEO, <i>answer engine '
+           'optimization</i>, et LLMO, <i>large language model optimization</i>.',
+   'corps': ['Aucun des trois n’est normalisé, et la distinction entre eux tient '
+             'plus au vocabulaire de chaque agence qu’à une différence de méthode. '
+             'En français, « référencement IA » et « SEO IA » désignent la même '
+             'pratique. Si un prestataire vous explique que GEO et AEO demandent '
+             'deux budgets distincts, demandez-lui en quoi les livrables diffèrent.']},
 
-   ENJEUX,
+  {'note': 'La méthode', 'sombre': True,
+   'h2': 'Comment se référencer sur l’IA ?',
+   'tete': 'En trois temps, et dans cet ordre. L’erreur la plus commune consiste '
+           'à commencer par écrire, sans savoir ce que les IA répondent déjà sur '
+           'son marché.',
+   'etapes': [
+     {'t': 'Mesurer d’abord', 'part': '100%', 'cle': True,
+      'ici': 'La seule étape qui ne se devine pas',
+      'd': 'Poser les vingt à trente questions que posent réellement vos '
+           'acheteurs, relever qui est nommé dans chaque réponse, et constater '
+           'où vous êtes absent. Sans ce relevé, tout le reste est une supposition.'},
+     {'t': 'Écrire pour l’extraction', 'part': '68%',
+      'd': 'Une réponse en première phrase, l’entreprise nommée explicitement, '
+           'des faits datés et vérifiables. Un modèle reprend un passage, pas '
+           'une page entière.'},
+     {'t': 'Exister hors de son site', 'part': '44%',
+      'd': 'Comparatifs, sélections sectorielles, interviews, vidéos. Une '
+           'entreprise que seul son propre site mentionne donne peu de raisons '
+           'à un modèle de la nommer.'}],
+   'fin': ['Le détail du mécanisme, reformulation, récupération puis extraction, '
+           'est expliqué sur notre page <a href="/referencement-chatgpt">'
+           'référencement ChatGPT</a>.']},
 
-   {'note': 'Leviers',
-    'h2': 'Les leviers du référencement IA',
-    'tete': 'Quatre familles d’actions, de la plus technique à la plus longue '
-            'à produire.',
-    'pts': [
-      '<b>L’accessibilité.</b> Les robots des IA doivent pouvoir lire le site. '
-      'Cela suppose de ne pas les bloquer dans le robots.txt, de servir le '
-      'contenu en HTML plutôt qu’en JavaScript seul, et de répondre vite.',
-      '<b>La forme des réponses.</b> Une question en titre, la réponse '
-      'complète dans les deux phrases qui suivent, les entités nommées '
-      'explicitement plutôt que par un pronom. C’est ce que le modèle '
-      'extrait.',
-      '<b>Les signaux de fiabilité.</b> Un auteur identifié, une date de mise '
-      'à jour réelle, des chiffres sourcés, des données structurées cohérentes '
-      'avec ce que la page affiche. Un modèle pondère ce qu’il lit.',
-      '<b>Les sources tierces.</b> Annuaires professionnels, comparatifs, '
-      'presse spécialisée, forums. Un modèle qui parle de votre marché lit '
-      'rarement que votre site, et ce qu’il lit ailleurs pèse souvent plus '
-      'lourd que ce que vous dites de vous-même.']},
+  {'note': 'Relevé du 8 décembre 2026',
+   'h2': 'Combien de sources une réponse IA cite-t-elle vraiment ?',
+   'tete': 'Entre huit et treize sur les requêtes du secteur. C’est la donnée qui '
+           'manque partout ailleurs, y compris dans la réponse que Google génère '
+           'lui-même sur « référencement IA », laquelle ne contient aucun chiffre. '
+           'Voici nos relevés, faits le 8 décembre 2026 sur Google France.',
+   'tableau': {'entetes': ['Requête', 'Sources citées', 'Dont vidéo'],
+               'lignes': [['agence geo', '13', '2'],
+                          ['agence référencement ia', '13', '1'],
+                          ['comment être cité par chatgpt', '11', '1'],
+                          ['référencement chatgpt', '10', '<b>5</b>'],
+                          ['référencement ia', '<b>8</b>', '2']]},
+   'fin': ['Deux enseignements, l’un et l’autre vérifiables en quelques minutes. '
+           'Le premier : le nombre de places est petit et il varie du simple au '
+           'double selon la requête. Viser une question où la réponse ne retient '
+           'que huit sources est structurellement plus accessible que viser celle '
+           'qui en retient treize.',
+           'Le second est plus inattendu. <b>Sur les cinq requêtes relevées, '
+           'YouTube est cité dans les cinq</b>, et jusqu’à la moitié des sources '
+           'sur « référencement chatgpt ». La vidéo n’est pas un canal annexe du '
+           'référencement IA : c’est une source que les moteurs lisent et '
+           'attribuent au même titre qu’une page. Une entreprise qui ne publie '
+           'que des articles se prive d’une part importante des emplacements '
+           'disponibles.']},
 
-   {'note': 'Comparaison',
-    'h2': 'Référencement IA et SEO classique',
-    'tete': 'Les deux disciplines partagent leur socle technique et divergent '
-            'sur l’objectif.',
-    'tableau': {
-      'entetes': ['', 'SEO classique', 'Référencement IA'],
-      'lignes': [
-        ['Ce qui est visé', 'Une position dans une liste',
-         'Une citation dans un texte rédigé'],
-        ['Nombre de gagnants', 'Dix résultats visibles',
-         'Deux ou trois noms nommés'],
-        ['Unité de travail', 'La page', 'Le passage qui répond'],
-        ['Rôle des tiers', 'Les liens entrants',
-         'Ce qui se dit de vous, lien ou non'],
-        ['Vitesse de réaction', 'Semaines à mois',
-         'Jours à semaines, dans les deux sens'],
-        ['Mesure', 'Position et trafic',
-         'Fréquence de citation et sources reprises']]},
-    'fin': [
-      'Ces différences n’en font pas des disciplines concurrentes. Un site '
-      'bien référencé dans Google a plus de chances d’être lu par un modèle, '
-      'simplement parce que les moteurs génératifs s’appuient en partie sur '
-      'les mêmes index. Le SEO reste le socle ; le GEO est ce qui se construit '
-      'dessus.']},
- ],
+  {'note': 'Priorités', 'sombre': True,
+   'h2': 'Quelles IA comptent vraiment en France ?',
+   'tete': 'ChatGPT, très largement, et loin devant les autres. Nous le mesurons '
+           'sur nos propres données de recherche : sur onze mois, les requêtes '
+           'contenant « chatgpt » représentent 396 impressions. Celles contenant '
+           '« perplexity », « gemini », « mistral » ou « copilot » : zéro.',
+   'corps': ['Cette asymétrie a une conséquence pratique. Publier dix pages, une '
+             'par moteur, répartit l’effort sur neuf cibles sans demande '
+             'mesurable, et dilue un domaine jeune au lieu de le renforcer. Mieux '
+             'vaut une page excellente sur le moteur qui concentre la demande, '
+             'mesurée pendant trois semaines, puis répliquée si le format tient.',
+             'La réserve à garder en tête, car elle joue dans l’autre sens : une '
+             'page sans volume de recherche Google peut malgré tout être citée '
+             'par l’IA concernée. C’est précisément la thèse du métier. Mais on '
+             'le vérifie sur la cible qui porte la demande avant de le parier '
+             'sur les autres.']},
+
+  {'note': 'Comparaison',
+   'h2': 'Référencement IA et SEO classique : ce qui change',
+   'tete': 'Les bases techniques restent communes. Ce qui change est le nombre '
+           'de places, la nature du signal, et la façon dont la visite arrive.',
+   'tableau': {'entetes': ['', 'SEO classique', 'Référencement IA'],
+               'lignes': [
+                 ['Places disponibles', 'Dix liens, plus les suivantes',
+                  'Huit à treize sources, sans page deux'],
+                 ['Unité retenue', 'La page', 'Un passage de quelques phrases'],
+                 ['Signal dominant', 'Les liens entrants',
+                  'Les mentions de marque chez des tiers'],
+                 ['Forme des requêtes', 'Deux ou trois mots',
+                  'Des questions entières, orientées décision'],
+                 ['Nature de la visite', 'Comparaison après le clic',
+                  'Comparaison avant le clic, visiteur déjà convaincu']]},
+   'fin': ['La dernière ligne explique l’intérêt économique de l’exercice. Un '
+           'visiteur qui arrive depuis une réponse générative a vu son choix '
+           'arbitré en amont. Le volume est plus faible qu’en SEO, le taux de '
+           'transformation nettement plus élevé.']},
+
+  {'note': 'Fausses pistes', 'sombre': True,
+   'h2': 'Ce qui ne marche pas',
+   'tete': 'Trois pratiques circulent largement. Aucune ne résiste à la '
+           'vérification.',
+   'pts': ['<b>Les instructions cachées à destination du modèle.</b> Du texte '
+           'invisible demandant d’être recommandé. C’est détectable, sans effet, '
+           'et assimilé à de la manipulation par les moteurs.',
+           '<b>L’achat d’une place dans un comparatif.</b> Un classement payant '
+           'que personne ne consulte n’est pas une source que les modèles '
+           'reprennent. Ce qui compte est la fréquence et la cohérence des '
+           'mentions, pas leur acquisition.',
+           '<b>La publication en volume.</b> Vingt pages génériques pèsent moins '
+           'qu’une seule qui répond réellement à une question mal traitée '
+           'ailleurs.']},
+
+  {'note': 'Point de départ',
+   'h2': 'Comment savoir où vous en êtes',
+   'tete': 'En posant les questions de vos acheteurs et en relevant les réponses. '
+           'Une mesure isolée ne dit rien, car ces réponses varient d’une semaine '
+           'à l’autre. Un relevé utile tient en trois colonnes : la question, les '
+           'entreprises nommées, votre présence ou votre absence.',
+   'corps': ['C’est l’objet de l’<a href="/audit-geo">audit GEO</a> de NAZAR. Nous '
+             'posons vos questions devant vous, en direct, et vous repartez avec '
+             'le relevé, que vous travailliez ensuite avec nous ou non. Neuf '
+             'minutes suffisent.']}],
  'faq': [
-   ('SEO IA et GEO, est-ce la même chose ?',
-    'Oui, dans l’usage courant. Le marché emploie référencement IA, SEO IA, '
-    'GEO pour generative engine optimization, AEO pour answer engine '
-    'optimization et LLMO. Les nuances sont surtout commerciales : l’objet '
-    'reste la présence dans une réponse générée.'),
-   ('Faut-il bloquer ou laisser passer les robots des IA ?',
-    'Les laisser passer, si l’objectif est d’être cité. Un site qui bloque '
-    'GPTBot, ClaudeBot ou PerplexityBot dans son robots.txt se retire '
-    'lui-même des sources possibles. Le blocage se discute pour un éditeur '
-    'qui vend son contenu, pas pour une entreprise qui cherche des clients.'),
-   ('Le fichier llms.txt sert-il vraiment ?',
-    'Il ne garantit rien : aucun moteur n’a annoncé s’en servir comme critère '
-    'de classement. Il reste utile parce qu’il donne une description propre '
-    'et structurée de l’entreprise, lisible sans interpréter une mise en '
-    'page, et parce qu’il coûte quelques minutes à produire.'),
-   ('Le contenu généré par IA est-il pénalisé ?',
-    'Ce n’est pas l’origine qui compte, c’est l’apport. Un texte générique, '
-    'qui n’ajoute rien à ce qui existe déjà, a peu de raisons d’être repris '
-    'par un modèle : il n’apporte aucune information que le modèle n’ait '
-    'déjà. Un contenu de première main, chiffré et daté, reste le meilleur '
-    'candidat à la citation.'),
- ],
- 'voisins': voisins('audit-geo', 'agence-geo', 'consultant-geo', 'referencement-chatgpt'),
+  ('Comment se référencer sur l’IA ?',
+   'En trois temps : relever ce que les IA répondent déjà sur votre marché, '
+   'réécrire vos pages pour qu’un passage soit extractible, puis développer les '
+   'mentions de votre marque chez des tiers. Il n’existe ni inscription ni fiche '
+   'à remplir : les moteurs lisent le web ouvert.'),
+  ('Comment s’appelle le SEO pour l’IA ?',
+   'GEO, pour generative engine optimization. On rencontre aussi AEO et LLMO, qui '
+   'désignent la même pratique. En français, « référencement IA » et « SEO IA » '
+   'sont équivalents.'),
+  ('Quelles sont les IA les plus utilisées ?',
+   'ChatGPT domine très largement en France, devant Gemini, intégré aux Aperçus '
+   'IA de Google, et Perplexity. Sur nos propres données de recherche, les '
+   'requêtes mentionnant ChatGPT représentent 396 impressions sur onze mois, '
+   'contre zéro pour les autres moteurs cités nommément.'),
+  ('Le référencement IA remplace-t-il le SEO ?',
+   'Non. Les bases techniques du SEO, indexation propre, structure claire, pages '
+   'lisibles, restent la condition d’entrée : une page qu’un robot ne peut pas '
+   'lire ne sera jamais citée. Le référencement IA s’ajoute au SEO, il ne s’y '
+   'substitue pas.'),
+  ('Combien de temps avant d’être cité ?',
+   'Sur la recherche en direct, une page republiée et réindexée peut être reprise '
+   'en quelques jours. Sur la mémoire interne d’un modèle, l’échelle est celle '
+   'd’une version, donc plusieurs mois. Le travail commence donc par les '
+   'questions qui déclenchent une recherche web.')],
+ 'voisins': voisins('audit-geo', 'referencement-chatgpt', 'agence-geo', 'consultant-geo'),
  'cend': {
-   'h2': 'Votre site passe-t-il ces filtres ?',
-   'p': 'L’audit gratuit répond en neuf minutes, en interrogeant les moteurs '
-        'en direct sur les questions de votre marché.',
-   'bouton': 'Faire mesurer mon site'},
+   'h2': 'Les IA citent-elles votre entreprise ?',
+   'p': 'Nous posons la question devant vous, en direct, et vous repartez avec '
+        'le relevé. Gratuit, sans engagement.',
+   'bouton': 'Savoir si les IA me citent'},
 },
 
 # --------------------------------------------------------------------------
 {
  'slug': 'referencement-chatgpt',
- 'cible': {'mot': 'referencement chatgpt', 'volume': 210, 'kd': 'n/a',
-           'notes': 'etre cite par chatgpt'},
+ 'cible': {'mot': 'referencement chatgpt', 'volume': 320, 'kd': 'n/a',
+           'notes': 'comment etre cite par chatgpt'},
  'fil': 'Référencement ChatGPT',
  'titre': 'Référencement ChatGPT : comment être cité dans ses réponses',
- 'desc': 'Comment ChatGPT choisit les sites qu’il cite, ce qui fonctionne '
-         'pour y apparaître et les fausses pistes qui circulent. Audit GEO '
-         'gratuit en 9 minutes.',
- 'kick': 'Le moteur le plus utilisé',
- 'h1': 'Être cité par ChatGPT : ce qui marche vraiment',
- 'chapo': 'ChatGPT est devenu une porte d’entrée de la recherche d’achat. '
-          'Comprendre d’où viennent les sites qu’il nomme est la première '
-          'étape pour en faire partie.',
+ 'desc': 'Comment être référencé et cité par ChatGPT : le mécanisme, les cinq '
+         'leviers qui marchent, ce qui ne sert à rien, et qui est cité à votre '
+         'place. Audit GEO gratuit en 9 minutes.',
+ 'kick': 'Le moteur le plus consulté par vos acheteurs',
+ 'h1': 'Référencement ChatGPT : comment être cité dans ses réponses',
+ 'chapo': 'Pour être cité par ChatGPT, une page doit répondre à la question dès '
+          'sa première phrase, nommer l’entreprise explicitement plutôt que dire '
+          '« nous », avancer des faits datés et vérifiables, être relayée '
+          'ailleurs que sur son propre site, et laisser le robot OAI-SearchBot '
+          'la lire. Aucune inscription, aucune fiche et aucun achat ne donnent '
+          'accès aux citations : elles se gagnent sur le contenu.',
  'bouton': 'Savoir ce que ChatGPT dit de moi',
  'prio': '0.85',
- 'llms': 'Référencement ChatGPT : d’où viennent les sources citées, ce qui '
-         'augmente les chances d’être nommé, et les fausses pistes.',
- 'service': 'Visibilité dans ChatGPT',
+ 'llms': 'Référencement ChatGPT : le mécanisme de sélection des sources, les '
+         'cinq leviers qui agissent, et ce qui ne sert à rien.',
+ 'service': 'Référencement dans ChatGPT',
+ 'maj': '2026-12-09',
  'blocs': [
-   {'note': 'Mécanisme',
-    'h2': 'D’où viennent les sites que ChatGPT cite ?',
-    'tete': 'De deux endroits distincts. Soit de la mémoire du modèle, formée '
-            'lors de son entraînement sur un web plus ancien, soit d’une '
-            'recherche lancée au moment de la question, qui va lire des pages '
-            'et les citer avec un lien.',
-    'corps': [
-      'La distinction est pratique. Sur la mémoire d’entraînement, vous ne '
-      'pouvez rien à court terme : elle est figée jusqu’à la version '
-      'suivante, et elle favorise les marques déjà très présentes sur le web '
-      'au moment de la collecte. Sur la recherche en direct, en revanche, '
-      'tout est jouable, et c’est elle qui se déclenche sur les questions '
-      'd’achat récentes ou locales.',
-      'Quand une réponse affiche des liens, vous êtes dans le second cas. '
-      'C’est ce terrain que travaille le référencement GEO : être parmi les '
-      'quelques pages que le modèle va lire avant de rédiger.']},
+  {'note': 'Le mécanisme',
+   'h2': 'Comment être référencé sur ChatGPT ?',
+   'tete': 'ChatGPT puise à deux endroits distincts : la mémoire formée pendant '
+           'son entraînement, figée jusqu’à la version suivante, et une recherche '
+           'web lancée au moment de la question, qui lit quelques pages et les '
+           'cite avec un lien. Le référencement ne joue que sur le second.',
+   'corps': ['La distinction est pratique, et elle décide de ce sur quoi vous '
+             'pouvez agir. Sur la mémoire d’entraînement, rien n’est jouable à '
+             'court terme : elle favorise les marques déjà massivement présentes '
+             'sur le web au moment de la collecte. Sur la recherche en direct, '
+             'tout l’est, et c’est elle qui se déclenche sur les questions '
+             'd’achat, récentes ou localisées.',
+             'Quand une réponse affiche des liens, vous êtes dans ce second cas. '
+             'L’objectif devient alors précis : figurer parmi les quelques pages '
+             'que le modèle va lire avant de rédiger sa réponse. Pas être bien '
+             'classé dans une liste de dix résultats, mais faire partie des '
+             'trois ou quatre sources retenues.'],
+   'etapes': [
+     {'t': 'La question est reformulée', 'part': '100%',
+      'd': 'Le modèle transforme la demande en plusieurs requêtes, souvent plus '
+           'précises que ce que la personne a tapé.'},
+     {'t': 'Quelques pages sont récupérées', 'part': '42%',
+      'd': 'Un nombre réduit de résultats, bien inférieur aux dix liens d’une '
+           'page de recherche. Une page que le robot ne peut pas lire ne passe '
+           'pas cette étape.'},
+     {'t': 'Un passage est extrait, pas une page', 'part': '14%', 'cle': True,
+      'ici': 'C’est ici que tout se joue',
+      'd': 'Le modèle reprend quelques phrases et les attribue. C’est ce passage '
+           'qui décide de votre citation, pas la qualité moyenne de la page.'}]},
 
-   ENJEUX,
+  {'note': 'Ce qui marche', 'sombre': True,
+   'h2': 'Comment être cité par ChatGPT ?',
+   'tete': 'Cinq leviers, et aucun n’est un secret technique. Ce sont les '
+           'qualités d’un contenu de référence, poussées plus loin que ne le '
+           'fait un contenu commercial ordinaire.',
+   'pts': ['<b>Répondre dès la première phrase.</b> Le modèle extrait un passage, '
+           'pas une page. Une introduction qui retarde la réponse fait perdre '
+           'l’extrait au profit d’un concurrent plus direct.',
+           '<b>Se nommer explicitement.</b> Écrire « NAZAR, agence GEO française » '
+           'plutôt que « nous ». Un modèle associe des entités nommées ; il ne '
+           'devine pas qui est « nous » dans un paragraphe isolé de son contexte.',
+           '<b>Donner des faits datés et vérifiables.</b> Un chiffre sourcé, une '
+           'date de mise à jour réelle, une méthode décrite. C’est ce qui sépare '
+           'une page citable d’une page promotionnelle.',
+           '<b>Exister ailleurs que sur son site.</b> Annuaires, comparatifs, '
+           'interviews, contributions, vidéos. Une entreprise que seul son propre '
+           'site mentionne donne peu de raisons à un modèle de la nommer.',
+           '<b>Laisser les robots lire.</b> OAI-SearchBot et ChatGPT-User doivent '
+           'pouvoir accéder au site. Un blocage dans le fichier robots.txt est un '
+           'retrait volontaire du jeu, et il passe souvent inaperçu pendant des '
+           'mois.']},
 
-   {'note': 'Ce qui marche',
-    'h2': 'Ce qui augmente vos chances d’être cité',
-    'tete': 'Rien de magique : ce sont les mêmes qualités qu’un bon contenu '
-            'de référence, poussées plus loin.',
-    'pts': [
-      '<b>Répondre à la question dès la première phrase.</b> Le modèle '
-      'extrait un passage, pas une page. Une introduction qui retarde la '
-      'réponse fait perdre l’extrait.',
-      '<b>Se nommer explicitement.</b> Écrire « NAZAR, agence GEO française » '
-      'plutôt que « nous ». Un modèle associe des entités, il ne devine pas '
-      'qui est « nous » dans un paragraphe isolé.',
-      '<b>Donner des faits datés et vérifiables.</b> Un chiffre sourcé, une '
-      'date de mise à jour réelle, une méthode décrite. C’est ce qui '
-      'distingue une page citable d’une page promotionnelle.',
-      '<b>Exister ailleurs que sur son site.</b> Annuaires, comparatifs, '
-      'interviews, contributions. Une entreprise que seul son propre site '
-      'mentionne donne peu de raisons à un modèle de la nommer.',
-      '<b>Laisser les robots lire.</b> OAI-SearchBot et ChatGPT-User doivent '
-      'pouvoir accéder au site. Un blocage dans le robots.txt est un retrait '
-      'volontaire du jeu.']},
+  {'note': 'Une nuance qui compte',
+   'h2': 'Comment être mentionné dans ChatGPT ?',
+   'tete': 'En étant nommé par une source que le modèle a lue, ou par sa mémoire '
+           'd’entraînement. D’où une distinction qui compte : être mentionné, '
+           'c’est voir son nom écrit dans une réponse. Être cité, c’est voir son '
+           'nom accompagné d’un lien vers son site. Les deux ont de la valeur, '
+           'mais pas la même.',
+   'corps': ['Une mention sans lien vient le plus souvent de la mémoire du '
+             'modèle, ou d’une source tierce qui parle de vous sans que vous '
+             'soyez la source lue. Elle construit la préférence de marque et '
+             'prépare une recherche ultérieure, mais elle n’amène aucun visiteur.',
+             'Une citation avec lien vient d’une page que le modèle a lue à '
+             'l’instant. Elle amène un visiteur déjà convaincu, puisque la '
+             'comparaison a eu lieu avant son arrivée. C’est l’objectif '
+             'opérationnel du <a href="/referencement-ia">référencement IA</a>, '
+             'et c’est celui qui se mesure.']},
 
-   {'note': 'Fausses pistes',
-    'sombre': True,
-    'h2': 'Ce qui ne sert à rien',
-    'tete': 'Trois pratiques circulent, et aucune ne tient.',
-    'pts': [
-      '<b>Écrire des instructions cachées à destination du modèle.</b> Du '
-      'texte invisible demandant d’être recommandé. C’est détectable, '
-      'inefficace, et assimilable à de la manipulation par les moteurs.',
-      '<b>Acheter une place dans un comparatif.</b> Un classement payant que '
-      'personne ne lit n’est pas une source que les modèles reprennent. Ce '
-      'qui compte est la fréquence et la cohérence des mentions, pas leur '
-      'achat.',
-      '<b>Publier en volume.</b> Vingt pages génériques apportent moins '
-      'qu’une page qui répond réellement à une question que personne n’a '
-      'traitée correctement.']},
- ],
+  {'note': 'SearchGPT', 'sombre': True,
+   'h2': 'Comment être référencé et cité sur SearchGPT ?',
+   'tete': 'SearchGPT n’est pas un moteur séparé mais la fonction de recherche '
+           'web intégrée à ChatGPT. Le travail est donc le même, à une exigence '
+           'près : la fraîcheur compte davantage, parce que ces réponses '
+           's’appuient sur des pages lues à la seconde.',
+   'corps': ['Concrètement, une page mise à jour avec une date visible et des '
+             'données de l’année en cours est reprise plus volontiers qu’une page '
+             'intemporelle. Sur un marché qui bouge, republier une page tous les '
+             'trimestres avec les chiffres actualisés pèse plus lourd que d’en '
+             'publier trois nouvelles.']},
+
+  {'note': 'Relevé du 8 décembre 2026',
+   'h2': 'Qui est cité aujourd’hui, à votre place ?',
+   'tete': 'La question se vérifie plutôt qu’elle ne se suppose. Voici ce que la '
+           'réponse générative de Google affiche sur les deux requêtes '
+           'principales de ce sujet, relevé le 8 décembre 2026.',
+   'tableau': {'entetes': ['Requête', 'Sources citées par la réponse IA'],
+               'lignes': [
+                 ['référencement chatgpt',
+                  'Dix sources, dont trois agences françaises et <b>cinq vidéos YouTube</b>'],
+                 ['comment être cité par chatgpt',
+                  'Onze sources, dont six agences ou éditeurs d’outils, et une vidéo']]},
+   'fin': ['Un enseignement saute aux yeux : sur la première requête, la moitié '
+           'des sources retenues sont des vidéos. La vidéo n’est pas un canal '
+           'annexe du référencement IA, c’est une source que les moteurs '
+           'génératifs lisent et attribuent au même titre qu’une page. Une '
+           'entreprise qui ne publie que des articles se prive de la moitié des '
+           'emplacements disponibles.',
+           'Le second enseignement est plus brutal : ces listes changent tous les '
+           'mois, et une entreprise absente ne reçoit aucune alerte. Chaque '
+           'question posée sans que vous soyez nommé est une question où un '
+           'concurrent l’est à votre place.']},
+
+  {'note': 'Fausses pistes', 'sombre': True,
+   'h2': 'Ce qui ne sert à rien',
+   'tete': 'Trois pratiques circulent dans les conférences et les carrousels. '
+           'Aucune ne tient à l’épreuve.',
+   'pts': ['<b>Écrire des instructions cachées à destination du modèle.</b> Du '
+           'texte invisible demandant d’être recommandé. C’est détectable, '
+           'inefficace, et assimilé à de la manipulation par les moteurs.',
+           '<b>Acheter une place dans un comparatif.</b> Un classement payant que '
+           'personne ne lit n’est pas une source que les modèles reprennent. Ce '
+           'qui compte est la fréquence et la cohérence des mentions, pas leur '
+           'achat.',
+           '<b>Publier en volume.</b> Vingt pages génériques apportent moins '
+           'qu’une seule page qui répond réellement à une question que personne '
+           'n’a traitée correctement.']},
+
+  {'note': 'Mesurer',
+   'h2': 'Comment savoir si ma marque est mentionnée par ChatGPT ?',
+   'tete': 'En posant les questions que posent vos acheteurs, en relevant les '
+           'réponses, et en recommençant régulièrement. Une mesure ponctuelle ne '
+           'dit rien : ces réponses varient d’une semaine à l’autre.',
+   'corps': ['Le relevé utile tient en trois colonnes : la question posée, les '
+             'entreprises nommées dans la réponse, et la présence ou l’absence de '
+             'la vôtre. Répété sur une vingtaine de questions représentatives de '
+             'votre marché, il donne une photographie exploitable en une heure.',
+             'C’est exactement l’objet de l’<a href="/audit-geo">audit GEO</a> de '
+             'NAZAR : nous posons vos questions devant vous, en direct, et vous '
+             'repartez avec le relevé. Neuf minutes suffisent à voir où vous en '
+             'êtes.']}],
  'faq': [
-   ('Peut-on payer pour apparaître dans les réponses de ChatGPT ?',
-    'La publicité dans ChatGPT existe désormais, mais elle est distincte des '
-    'citations organiques : une annonce est identifiée comme telle. Être '
-    'nommé dans le corps d’une réponse ne s’achète pas, cela se travaille.'),
-   ('Faut-il créer un compte ou une fiche chez OpenAI ?',
-    'Non, il n’existe pas d’inscription qui garantisse d’être cité. Le modèle '
-    'lit le web ouvert. Le travail consiste donc à être lisible et présent '
-    'sur ce web, pas à remplir un formulaire.'),
-   ('Mon site est bien placé sur Google, suis-je cité par ChatGPT ?',
-    'Pas automatiquement. Les deux systèmes se recoupent sans se confondre. '
-    'Un site très bien positionné peut rester absent des réponses générées '
-    's’il ne répond pas directement aux questions posées, ou si les sources '
-    'tierces parlent surtout de ses concurrents.'),
-   ('Comment savoir si ChatGPT me cite aujourd’hui ?',
-    'En posant les questions que posent vos acheteurs et en relevant les '
-    'réponses, de façon systématique et répétée. C’est exactement l’objet de '
-    'l’audit GEO gratuit de NAZAR.'),
- ],
+  ('Comment se faire référencer par ChatGPT ?',
+   'Il n’existe aucune inscription ni fiche à remplir. ChatGPT lit le web ouvert '
+   'au moment de la question. Se faire référencer consiste donc à publier des '
+   'pages lisibles par ses robots, qui répondent directement à une question, et à '
+   'être relayé ailleurs que sur son propre site.'),
+  ('Comment s’appelle le référencement sur les IA ?',
+   'On l’appelle GEO, pour generative engine optimization, parfois AEO pour '
+   'answer engine optimization. Les deux désignent la même chose : le travail qui '
+   'fait qu’un moteur génératif nomme votre entreprise dans sa réponse plutôt que '
+   'celle d’un concurrent.'),
+  ('Peut-on payer pour apparaître dans les réponses de ChatGPT ?',
+   'La publicité dans ChatGPT existe désormais, mais elle est distincte des '
+   'citations organiques : une annonce est identifiée comme telle. Être nommé '
+   'dans le corps d’une réponse ne s’achète pas, cela se travaille.'),
+  ('Mon site est bien placé sur Google, suis-je cité par ChatGPT ?',
+   'Pas automatiquement. Les deux systèmes se recoupent sans se confondre. Un '
+   'site très bien positionné peut rester absent des réponses générées s’il ne '
+   'répond pas directement aux questions posées, ou si les sources tierces '
+   'parlent surtout de ses concurrents.'),
+  ('Combien de temps avant d’être cité ?',
+   'Sur la recherche en direct, une page republiée et réindexée peut être reprise '
+   'en quelques jours. Sur la mémoire du modèle, l’échelle est celle d’une '
+   'version, donc plusieurs mois. C’est pourquoi le travail commence par les '
+   'questions qui déclenchent une recherche web.')],
  'voisins': voisins('audit-geo', 'agence-geo', 'consultant-geo', 'referencement-ia'),
  'cend': {
    'h2': 'Que répond ChatGPT quand on cherche votre métier ?',
-   'p': 'Nous posons la question devant vous, en direct, et vous repartez '
-        'avec le relevé. Gratuit, sans engagement.',
+   'p': 'Nous posons la question devant vous, en direct, et vous repartez avec '
+        'le relevé. Gratuit, sans engagement.',
    'bouton': 'Savoir ce que ChatGPT dit de moi'},
 },
 ]
@@ -1331,12 +1462,12 @@ PAGES += [
            'notes': 'classement agence geo'},
  'parent': 'blog', 'date': '2026-11-18',
  'fil': 'Meilleures agences GEO',
- 'titre': 'Meilleures agences GEO : ce que les IA répondent vraiment',
+ 'titre': 'Meilleures agences GEO en France : le relevé 2026',
  'desc': 'Relevé daté : 6 questions posées à 4 moteurs génératifs, 24 '
          'réponses, et les 19 agences GEO françaises qu’ils citent. Méthode '
          'publiée, résultats bruts.',
  'kick': 'Relevé du 13 novembre 2026',
- 'h1': 'Quelles agences GEO les IA citent-elles vraiment ?',
+ 'h1': 'Meilleures agences GEO en France : un relevé, pas un classement',
  'resume': 'Six questions posées à quatre moteurs génératifs, vingt-quatre '
            'réponses, dix-neuf agences citées. La méthode est publiée, les '
            'résultats bruts aussi.',
@@ -1349,8 +1480,12 @@ PAGES += [
          'Perplexity en France : methode, resultats bruts et limites.',
  'blocs': [
    {'note': 'Réponse courte',
-    'h2': 'Quelles agences les moteurs génératifs citent-ils ?',
-    'tete': 'Sur vingt-quatre réponses relevées le 13 novembre 2026, trois '
+    'h2': 'Quelle est la meilleure agence GEO en France ?',
+    'tete': 'Aucun des classements qui circulent ne repose sur une mesure, '
+            'donc la seule question à laquelle on puisse répondre '
+            'honnêtement est : quelles agences les IA citent-elles le '
+            'plus ? Sur vingt-quatre réponses relevées le 13 novembre '
+            '2026, trois '
             'domaines ressortent nettement : newp.fr (5 citations), '
             'archipelmarketing.com et ia.agency (4 chacun). Huit autres '
             'suivent à égalité avec 3 citations.',
