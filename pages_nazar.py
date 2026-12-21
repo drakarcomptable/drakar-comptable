@@ -74,6 +74,8 @@ def voisins(*slugs):
                   'Qui nous sommes, ce que nous faisons et pour qui.'),
       'ai-mode': ('/blog/ai-mode', 'AI Mode de Google',
                   'Le mode IA de Google, et comment y être cité.'),
+      'agence-seo': ('/agence-seo', 'Agence SEO',
+                     'Le référencement Google, et ce qu’une agence y fait.'),
       'geo-vs-seo': ('/blog/geo-vs-seo', 'GEO et SEO',
                      'Ce qui sépare les deux, et pourquoi il faut les deux.'),
       'llms-txt': ('/blog/llms-txt', 'llms.txt',
@@ -360,6 +362,222 @@ PAGES += [
    'bouton': 'Demander un audit gratuit'},
 },
 
+# --------------------------------------------------------------------------
+{
+ 'slug': 'agence-seo',
+ 'cible': {'mot': 'agence seo', 'volume': 25250, 'kd': 22,
+           'notes': 'consultant seo, agence de referencement, expert seo, '
+                    'freelance seo, specialiste seo, seo entreprise'},
+ 'fil': 'Agence SEO',
+ 'titre': 'Agence SEO : être trouvé sur Google et cité par les IA',
+ 'desc': 'Ce que fait une agence SEO, les trois types de référencement, ce qui '
+         'fait varier un tarif, et comment choisir. Audit gratuit en 9 minutes.',
+ 'kick': 'Deux terrains, pas un',
+ 'h1': 'Une agence SEO vous rend trouvable. Nous ajoutons d’être cité.',
+ 'chapo': 'Une agence SEO travaille la position de votre site dans les '
+          'résultats de Google, sans publicité. NAZAR fait ce travail, et y '
+          'ajoute celui que peu d’agences mesurent encore : la place de votre '
+          'entreprise dans les réponses de ChatGPT, de Gemini et des aperçus '
+          'IA de Google. Les deux se nourrissent l’un de l’autre, et aucun ne '
+          'remplace l’autre.',
+ 'bouton': 'Demander un audit GEO gratuit',
+ 'prio': '0.9',
+ 'llms': 'Agence SEO : definition, les trois types de referencement, ce qui '
+         'fait varier un tarif, comment choisir, et l articulation entre SEO '
+         'et citation par les IA.',
+ 'service': 'Référencement naturel et référencement IA',
+ 'maj': '2026-12-21',
+ 'blocs': [
+  {'note': 'L’essentiel',
+   'h2': 'Agence SEO : l’essentiel en une minute',
+   'tete': 'Une agence SEO améliore la position de vos pages dans les '
+           'résultats de Google, par le contenu, la technique et la réputation '
+           'du site. Elle ne paie pas pour cette place, contrairement à une '
+           'agence de publicité : elle la gagne.',
+   'pts': ['<b>Ce n’est pas de la publicité.</b> Le référencement naturel ne '
+           's’achète pas au clic. Il se construit, il met des mois, et il ne '
+           's’arrête pas le jour où le budget s’arrête.',
+           '<b>Ce n’est pas instantané.</b> Les premiers mouvements se voient '
+           'en quelques semaines sur des requêtes peu disputées, en plusieurs '
+           'mois sur les autres. Une agence qui promet la première place sous '
+           'trente jours promet ce qu’elle ne contrôle pas.',
+           '<b>Ce n’est plus seulement Google.</b> Une part croissante des '
+           'questions trouve sa réponse dans un texte généré, sans liste de '
+           'liens. Être bien classé ne garantit plus d’être lu.']},
+
+  {'note': 'Définition',
+   'h2': 'C’est quoi une agence SEO ?',
+   'tete': 'C’est une entreprise qui travaille la visibilité d’un site dans '
+           'les résultats non payants des moteurs de recherche. Elle agit sur '
+           'trois leviers : ce que le site dit, la façon dont il est construit, '
+           'et ce que les autres sites disent de lui.',
+   'corps': ['La confusion la plus fréquente est avec une agence de publicité '
+             'en ligne, qui achète des emplacements. Les deux métiers se '
+             'complètent mais ne se remplacent pas : l’un loue une visibilité '
+             'tant qu’il paie, l’autre construit un actif qui reste.',
+             'Une agence sérieuse commence par mesurer avant de produire. Si '
+             'la première proposition qu’on vous fait est un nombre d’articles '
+             'par mois, sans avoir regardé sur quelles requêtes vous sortez '
+             'déjà, l’ordre est inversé.']},
+
+  {'note': 'Vocabulaire',
+   'h2': 'Qu’est-ce que veut dire SEO ?',
+   'tete': 'SEO est l’abréviation de <i>search engine optimization</i>, '
+           'l’optimisation pour les moteurs de recherche. En français, on dit '
+           'référencement naturel, ou référencement organique.',
+   'corps': ['Le mot « naturel » marque l’opposition au référencement payant, '
+             'le SEA, qui désigne les annonces. Un troisième sigle a rejoint '
+             'le vocabulaire depuis peu : le GEO, pour <i>generative engine '
+             'optimization</i>, qui vise les réponses des IA. Nous expliquons '
+             'en détail <a href="/blog/geo-vs-seo">ce qui sépare ces deux '
+             'disciplines</a>, et pourquoi elles se travaillent ensemble.']},
+
+  {'note': 'Les trois terrains',
+   'h2': 'Quels sont les 3 types de SEO ?',
+   'tete': 'Le SEO technique, le SEO éditorial et le SEO hors site. Un site '
+           'peut être excellent sur deux et invisible à cause du troisième : '
+           'ils ne s’additionnent pas, ils se conditionnent.',
+   'tableau': {'entetes': ['Type', 'Ce qu’il traite', 'Symptôme quand il manque'],
+               'lignes': [
+                 ['Technique',
+                  'Indexation, vitesse, structure, accès des robots',
+                  'Des pages excellentes que Google n’a jamais explorées'],
+                 ['Éditorial',
+                  'Ce que disent les pages, et pour quelle question',
+                  'Du trafic sur des requêtes qui n’achètent rien'],
+                 ['Hors site',
+                  'Les liens et les mentions sur d’autres sites',
+                  'Un site irréprochable que personne ne cite']]},
+   'fin': ['Cet ordre est aussi celui des priorités. Produire du contenu sur un '
+           'site que les robots lisent mal revient à imprimer des affiches pour '
+           'les coller dans une cave. Google documente ces fondamentaux dans '
+           'son <a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide" '
+           'rel="nofollow">guide de démarrage officiel</a>, qui reste la '
+           'meilleure référence gratuite sur le sujet.']},
+
+  {'note': 'Budget',
+   'h2': 'Quels sont les tarifs d’une agence SEO ?',
+   'tete': 'Il n’existe pas de prix de marché, parce qu’on n’achète pas un '
+           'livrable mais du temps d’expert. Trois modes de facturation '
+           'coexistent, et c’est le mode choisi, plus que le montant, qui '
+           'détermine ce que vous obtiendrez.',
+   'tableau': {'entetes': ['Mode', 'Ce qu’il convient de faire', 'Le risque'],
+               'lignes': [
+                 ['Forfait mensuel',
+                  'Un accompagnement long, avec un volume de travail régulier',
+                  'Payer un abonnement sans savoir ce qui est fait'],
+                 ['Au projet',
+                  'Un audit, une refonte, une migration',
+                  'Repartir sans personne pour appliquer les recommandations'],
+                 ['À la journée',
+                  'Un besoin ponctuel, ou renforcer une équipe interne',
+                  'Un suivi qui s’arrête avec la journée payée']]},
+   'fin': ['Ce qui fait réellement varier un devis : le nombre de pages à '
+           'traiter, le niveau de concurrence sur vos requêtes, l’état '
+           'technique du site au départ, et le fait que la production de '
+           'contenu soit incluse ou non. Demandez toujours que ces quatre '
+           'points figurent noir sur blanc.',
+           'Chez NAZAR, le chiffrage vient après l’audit gratuit, pas avant : '
+           'tant que nous n’avons pas vu ce que les moteurs répondent sur '
+           'votre marché, tout montant annoncé serait arbitraire. [tarifs '
+           'NAZAR à publier]']},
+
+  {'note': 'Méthode', 'sombre': True,
+   'h2': 'Comment ça fonctionne, étape par étape',
+   'tete': 'Quatre temps, et le premier décide de la valeur des trois autres. '
+           'Tant que l’on n’a pas relevé où vous sortez déjà et qui sort à '
+           'votre place, tout le reste est une supposition coûteuse.',
+   'etapes': [
+     {'t': 'Mesurer l’existant', 'part': '100%', 'cle': True,
+      'ici': 'Avant toute production',
+      'd': 'Les requêtes sur lesquelles le site apparaît déjà, celles où il est '
+           'absent, et qui occupe les places. Sur Google comme dans les '
+           'réponses générées par les IA.'},
+     {'t': 'Corriger la base technique', 'part': '70%',
+      'd': 'Indexation, vitesse, structure, accès des robots. Ce sont les '
+           'corrections les moins visibles et les plus rentables, parce '
+           'qu’elles débloquent tout le reste.'},
+     {'t': 'Écrire pour une question précise', 'part': '45%',
+      'd': 'Une page, une intention de recherche. Deux pages qui visent la '
+           'même question se font concurrence entre elles et se neutralisent.'},
+     {'t': 'Exister ailleurs que sur son site', 'part': '25%',
+      'd': 'Liens, citations, mentions dans des sources que les moteurs et les '
+           'modèles consultent. C’est le levier le plus lent et le plus '
+           'durable.'}]},
+
+  {'note': 'Ce qui change', 'sombre': True,
+   'h2': 'Ce que ça change pour une entreprise',
+   'tete': 'Le SEO classique vous rend trouvable. Il ne vous rend plus '
+           'systématiquement visible. C’est la rupture des deux dernières '
+           'années, et elle est mesurable.',
+   'pts': ['<b>Une réponse générée ne retient que quelques sources.</b> Le 21 '
+           'décembre 2026, sur la requête « agence seo », l’aperçu IA de Google '
+           'citait neuf sources. Neuf places, là où une page de résultats en '
+           'affiche dix plus les suivantes.',
+           '<b>Être premier ne suffit plus à être lu.</b> Quand la réponse '
+           'figure en haut de la page, une partie des visiteurs n’a plus de '
+           'raison de cliquer. Le classement reste utile, il n’est plus la '
+           'finalité.',
+           '<b>Les deux travaux se nourrissent l’un de l’autre.</b> Une page '
+           'bien construite pour Google est plus facile à extraire pour un '
+           'modèle. C’est pourquoi nous ne vendons pas le '
+           '<a href="/referencement-ia">référencement IA</a> comme une '
+           'prestation séparée du SEO.']},
+
+  {'note': 'Choisir',
+   'h2': 'Comment choisir son agence SEO ?',
+   'tete': 'À quatre questions, et les réponses s’obtiennent en un rendez-vous. '
+           'Elles trient plus efficacement qu’un comparatif, parce qu’elles '
+           'portent sur la méthode et non sur la promesse.',
+   'pts': ['<b>Que mesurez-vous avant de commencer ?</b> Une agence qui '
+           'commence par produire sans relever l’existant vend du volume, pas '
+           'un résultat.',
+           '<b>Qui écrit, et avec quelle connaissance de mon métier ?</b> Le '
+           'contenu générique ne se distingue plus de celui des concurrents, '
+           'ni pour un lecteur ni pour un modèle.',
+           '<b>Que se passe-t-il si j’arrête au bout de six mois ?</b> Un '
+           'travail bien fait laisse un actif. Une réponse embarrassée indique '
+           'une dépendance organisée.',
+           '<b>Que répondent les IA sur mon marché aujourd’hui ?</b> Si la '
+           'question surprend votre interlocuteur, vous saurez sur quel terrain '
+           'il ne vous accompagnera pas.'],
+   'fin': ['La dernière question est celle que nous traitons en premier. '
+           'L’<a href="/audit-geo">audit GEO</a> y répond en neuf minutes, '
+           'devant vous, sur vos propres requêtes, et vous repartez avec le '
+           'relevé que vous travailliez ensuite avec nous ou non.']}],
+ 'faq': [
+  ('Quelles sont les 10 meilleures agences SEO ?',
+   'Aucun classement objectif n’existe, et ceux qui circulent sont presque tous '
+   'rédigés par des agences qui s’y placent, ou vendus à celles qui y figurent. '
+   'Un critère vérifiable vaut mieux qu’un rang : demandez à chaque agence ce '
+   'qu’elle mesure avant de commencer, et comparez les réponses.'),
+  ('Combien de temps avant de voir des résultats ?',
+   'Quelques semaines sur des requêtes peu disputées, plusieurs mois sur les '
+   'termes concurrentiels. Les corrections techniques agissent le plus vite, '
+   'les liens et les mentions le plus lentement. Toute promesse de première '
+   'place sous trente jours porte sur ce qu’aucune agence ne contrôle.'),
+  ('Quelle différence entre une agence SEO et un consultant SEO ?',
+   'Le périmètre et la disponibilité, pas la compétence. Un consultant '
+   'intervient seul, souvent en appui d’une équipe interne. Une agence réunit '
+   'plusieurs métiers, technique, rédaction, netlinking. Nous détaillons le '
+   'métier sur notre page consacrée au consultant GEO.'),
+  ('Le SEO est-il mort à cause de l’IA ?',
+   'Non, mais il ne suffit plus. Les moteurs génératifs s’appuient sur les '
+   'mêmes index et les mêmes signaux de qualité : un site mal indexé n’est ni '
+   'bien classé ni cité. Le SEO reste la condition d’entrée, la citation est '
+   'devenue l’objectif.'),
+  ('Faut-il choisir entre SEO et publicité Google ?',
+   'Non, les deux répondent à des besoins différents. La publicité donne de la '
+   'visibilité immédiate et s’arrête avec le budget. Le référencement naturel '
+   'met des mois et continue de produire ensuite. Les entreprises qui '
+   'réussissent utilisent le premier pour tester, le second pour durer.')],
+ 'voisins': voisins('audit-geo', 'agence-geo', 'referencement-ia', 'consultant-geo'),
+ 'cend': {
+   'h2': 'Et sur votre marché, que répondent Google et les IA ?',
+   'p': 'Nous posons vos questions devant vous, en direct, et vous repartez '
+        'avec le relevé. L’audit est gratuit et sans engagement. Neuf minutes.',
+   'bouton': 'Demander un audit GEO gratuit'},
+},
 # --------------------------------------------------------------------------
 {
  'slug': 'consultant-geo',
