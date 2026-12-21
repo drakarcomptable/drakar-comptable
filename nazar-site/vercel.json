@@ -197,6 +197,14 @@
       "destination": "/agence-geo.html"
     },
     {
+      "source": "/agence-seo",
+      "destination": "/agence-seo.html"
+    },
+    {
+      "source": "/agence-seo/",
+      "destination": "/agence-seo.html"
+    },
+    {
       "source": "/consultant-geo",
       "destination": "/consultant-geo.html"
     },
