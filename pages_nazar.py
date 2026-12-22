@@ -76,6 +76,8 @@ def voisins(*slugs):
                   'Le mode IA de Google, et comment y être cité.'),
       'agence-seo': ('/agence-seo', 'Agence SEO',
                      'Le référencement Google, et ce qu’une agence y fait.'),
+      'agence-seo-paris': ('/agence-seo/paris', 'Agence SEO à Paris',
+                           'Le marché parisien, relevé, et qui y est cité.'),
       'geo-vs-seo': ('/blog/geo-vs-seo', 'GEO et SEO',
                      'Ce qui sépare les deux, et pourquoi il faut les deux.'),
       'llms-txt': ('/blog/llms-txt', 'llms.txt',
@@ -576,6 +578,157 @@ PAGES += [
  'voisins': voisins('audit-geo', 'agence-geo', 'referencement-ia', 'consultant-geo'),
  'cend': {
    'h2': 'Et sur votre marché, que répondent Google et les IA ?',
+   'p': 'Nous posons vos questions devant vous, en direct, et vous repartez '
+        'avec le relevé. L’audit est gratuit et sans engagement. Neuf minutes.',
+   'bouton': 'Demander un audit GEO gratuit'},
+},
+# --------------------------------------------------------------------------
+{
+ 'slug': 'paris',
+ 'parent': 'agence-seo',
+ 'zone': 'Paris',
+ 'cible': {'mot': 'agence seo paris', 'volume': 6120, 'kd': 20,
+           'notes': 'consultant seo paris, agence de referencement paris, '
+                    'freelance seo paris, expert seo paris'},
+ 'fil': 'Paris',
+ 'titre': 'Agence SEO Paris : être trouvé et cité par les IA',
+ 'desc': 'Agence SEO et GEO à Paris. Le relevé du marché parisien au 22 '
+         'décembre 2026, ce que nous faisons, et comment nous joindre. Audit '
+         'gratuit en 9 minutes.',
+ 'kick': '10 rue de Penthièvre, 75008',
+ 'h1': 'Votre agence SEO et GEO à Paris',
+ 'chapo': 'NAZAR est installée dans le 8e arrondissement et travaille deux '
+          'terrains à la fois : votre position dans les résultats de Google, '
+          'et votre présence dans les réponses de ChatGPT, de Gemini et des '
+          'aperçus IA. Sur « agence seo paris », nous avons relevé le marché '
+          'ce matin. Ce qu’il montre est en bas de cette page, chiffres à '
+          'l’appui.',
+ 'bouton': 'Demander un audit GEO gratuit',
+ 'prio': '0.85',
+ 'llms': 'Agence SEO et GEO a Paris, 8e arrondissement. Releve du marche '
+         'parisien, methode, et prise de contact.',
+ 'service': 'Référencement naturel et référencement IA à Paris',
+ 'maj': '2026-12-22',
+ 'blocs': [
+  {'note': 'Relevé du 22 décembre 2026',
+   'h2': 'Pourquoi Paris est le marché SEO le plus disputé de France',
+   'tete': 'Parce que la première page de Google n’y appartient plus aux '
+           'agences. Sur « agence seo paris », relevé ce matin depuis Paris, '
+           'la moitié du top 10 est occupée par des annuaires et des '
+           'comparatifs, pas par des prestataires.',
+   'tableau': {'entetes': ['Ce que Google affiche', 'Sur « agence seo paris »'],
+               'lignes': [
+                 ['Résultats organiques', '5 agences et 5 annuaires ou comparatifs'],
+                 ['Pack local', '3 établissements, notés 4,9 et 5,0'],
+                 ['Avis sur ces trois fiches', 'de 29 à 84'],
+                 ['Aperçu IA', 'présent, 10 sources citées']]},
+   'fin': ['Pour une entreprise parisienne qui cherche un prestataire, la '
+           'conséquence est directe : elle tombe d’abord sur des classements '
+           'qu’elle n’a pas demandés, souvent rédigés par des agences qui s’y '
+           'placent elles-mêmes. Le choix se fait donc rarement sur la '
+           'première page, et presque toujours sur la recommandation ou sur '
+           'ce qu’une IA répond.',
+           'La barre d’entrée est au moins lisible : trois fiches occupent le '
+           'pack local, notées 4,9 à 5,0, avec 29 à 84 avis.']},
+
+  {'note': 'La question posée',
+   'h2': 'Quelle est la meilleure agence SEO à Paris ?',
+   'tete': 'Il n’en existe pas au sens absolu, et aucun des classements qui '
+           'circulent sur cette requête ne repose sur une mesure. Ce qui se '
+           'vérifie, en revanche, c’est quelles agences les moteurs citent '
+           'réellement quand on leur pose la question.',
+   'corps': ['Nous ne figurons pas dans cet aperçu IA. Nous l’écrivons parce '
+             'que c’est vérifiable en trente secondes, et parce qu’une agence '
+             'qui prétend l’inverse sur sa propre page ne vous apprend rien.',
+             'Le critère qui trie vraiment tient en une question à poser à '
+             'chaque prestataire : que mesurez-vous avant de commencer ? Une '
+             'agence qui propose un nombre d’articles par mois sans avoir '
+             'regardé où vous sortez déjà vend du volume. Les autres critères '
+             'de choix sont détaillés sur notre page '
+             '<a href="/agence-seo">agence SEO</a>.']},
+
+  {'note': 'Budget',
+   'h2': 'Quel est le tarif d’une agence SEO ?',
+   'tete': 'Il n’y a pas de prix de marché, à Paris pas plus qu’ailleurs : on '
+           'n’achète pas un livrable mais du temps d’expert. Ce qui change à '
+           'Paris, c’est le niveau de concurrence sur les requêtes, qui '
+           'allonge le travail et donc la facture.',
+   'corps': ['Quatre éléments font varier un devis : le nombre de pages, la '
+             'concurrence sur vos requêtes, l’état technique du site au '
+             'départ, et le contenu inclus ou non. Le détail des trois modes '
+             'de facturation est sur notre '
+             '<a href="/agence-seo">page dédiée au métier</a>.',
+             'Chez NAZAR, le chiffrage vient après l’audit gratuit : tant que '
+             'nous n’avons pas vu ce que les moteurs répondent sur votre '
+             'marché, tout montant annoncé serait arbitraire.']},
+
+  {'note': 'Notre travail', 'sombre': True,
+   'h2': 'Ce que nous faisons pour les entreprises de Paris',
+   'tete': 'Le même travail que partout, avec une différence qui compte ici : '
+           'sur un marché où la première page est saturée d’annuaires, gagner '
+           'des places coûte plus cher que de devenir la source que les IA '
+           'citent. Nous commençons donc par le second.',
+   'pts': ['<b>Relever avant de produire.</b> Les questions que posent vos '
+           'acheteurs, qui est nommé dans les réponses, et où vous êtes '
+           'absent. Sur Google et dans les moteurs génératifs.',
+           '<b>Réparer la base technique.</b> Indexation, vitesse, structure, '
+           'accès des robots. Les corrections les moins visibles et les plus '
+           'rentables, parce qu’elles conditionnent tout le reste.',
+           '<b>Écrire pour une question entière.</b> Une page, une intention. '
+           'Deux pages qui visent la même question se neutralisent, et c’est '
+           'l’erreur la plus fréquente sur les sites que nous reprenons.',
+           '<b>Exister ailleurs que sur votre site.</b> Comparatifs, '
+           'sélections sectorielles, vidéos. Sur « agence seo paris », '
+           'YouTube figure parmi les dix sources de l’aperçu IA : la vidéo '
+           'est un emplacement, pas un canal annexe.']},
+
+  {'note': 'Les deux terrains', 'sombre': True,
+   'h2': 'Référencement Google et visibilité IA : les deux à la fois',
+   'tete': 'Les deux reposent sur le même index et les mêmes signaux de '
+           'qualité : un site mal indexé n’est ni bien classé ni cité. Mais '
+           'le nombre de places change tout. Dix liens d’un côté, dix sources '
+           'de l’autre sur cette requête, et aucune page deux.',
+   'corps': ['Une entreprise parisienne bien classée peut être totalement '
+             'absente des réponses générées sans le savoir, puisque aucun '
+             'outil ne l’en avertit. C’est le cas que nous rencontrons le '
+             'plus souvent en audit, et c’est pourquoi nous ne vendons pas le '
+             '<a href="/referencement-ia">référencement IA</a> séparément du '
+             'SEO : les deux se travaillent avec les mêmes pages.']},
+
+  {'note': 'Nous joindre',
+   'h2': 'Parler à un consultant',
+   'tete': 'Nos bureaux sont au 10 rue de Penthièvre, dans le 8e '
+           'arrondissement, à deux pas de Saint-Augustin et de Miromesnil. '
+           'Vous pouvez nous appeler au 07 43 39 25 74, ou demander l’audit '
+           'gratuit, qui dure neuf minutes.',
+   'corps': ['Il se fait devant vous : nous posons les questions de vos '
+             'acheteurs aux moteurs, nous relevons qui est nommé, et vous '
+             'repartez avec le relevé, que vous travailliez ensuite avec nous '
+             'ou non. Le détail est sur la page '
+             '<a href="/audit-geo">audit GEO</a>.']}],
+ 'faq': [
+  ('Travaillez-vous uniquement avec des entreprises parisiennes ?',
+   'Non. Nos bureaux sont dans le 8e arrondissement et une partie de nos '
+   'clients est en Île-de-France, mais le travail se fait à distance aussi '
+   'bien qu’en présentiel. Le collectif intervient partout en France.'),
+  ('Faut-il une fiche Google Business Profile pour sortir à Paris ?',
+   'Pour figurer dans le pack local, oui : c’est le bloc de trois '
+   'établissements avec une carte, et il n’affiche que des fiches. Sur « '
+   'agence seo paris », les trois fiches présentes sont notées 4,9 et 5,0 '
+   'avec 29 à 84 avis. Pour les résultats classiques et les réponses IA, la '
+   'fiche n’est pas nécessaire.'),
+  ('Combien de temps avant de voir des résultats à Paris ?',
+   'Plus longtemps qu’ailleurs sur les requêtes locales disputées, parce que '
+   'la première page y est occupée par des annuaires installés depuis des '
+   'années. En revanche la présence dans les réponses générées peut '
+   's’obtenir plus vite, car elle ne dépend pas du même classement.'),
+  ('Faites-vous du SEO et du GEO séparément ?',
+   'Non, et c’est volontaire. Les deux reposent sur les mêmes pages et les '
+   'mêmes signaux. Les vendre séparément reviendrait à facturer deux fois un '
+   'travail qui se fait en une seule passe.')],
+ 'voisins': voisins('audit-geo', 'agence-seo', 'referencement-ia', 'agence-geo'),
+ 'cend': {
+   'h2': 'Que répondent Google et les IA sur votre marché parisien ?',
    'p': 'Nous posons vos questions devant vous, en direct, et vous repartez '
         'avec le relevé. L’audit est gratuit et sans engagement. Neuf minutes.',
    'bouton': 'Demander un audit GEO gratuit'},

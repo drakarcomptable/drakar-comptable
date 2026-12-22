@@ -27,7 +27,7 @@ SORTIE = os.path.join(ICI, 'nazar-site', 'og')
 # Le titre de la vignette n'est pas la balise <title>, qui porte des
 # suffixes utiles au moteur mais inutiles a l'oeil. On reprend le H1.
 def carte(p):
-    return {'slug': ('blog-' + p['slug']) if p.get('parent') == 'blog' else p['slug'],
+    return {'slug': (p['parent'] + '-' + p['slug']) if p.get('parent') else p['slug'],
             'kick': p['kick'],
             'titre': p['h1']}
 

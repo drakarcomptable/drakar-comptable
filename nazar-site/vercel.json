@@ -205,6 +205,14 @@
       "destination": "/agence-seo.html"
     },
     {
+      "source": "/agence-seo/paris",
+      "destination": "/agence-seo/paris.html"
+    },
+    {
+      "source": "/agence-seo/paris/",
+      "destination": "/agence-seo/paris.html"
+    },
+    {
       "source": "/consultant-geo",
       "destination": "/consultant-geo.html"
     },
