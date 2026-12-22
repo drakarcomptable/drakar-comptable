@@ -78,6 +78,10 @@ def voisins(*slugs):
                      'Le référencement Google, et ce qu’une agence y fait.'),
       'agence-seo-paris': ('/agence-seo/paris', 'Agence SEO à Paris',
                            'Le marché parisien, relevé, et qui y est cité.'),
+      'agence-seo-bordeaux': ('/agence-seo/bordeaux', 'Agence SEO à Bordeaux',
+                              'Un marché bien plus ouvert que Paris, relevé.'),
+      'formation-geo': ('/formation-geo', 'Formation GEO',
+                        'Former vos équipes au référencement dans les IA.'),
       'geo-vs-seo': ('/blog/geo-vs-seo', 'GEO et SEO',
                      'Ce qui sépare les deux, et pourquoi il faut les deux.'),
       'llms-txt': ('/blog/llms-txt', 'llms.txt',
@@ -726,9 +730,159 @@ PAGES += [
    'Non, et c’est volontaire. Les deux reposent sur les mêmes pages et les '
    'mêmes signaux. Les vendre séparément reviendrait à facturer deux fois un '
    'travail qui se fait en une seule passe.')],
- 'voisins': voisins('audit-geo', 'agence-seo', 'referencement-ia', 'agence-geo'),
+ 'voisins': voisins('audit-geo', 'agence-seo', 'agence-seo-bordeaux', 'referencement-ia'),
  'cend': {
    'h2': 'Que répondent Google et les IA sur votre marché parisien ?',
+   'p': 'Nous posons vos questions devant vous, en direct, et vous repartez '
+        'avec le relevé. L’audit est gratuit et sans engagement. Neuf minutes.',
+   'bouton': 'Demander un audit GEO gratuit'},
+},
+# --------------------------------------------------------------------------
+{
+ 'slug': 'bordeaux',
+ 'parent': 'agence-seo',
+ 'zone': 'Bordeaux',
+ 'cible': {'mot': 'agence seo bordeaux', 'volume': 2860, 'kd': 1,
+           'notes': 'consultant seo bordeaux, referencement naturel bordeaux, '
+                    'expert seo bordeaux, audit seo bordeaux'},
+ 'fil': 'Bordeaux',
+ 'titre': 'Agence SEO Bordeaux : un marché encore ouvert',
+ 'desc': 'Agence SEO et GEO à Bordeaux. Relevé du 22 décembre 2026 : deux '
+         'avis suffisent pour entrer dans le pack local. Audit gratuit en '
+         '9 minutes.',
+ 'kick': 'Relevé du 22 décembre 2026',
+ 'h1': 'Agence SEO et GEO à Bordeaux : la place est encore prenable',
+ 'chapo': 'Le marché bordelais du référencement est nettement moins encombré '
+          'que celui de Paris, et c’est mesurable plutôt que supposé. Nous '
+          'avons relevé les deux ce matin, à quelques heures d’intervalle. '
+          'L’écart est assez net pour changer ce qu’une entreprise bordelaise '
+          'a intérêt à faire en premier.',
+ 'bouton': 'Demander un audit GEO gratuit',
+ 'prio': '0.85',
+ 'llms': 'Agence SEO et GEO a Bordeaux. Releve compare du marche bordelais et '
+         'du marche parisien, et ce qu il implique pour une entreprise locale.',
+ 'service': 'Référencement naturel et référencement IA à Bordeaux',
+ 'maj': '2026-12-22',
+ 'blocs': [
+  {'note': 'Relevé du 22 décembre 2026',
+   'h2': 'Bordeaux est un marché ouvert, et c’est mesurable',
+   'tete': 'Deux avis suffisent aujourd’hui pour figurer dans le pack local de '
+           'Google sur « agence seo bordeaux ». À Paris, les trois fiches '
+           'affichées en comptent de 29 à 84. C’est le même bloc, le même '
+           'jour, et le même moteur.',
+   'tableau': {'entetes': ['Relevé ce matin', 'Bordeaux', 'Paris'],
+               'lignes': [
+                 ['Avis des fiches du pack local', '<b>1 et 2</b>', '29 à 84'],
+                 ['Annuaires dans le top 10', '3', '5'],
+                 ['Agences dans le top 10', '<b>7</b>', '5'],
+                 ['Sources citées par l’aperçu IA', '8', '10'],
+                 ['Difficulté estimée de la requête', '<b>1 sur 100</b>', '20 sur 100']]},
+   'fin': ['Trois choses se lisent dans ce tableau. La première page bordelaise '
+           'appartient encore aux agences, pas aux annuaires, contrairement à '
+           'Paris où la moitié des places est occupée par des classements. '
+           'L’aperçu IA y retient huit sources au lieu de dix, donc moins de '
+           'concurrence pour un emplacement déjà rare. Et surtout, la barre du '
+           'pack local est basse au point d’être atteignable en quelques '
+           'semaines.',
+           'Ce n’est pas une situation durable. Les marchés régionaux se '
+           'referment à mesure que les annuaires nationaux les indexent, et '
+           'c’est exactement ce qui s’est produit à Paris.']},
+
+  {'note': 'Budget',
+   'h2': 'Quel est le tarif d’une agence SEO ?',
+   'tete': 'Il n’existe pas de prix de marché, puisqu’on achète du temps '
+           'd’expert et non un livrable. Mais à volume de travail égal, une '
+           'requête bordelaise coûte moins cher à travailler qu’une requête '
+           'parisienne, simplement parce qu’il y a moins de monde à dépasser.',
+   'corps': ['C’est l’intérêt pratique du relevé ci-dessus : sur un marché '
+             'estimé à 1 sur 100 en difficulté, l’effort porte plus vite, donc '
+             'l’enveloppe nécessaire est plus faible. Les trois modes de '
+             'facturation et les quatre éléments qui font varier un devis sont '
+             'détaillés sur notre <a href="/agence-seo">page dédiée au '
+             'métier</a>.',
+             'Chez NAZAR, le chiffrage vient après l’audit gratuit, jamais '
+             'avant.']},
+
+  {'note': 'Formation',
+   'h2': 'Où puis-je trouver une formation SEO à Bordeaux ?',
+   'tete': 'Google pose cette question dans son bloc « Autres questions » sur '
+           'cette requête, ce qu’il ne fait pas à Paris. Les écoles et '
+           'organismes bordelais en proposent, et nous formons nous-mêmes des '
+           'équipes, à distance ou sur place.',
+   'corps': ['Notre <a href="/formation-geo">formation</a> porte sur le '
+             'référencement dans les IA génératives plutôt que sur le SEO '
+             'classique, parce que c’est là que les équipes internes manquent '
+             'de repères. Si votre besoin est le SEO technique de base, un '
+             'organisme certifié Qualiopi sera mieux placé que nous, et nous '
+             'vous le dirons.']},
+
+  {'note': 'Notre travail', 'sombre': True,
+   'h2': 'Ce que nous faisons pour les entreprises de Bordeaux',
+   'tete': 'Sur un marché aussi ouvert, l’ordre des travaux change. À Paris '
+           'nous commençons par la citation dans les IA, parce que gagner des '
+           'places organiques y coûte trop cher. À Bordeaux, les deux sont '
+           'atteignables en même temps.',
+   'pts': ['<b>Ouvrir une fiche d’établissement et la faire noter.</b> Le pack '
+           'local bordelais se prend à deux avis. C’est le geste au meilleur '
+           'rapport effort sur résultat, et il ne demande aucune agence.',
+           '<b>Relever avant de produire.</b> Les questions que posent vos '
+           'acheteurs, qui est nommé dans les réponses, où vous êtes absent. '
+           'Sur Google comme dans les moteurs génératifs.',
+           '<b>Réparer la base technique.</b> Indexation, vitesse, structure, '
+           'accès des robots. Peu visible, très rentable, et condition de tout '
+           'le reste.',
+           '<b>Écrire pour une question entière.</b> Une page, une intention. '
+           'Deux pages qui visent la même question se neutralisent.']},
+
+  {'note': 'Les deux terrains', 'sombre': True,
+   'h2': 'Référencement Google et visibilité IA : les deux à la fois',
+   'tete': 'Les deux reposent sur le même index et les mêmes signaux : un site '
+           'mal indexé n’est ni bien classé ni cité. Sur « agence seo '
+           'bordeaux », l’aperçu IA retient huit sources. Huit places, sans '
+           'page deux.',
+   'corps': ['Une entreprise bordelaise bien classée peut être absente de ces '
+             'huit sources sans jamais le savoir, puisque aucun outil ne l’en '
+             'avertit. C’est pourquoi nous ne vendons pas le '
+             '<a href="/referencement-ia">référencement IA</a> séparément du '
+             'SEO : les deux se travaillent avec les mêmes pages.']},
+
+  {'note': 'Nous joindre',
+   'h2': 'Parler à un consultant',
+   'tete': 'Nous n’avons pas de bureau à Bordeaux. Nos locaux sont au 10 rue '
+           'de Penthièvre à Paris, et nous travaillons avec les entreprises '
+           'bordelaises à distance, avec des déplacements quand le projet le '
+           'demande. Nous préférons l’écrire plutôt que d’afficher une adresse '
+           'de domiciliation.',
+   'corps': ['Vous pouvez nous appeler au 07 43 39 25 74, ou demander l’audit '
+             'gratuit. Il se fait devant vous, en visioconférence : nous '
+             'posons les questions de vos acheteurs aux moteurs, nous relevons '
+             'qui est nommé, et vous repartez avec le relevé. Neuf minutes. '
+             'Le détail est sur la page <a href="/audit-geo">audit GEO</a>.']}],
+ 'faq': [
+  ('Quelle est la meilleure agence SEO ?',
+   'Aucun classement objectif n’existe, et ceux qui circulent sur Bordeaux '
+   'sont pour la plupart des comparatifs rédigés par des éditeurs qui vendent '
+   'du référencement. Le critère qui trie vraiment : demandez à chaque '
+   'prestataire ce qu’il mesure avant de commencer.'),
+  ('Faut-il une agence locale pour se référencer à Bordeaux ?',
+   'Non pour le travail lui-même, qui se fait à distance sans perte. Oui pour '
+   'une chose précise : la fiche d’établissement et les avis, qui demandent '
+   'une adresse réelle dans la ville. Une agence qui vous promet le pack local '
+   'sans que vous ayez d’implantation bordelaise vous vend ce qu’elle ne peut '
+   'pas livrer.'),
+  ('Combien de temps avant de voir des résultats à Bordeaux ?',
+   'Plus vite qu’à Paris, et le relevé de cette page explique pourquoi : moins '
+   'd’annuaires installés, une barre d’avis basse, une difficulté estimée à 1 '
+   'sur 100 contre 20 pour la requête parisienne. Les corrections techniques '
+   'agissent en quelques semaines, les mentions chez des tiers en quelques '
+   'mois.'),
+  ('Travaillez-vous ailleurs qu’à Bordeaux ?',
+   'Oui, partout en France. Nous avons publié le même type de relevé pour '
+   '<a href="/agence-seo/paris">Paris</a>, et les deux marchés n’ont presque '
+   'rien en commun.')],
+ 'voisins': voisins('audit-geo', 'agence-seo', 'agence-seo-paris', 'referencement-ia'),
+ 'cend': {
+   'h2': 'Et sur votre marché bordelais, qui est cité ?',
    'p': 'Nous posons vos questions devant vous, en direct, et vous repartez '
         'avec le relevé. L’audit est gratuit et sans engagement. Neuf minutes.',
    'bouton': 'Demander un audit GEO gratuit'},

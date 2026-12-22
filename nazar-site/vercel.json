@@ -213,6 +213,14 @@
       "destination": "/agence-seo/paris.html"
     },
     {
+      "source": "/agence-seo/bordeaux",
+      "destination": "/agence-seo/bordeaux.html"
+    },
+    {
+      "source": "/agence-seo/bordeaux/",
+      "destination": "/agence-seo/bordeaux.html"
+    },
+    {
       "source": "/consultant-geo",
       "destination": "/consultant-geo.html"
     },
