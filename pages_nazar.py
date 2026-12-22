@@ -89,6 +89,7 @@ PAGES = [
 # --------------------------------------------------------------------------
 {
  'slug': 'audit-geo',
+ 'maj': '2026-12-22',
  'cible': {'mot': 'audit geo', 'volume': 320, 'kd': '0',
            'notes': 'audit geo gratuit (50), audit seo ia'},
  'fil': 'Audit GEO',
@@ -216,6 +217,7 @@ PAGES += [
 # --------------------------------------------------------------------------
 {
  'slug': 'agence-geo',
+ 'maj': '2026-12-22',
  'cible': {'mot': 'agence geo', 'volume': 1600, 'kd': '2',
            'notes': 'agence seo ia (260), agence geo france (20)'},
  'fil': 'Agence GEO',
@@ -581,6 +583,7 @@ PAGES += [
 # --------------------------------------------------------------------------
 {
  'slug': 'consultant-geo',
+ 'maj': '2026-12-22',
  'cible': {'mot': 'consultant geo', 'volume': 210, 'kd': '0',
            'notes': 'expert geo (50)'},
  'fil': 'Consultant GEO',
@@ -1067,6 +1070,7 @@ PAGES += [
 # --------------------------------------------------------------------------
 {
  'slug': 'blog',
+ 'maj': '2026-12-22',
  'cible': {'mot': None, 'volume': 0, 'kd': 'n/a',
            'notes': "page d'index : navigation, aucune cible"},
  'fil': 'Blog',
@@ -2077,6 +2081,7 @@ PAGES += [
 # Qualiopi ni de financement : ce serait une affirmation reglementee.
 {
  'slug': 'formation-geo',
+ 'maj': '2026-12-22',
  'cible': {'mot': 'formation geo', 'volume': 390, 'kd': '0',
            'notes': 'formation referencement ia, formation seo ia'},
  'fil': 'Formation GEO',
@@ -2226,6 +2231,7 @@ PAGES += [
 PAGES += [
 {
  'slug': 'brochure',
+ 'maj': '2026-12-22',
  'prive': True,
  'cible': {'mot': None, 'volume': 0, 'kd': 'n/a',
            'notes': 'document commercial envoye par lien : aucune cible, '

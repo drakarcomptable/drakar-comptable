@@ -49,15 +49,18 @@ def date_fr(iso):
 
 
 def og(p):
-    """Le nom de la vignette de partage. Un article vit sous /blog/, mais
-    son image reste a plat : un sous-dossier d'images n'apporte rien."""
-    return ('blog-' + p['slug']) if p.get('parent') == 'blog' else p['slug']
+    """Le nom de la vignette de partage. Une page peut vivre dans un
+    sous-dossier, mais son image reste a plat : un sous-dossier d'images
+    n'apporte rien."""
+    return (p['parent'] + '-' + p['slug']) if p.get('parent') else p['slug']
 
 
 def adr(p):
-    """Le chemin public d'une page. Un article vit sous /blog/, pour que
-    l'URL dise la meme chose que le fil d'Ariane."""
-    return ('blog/' + p['slug']) if p.get('parent') == 'blog' else p['slug']
+    """Le chemin public d'une page. Une page a parent vit dans son
+    sous-dossier, pour que l'URL dise la meme chose que le fil d'Ariane.
+    Tout le reste en decoule : le sitemap, llms.txt et les reecritures
+    d'URL passent par ici."""
+    return (p['parent'] + '/' + p['slug']) if p.get('parent') else p['slug']
 
 
 def bouton(href, libelle, variante=u'btn-dark'):
@@ -113,7 +116,8 @@ def barre():
             u'</div></nav>']
 
 
-PARENTS = {'blog': (u'Blog', u'/blog')}
+PARENTS = {'blog': (u'Blog', u'/blog'),
+           'agence-seo': (u'Agence SEO', u'/agence-seo')}
 
 
 def ariane(p):
@@ -303,7 +307,12 @@ def donnees(p):
             'name': p['service'],
             'serviceType': 'Generative engine optimization',
             'provider': {'@id': ORG},
-            'areaServed': {'@type': 'Country', 'name': 'France'},
+            # une page de ville declare sa ville. Jamais de LocalBusiness
+            # hors de l'adresse reelle : ce serait declarer un
+            # etablissement qui n'existe pas.
+            'areaServed': ({'@type': 'City', 'name': p['zone']}
+                           if p.get('zone')
+                           else {'@type': 'Country', 'name': 'France'}),
             'url': url,
             'description': p['desc']})
 
@@ -331,18 +340,26 @@ def page(p):
 # --------------------------------------------------------------------------
 
 def plan(jour):
-    """sitemap.xml et llms.txt sortent du meme registre que les pages."""
-    entrees = [('', '1.0', u'NAZAR SEO & GEO',
+    """sitemap.xml et llms.txt sortent du meme registre que les pages.
+
+    Chaque page porte SA date de derniere modification, pas celle du jour
+    de generation. Dater tout le site d'aujourd'hui a chaque execution
+    annonce a Google que les 365 pages ont change, ce qui est faux : il
+    cesse alors de se fier au lastmod et explore moins bien. La date vient
+    de 'maj', sinon de 'date' pour un article, sinon du jour.
+    """
+    entrees = [('', '1.0', jour, u'NAZAR SEO & GEO',
                 u'Collectif de consultants en référencement sur Google et sur '
                 u'les IA génératives. Audit GEO gratuit en 9 minutes.')]
-    entrees += [(adr(p), p['prio'], p['fil'], p['llms'])
+    entrees += [(adr(p), p['prio'], p.get('maj') or p.get('date') or jour,
+                 p['fil'], p['llms'])
                 for p in PAGES if not p.get('prive')]
 
     x = [u'<?xml version="1.0" encoding="UTF-8"?>',
          u'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for s, pr, _t, _d in entrees:
+    for s, pr, maj, _t, _d in entrees:
         x += [u'  <url>', u'    <loc>%s%s</loc>' % (RACINE, s),
-              u'    <lastmod>%s</lastmod>' % jour,
+              u'    <lastmod>%s</lastmod>' % maj,
               u'    <priority>%s</priority>' % pr, u'  </url>']
     x.append(u'</urlset>')
     io.open(os.path.join(SORTIE, 'sitemap.xml'), 'w',
@@ -380,7 +397,7 @@ def fiche(jour, entrees):
          u'- **Accompagnement GEO et SEO** : travail continu sur la citabilité du site, le',
          u'  contenu, les données structurées et la notoriété de la marque.',
          u'', u'## Pages', u'']
-    for s, _pr, t, d in entrees:
+    for s, _pr, _maj, t, d in entrees:
         L.append(u'- [%s](%s%s) : %s' % (t, RACINE, s, d))
     L += [u'', u'## Contact', u'',
           u'- Site : https://nazar-seo.fr/',
