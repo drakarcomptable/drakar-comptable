@@ -6,6 +6,35 @@ en lecture seule. Les règles et les identifiants vérifiés sont dans
 
 ---
 
+## 22 décembre 2026, 17h44
+
+| indicateur | 21/12 17h44 | 22/12 17h44 | écart |
+|---|---|---|---|
+| Séquences bloquées | 3 526 | **3 610** | **+84** |
+| Clients non étiquetés | 13 | 13 | 0 |
+| Héritage Tyliann | 13 657 | **13 578** | **-79** |
+| E-mails fabriqués | 5 779 | 5 779 | 0 |
+| Étape Mbrice | 38, dont 1 sans contact | 38, dont 1 | 0 |
+
+Les deux chiffres qui bougent sont probablement le même événement. Quatre-vingt-quatre
+contacts entrent en séquence, soixante-dix-neuf sortent du portefeuille de Tyliann :
+l'ordre de grandeur et le sens vont dans celui d'une réattribution suivie d'une
+inscription. C'est du travail de prospection, pas une dégradation.
+
+Pour le confirmer, il faudrait croiser les deux ensembles, ce que la veille ne fait pas
+aujourd'hui. À ajouter si l'hypothèse se répète.
+
+⚠️ Réserve sur l'indicateur 1. Il compte `hs_sequences_is_enrolled = true`, ce qui
+mélange les inscriptions actives et les inscriptions réellement bloquées au sens du §4
+de CLAUDE.md. Une hausse n'est donc pas mécaniquement une mauvaise nouvelle. Tant que
+les deux ne sont pas séparés, lire cette ligne comme un volume, pas comme une alerte.
+
+Les treize clients non étiquetés sont identiques pour le deuxième jour : mêmes
+entreprises, mêmes Record ID. Personne n'y a touché. C'est le seul indicateur qui
+appelle une action manuelle, et il ne bouge pas.
+
+---
+
 ## 21 décembre 2026, 17h44
 
 Premier déclenchement réussi de la tâche depuis sa création le 16 novembre.
