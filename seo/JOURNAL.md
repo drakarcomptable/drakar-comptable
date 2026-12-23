@@ -4,6 +4,7 @@ Une ligne par page publiée. Tenu par la session quotidienne.
 
 | date | page | mot-clé | volume | notes |
 |---|---|---|---|---|
+| 2026-12-23 | `/agence-seo/lyon` | consultant seo lyon | 3 350 | Troisième ville, troisième marché : à Lyon les premiers résultats sont des personnes, pas des agences. Bloc de contact mutualisé pour arrêter la dérive de gabarit, repérée ici. |
 | 2026-12-22 | `/agence-seo/bordeaux` | agence seo bordeaux | 2 860 | Deuxième ville. Angle opposé à Paris, mesuré : 2 avis suffisent au pack local bordelais contre 29 à 84 à Paris. 978 mots sur 1 080 propres au site. |
 | 2026-12-22 | `/agence-seo/paris` | agence seo paris | 6 120 | Première page de ville. Générateur étendu aux sous-dossiers, et sitemap qui cesse de redater tout le site chaque jour. 1 069 mots sur 1 151 propres au site. |
 | 2026-12-21 | `/agence-seo` | agence seo | 25 250 | Produite dans la conversation après l'échec des sessions planifiées. SERP du jour : la question sur les tarifs a remplacé celle sur le top 10. Trou : tarifs NAZAR. |

@@ -221,6 +221,14 @@
       "destination": "/agence-seo/bordeaux.html"
     },
     {
+      "source": "/agence-seo/lyon",
+      "destination": "/agence-seo/lyon.html"
+    },
+    {
+      "source": "/agence-seo/lyon/",
+      "destination": "/agence-seo/lyon.html"
+    },
+    {
       "source": "/consultant-geo",
       "destination": "/consultant-geo.html"
     },

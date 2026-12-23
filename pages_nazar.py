@@ -17,6 +17,25 @@ Regles d'ecriture, valables partout ici :
 RDV = '/audit-gratuit'
 
 # --------------------------------------------------------------------------
+# Bloc de contact des pages de ville. Volontairement IDENTIQUE partout, et
+# sans nom de ville : une phrase ou seul le nom de la ville change serait
+# une variante maquillee, que Google detecte. Un bloc generique assume, non.
+# Moins de 100 mots, comme le demande le brief de production.
+# --------------------------------------------------------------------------
+CONTACT_VILLE = {
+ 'note': 'Nous joindre',
+ 'h2': 'Parler à un consultant',
+ 'tete': 'Nos locaux sont au 10 rue de Penthièvre, à Paris. Nous travaillons '
+         'partout en France à distance, avec des déplacements quand le projet '
+         'le demande. Nous n’ouvrons pas de bureau de domiciliation ailleurs, '
+         'et nous préférons l’écrire.',
+ 'corps': ['Appelez-nous au 07 43 39 25 74, ou demandez l’audit gratuit. Il se '
+           'fait devant vous, en visioconférence : nous posons les questions '
+           'de vos acheteurs aux moteurs, nous relevons qui est nommé, et vous '
+           'repartez avec le relevé. Neuf minutes. Le détail est sur la page '
+           '<a href="/audit-geo">audit GEO</a>.']}
+
+# --------------------------------------------------------------------------
 # Blocs reutilises, pour que la meme idee ne soit pas reecrite differemment
 # d'une page a l'autre.
 # --------------------------------------------------------------------------
@@ -80,6 +99,8 @@ def voisins(*slugs):
                            'Le marché parisien, relevé, et qui y est cité.'),
       'agence-seo-bordeaux': ('/agence-seo/bordeaux', 'Agence SEO à Bordeaux',
                               'Un marché bien plus ouvert que Paris, relevé.'),
+      'agence-seo-lyon': ('/agence-seo/lyon', 'Consultant SEO à Lyon',
+                          'Un marché de personnes, pas d’agences. Relevé.'),
       'formation-geo': ('/formation-geo', 'Formation GEO',
                         'Former vos équipes au référencement dans les IA.'),
       'geo-vs-seo': ('/blog/geo-vs-seo', 'GEO et SEO',
@@ -699,17 +720,7 @@ PAGES += [
              '<a href="/referencement-ia">référencement IA</a> séparément du '
              'SEO : les deux se travaillent avec les mêmes pages.']},
 
-  {'note': 'Nous joindre',
-   'h2': 'Parler à un consultant',
-   'tete': 'Nos bureaux sont au 10 rue de Penthièvre, dans le 8e '
-           'arrondissement, à deux pas de Saint-Augustin et de Miromesnil. '
-           'Vous pouvez nous appeler au 07 43 39 25 74, ou demander l’audit '
-           'gratuit, qui dure neuf minutes.',
-   'corps': ['Il se fait devant vous : nous posons les questions de vos '
-             'acheteurs aux moteurs, nous relevons qui est nommé, et vous '
-             'repartez avec le relevé, que vous travailliez ensuite avec nous '
-             'ou non. Le détail est sur la page '
-             '<a href="/audit-geo">audit GEO</a>.']}],
+  CONTACT_VILLE],
  'faq': [
   ('Travaillez-vous uniquement avec des entreprises parisiennes ?',
    'Non. Nos bureaux sont dans le 8e arrondissement et une partie de nos '
@@ -846,18 +857,7 @@ PAGES += [
              '<a href="/referencement-ia">référencement IA</a> séparément du '
              'SEO : les deux se travaillent avec les mêmes pages.']},
 
-  {'note': 'Nous joindre',
-   'h2': 'Parler à un consultant',
-   'tete': 'Nous n’avons pas de bureau à Bordeaux. Nos locaux sont au 10 rue '
-           'de Penthièvre à Paris, et nous travaillons avec les entreprises '
-           'bordelaises à distance, avec des déplacements quand le projet le '
-           'demande. Nous préférons l’écrire plutôt que d’afficher une adresse '
-           'de domiciliation.',
-   'corps': ['Vous pouvez nous appeler au 07 43 39 25 74, ou demander l’audit '
-             'gratuit. Il se fait devant vous, en visioconférence : nous '
-             'posons les questions de vos acheteurs aux moteurs, nous relevons '
-             'qui est nommé, et vous repartez avec le relevé. Neuf minutes. '
-             'Le détail est sur la page <a href="/audit-geo">audit GEO</a>.']}],
+  CONTACT_VILLE],
  'faq': [
   ('Quelle est la meilleure agence SEO ?',
    'Aucun classement objectif n’existe, et ceux qui circulent sur Bordeaux '
@@ -880,9 +880,165 @@ PAGES += [
    'Oui, partout en France. Nous avons publié le même type de relevé pour '
    '<a href="/agence-seo/paris">Paris</a>, et les deux marchés n’ont presque '
    'rien en commun.')],
- 'voisins': voisins('audit-geo', 'agence-seo', 'agence-seo-paris', 'referencement-ia'),
+ 'voisins': voisins('audit-geo', 'agence-seo', 'agence-seo-paris', 'agence-seo-lyon'),
  'cend': {
    'h2': 'Et sur votre marché bordelais, qui est cité ?',
+   'p': 'Nous posons vos questions devant vous, en direct, et vous repartez '
+        'avec le relevé. L’audit est gratuit et sans engagement. Neuf minutes.',
+   'bouton': 'Demander un audit GEO gratuit'},
+},
+# --------------------------------------------------------------------------
+{
+ 'slug': 'lyon',
+ 'parent': 'agence-seo',
+ 'zone': 'Lyon',
+ 'cible': {'mot': 'consultant seo lyon', 'volume': 3350, 'kd': 16,
+           'notes': 'agence seo lyon, referencement naturel lyon, expert seo '
+                    'lyon, freelance seo lyon, audit seo lyon'},
+ 'fil': 'Lyon',
+ 'titre': 'Consultant SEO Lyon : un marché de personnes',
+ 'desc': 'Consultant SEO et GEO à Lyon. Relevé du 23 décembre 2026 : à Lyon, '
+         'les premiers résultats sont des personnes, pas des agences. Audit '
+         'gratuit en 9 minutes.',
+ 'kick': 'Relevé du 23 décembre 2026',
+ 'h1': 'Consultant SEO et GEO à Lyon',
+ 'chapo': 'À Lyon, les entreprises ne cherchent pas une agence : elles '
+          'cherchent quelqu’un. C’est ce que montre la première page de '
+          'Google sur « consultant seo lyon », relevée ce matin, et c’est le '
+          'contraire de ce que nous avons relevé à Paris et à Bordeaux. '
+          'NAZAR est un collectif de consultants, ce qui tombe bien, mais '
+          'cela change ce qu’une entreprise lyonnaise doit regarder avant de '
+          'choisir.',
+ 'bouton': 'Demander un audit GEO gratuit',
+ 'prio': '0.85',
+ 'llms': 'Consultant SEO et GEO a Lyon. Releve compare des marches lyonnais, '
+         'bordelais et parisien, et ce qu il implique pour une entreprise '
+         'locale.',
+ 'service': 'Référencement naturel et référencement IA à Lyon',
+ 'maj': '2026-12-23',
+ 'blocs': [
+  {'note': 'Relevé du 23 décembre 2026',
+   'h2': 'À Lyon, le marché est fait de personnes, pas d’agences',
+   'tete': 'Les deux premiers résultats organiques sur « consultant seo lyon » '
+           'sont des sites personnels, au nom d’une personne. Trois places de '
+           'marché de freelances occupent le reste du top 10. Aucune des deux '
+           'autres villes que nous avons relevées cette semaine ne ressemble à '
+           'ça.',
+   'tableau': {'entetes': ['Relevé cette semaine', 'Lyon', 'Bordeaux', 'Paris'],
+               'lignes': [
+                 ['Premiers résultats',
+                  '<b>2 personnes</b>', 'des agences', 'des agences'],
+                 ['Places de marché de freelances dans le top 10',
+                  '<b>3</b>', '0', '0'],
+                 ['Avis des fiches du pack local', '4 et 41', '1 et 2', '29 à 84'],
+                 ['Sources citées par l’aperçu IA', '8', '8', '10'],
+                 ['Difficulté estimée', '16 sur 100', '1 sur 100', '20 sur 100']]},
+   'fin': ['La conséquence est concrète pour une entreprise lyonnaise : la '
+           'comparaison ne se fait pas entre des structures mais entre des '
+           'personnes, avec ce que cela implique de dépendance à une seule. '
+           'C’est confortable tant que la personne est disponible, et '
+           'problématique le jour où elle ne l’est plus.',
+           'C’est aussi pour cette raison que le pack local lyonnais est '
+           'disparate : une fiche à 41 avis y voisine avec une fiche à 4. La '
+           'barre d’entrée n’est pas celle de Paris, où il en faut trente.']},
+
+  {'note': 'Définition',
+   'h2': 'C’est quoi un consultant SEO ?',
+   'tete': 'C’est une personne qui travaille la visibilité d’un site dans les '
+           'résultats de recherche, seule plutôt qu’au sein d’une structure. '
+           'Elle intervient souvent en appui d’une équipe interne, sur un '
+           'périmètre défini et pour une durée délimitée.',
+   'corps': ['La différence avec une agence n’est pas la compétence mais le '
+             'périmètre et la continuité. Un consultant couvre ce qu’il sait '
+             'faire ; une agence réunit plusieurs métiers, technique, '
+             'rédaction, netlinking, et absorbe une absence. Nous détaillons '
+             'le métier et ses livrables sur notre page '
+             '<a href="/consultant-geo">consultant GEO</a>.']},
+
+  {'note': 'Budget',
+   'h2': 'Quel est le tarif d’un consultant SEO ?',
+   'tete': 'Il se facture presque toujours à la journée, là où une agence '
+           'propose plutôt un forfait mensuel. C’est la différence la plus '
+           'structurante entre les deux : on achète des jours identifiables '
+           'plutôt qu’un accompagnement continu.',
+   'corps': ['Ce qui fait varier un tarif journalier : l’ancienneté, la '
+             'spécialisation, et le fait que la production de contenu soit '
+             'incluse ou non. Demandez systématiquement combien de jours sont '
+             'prévus, et ce qui se passe au-delà. Les trois modes de '
+             'facturation sont comparés sur notre '
+             '<a href="/agence-seo">page dédiée au métier</a>.',
+             'Chez NAZAR, le chiffrage vient après l’audit gratuit, jamais '
+             'avant.']},
+
+  {'note': 'Choisir',
+   'h2': 'Qui sont les meilleurs consultants SEO ?',
+   'tete': 'Aucun classement objectif n’existe, et sur Lyon la question est '
+           'd’autant plus piégeuse que trois des dix premiers résultats sont '
+           'des places de marché qui vivent de la mise en relation. Leur '
+           'classement reflète leur modèle économique, pas une mesure.',
+   'corps': ['Deux questions trient mieux qu’un palmarès. Que mesurez-vous '
+             'avant de commencer ? Et que se passe-t-il si vous n’êtes pas '
+             'disponible pendant trois semaines ? La seconde n’a de sens que '
+             'face à un indépendant, et c’est précisément à Lyon qu’elle se '
+             'pose le plus souvent.']},
+
+  {'note': 'Notre travail', 'sombre': True,
+   'h2': 'Ce que nous faisons pour les entreprises de Lyon',
+   'tete': 'NAZAR est un collectif de consultants, pas une agence au sens '
+           'classique ni un indépendant isolé. Sur un marché lyonnais fait de '
+           'personnes, cela répond à la question de la continuité sans perdre '
+           'l’interlocuteur unique.',
+   'pts': ['<b>Relever avant de produire.</b> Les questions que posent vos '
+           'acheteurs, qui est nommé dans les réponses, où vous êtes absent. '
+           'Sur Google comme dans les moteurs génératifs.',
+           '<b>Réparer la base technique.</b> Indexation, vitesse, structure, '
+           'accès des robots. Peu visible, très rentable, et condition de '
+           'tout le reste.',
+           '<b>Écrire pour une question entière.</b> Une page, une intention. '
+           'Deux pages qui visent la même question se neutralisent.',
+           '<b>Exister ailleurs que sur votre site.</b> Comparatifs, '
+           'sélections sectorielles, vidéos. Sur cette requête, l’aperçu IA '
+           'retient huit sources : huit places, sans page deux.']},
+
+  {'note': 'Les deux terrains', 'sombre': True,
+   'h2': 'Référencement Google et visibilité IA : les deux à la fois',
+   'tete': 'Les deux reposent sur le même index et les mêmes signaux de '
+           'qualité : un site mal indexé n’est ni bien classé ni cité. Ce qui '
+           'change est le nombre de places, et le fait qu’une réponse générée '
+           'nomme souvent une personne plutôt qu’une entreprise.',
+   'corps': ['Sur un marché de consultants, cette nuance compte : être cité '
+             'suppose d’être une entité que le modèle sait nommer. Une '
+             'entreprise lyonnaise qui n’apparaît que sous le nom de son '
+             'dirigeant se rend difficile à citer. C’est une des choses que '
+             'nous corrigeons en premier, et le mécanisme est expliqué sur '
+             'notre page <a href="/referencement-ia">référencement IA</a>.']},
+
+  CONTACT_VILLE],
+ 'faq': [
+  ('Quel est le salaire moyen d’un consultant SEO ?',
+   'Google pose cette question sur cette requête, mais elle vient de '
+   'personnes qui veulent devenir consultant, pas en recruter un. Nous ne '
+   'publions pas de fourchette que nous n’avons pas mesurée nous-mêmes. Si '
+   'vous cherchez à recruter, le sujet utile est le tarif journalier, traité '
+   'plus haut.'),
+  ('Vaut-il mieux un consultant indépendant ou un collectif ?',
+   'Cela dépend de ce que vous craignez le plus. Un indépendant coûte moins '
+   'cher et connaît votre dossier par cœur ; il s’arrête quand il s’arrête. '
+   'Un collectif absorbe une absence et couvre plusieurs métiers, au prix '
+   'd’une relation un peu moins directe.'),
+  ('Faut-il un consultant lyonnais pour se référencer à Lyon ?',
+   'Non pour le travail, qui se fait à distance sans perte. Oui pour la fiche '
+   'd’établissement et les avis, qui demandent une adresse réelle dans la '
+   'ville. Le pack local lyonnais compte des fiches à 4 avis comme à 41 : la '
+   'barre y est plus basse qu’à Paris.'),
+  ('Travaillez-vous ailleurs qu’à Lyon ?',
+   'Oui, partout en France. Nous publions le même type de relevé pour '
+   '<a href="/agence-seo/paris">Paris</a> et '
+   '<a href="/agence-seo/bordeaux">Bordeaux</a>, et les trois marchés n’ont '
+   'presque rien en commun.')],
+ 'voisins': voisins('audit-geo', 'consultant-geo', 'agence-seo-bordeaux', 'agence-seo-paris'),
+ 'cend': {
+   'h2': 'Et sur votre marché lyonnais, qui est cité ?',
    'p': 'Nous posons vos questions devant vous, en direct, et vous repartez '
         'avec le relevé. L’audit est gratuit et sans engagement. Neuf minutes.',
    'bouton': 'Demander un audit GEO gratuit'},
