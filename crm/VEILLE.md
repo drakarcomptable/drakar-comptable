@@ -6,6 +6,41 @@ en lecture seule. Les règles et les identifiants vérifiés sont dans
 
 ---
 
+## 23 décembre 2026, 17h44
+
+| indicateur | 22/12 | 23/12 | écart |
+|---|---|---|---|
+| Séquences bloquées | 3 610 | 3 610 | 0 |
+| Clients non étiquetés | 13 | 13 | 0 |
+| Héritage Tyliann | 13 578 | 13 578 | 0 |
+| E-mails fabriqués | 5 779 | 5 779 | 0 |
+| Étape Mbrice | 38, dont 1 sans contact | 38, dont 1 | 0 |
+
+Journée sans mouvement. Les treize clients non étiquetés sont identiques pour le
+troisième jour consécutif.
+
+### ⚠️ Piège de comptage découvert aujourd'hui, à ne pas reproduire
+
+Sur l'indicateur 2, le `COUNT(*)` a répondu **10** là où la liste des lignes en
+renvoyait **13**, les mêmes qu'hier. Sans vérification, la veille annonçait une
+amélioration de trois qui n'existe pas.
+
+Cause mesurée : **un `COUNT` portant sur une propriété d'objet associé supprime
+silencieusement les enregistrements qui n'ont aucune association.** Trois contacts
+clients n'ont pas d'entreprise rattachée du tout. Vérifié :
+
+    SELECT COUNT(*) FROM CONTACT
+    WHERE lifecyclestage = 'customer' AND associations.COMPANY IS NULL
+    -> 3
+
+Et 13 moins 3 égale exactement 10.
+
+Règle : sur un filtre croisé, ne jamais lire le `COUNT`. Lire la ligne
+« Showing N of N total results » de la liste, comme le dit déjà le §4 de
+`CLAUDE.md` pour la sortie TSV. Le piège est le même, par un autre chemin.
+
+---
+
 ## 22 décembre 2026, 17h44
 
 | indicateur | 21/12 17h44 | 22/12 17h44 | écart |
