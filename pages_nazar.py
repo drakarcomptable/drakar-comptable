@@ -93,6 +93,8 @@ def voisins(*slugs):
                   'Qui nous sommes, ce que nous faisons et pour qui.'),
       'ai-mode': ('/blog/ai-mode', 'AI Mode de Google',
                   'Le mode IA de Google, et comment y être cité.'),
+      'ai-overview': ('/blog/ai-overview', 'Aperçu IA de Google',
+                      'L’encadré au-dessus des résultats, et comment y entrer.'),
       'agence-seo': ('/agence-seo', 'Agence SEO',
                      'Le référencement Google, et ce qu’une agence y fait.'),
       'agence-seo-paris': ('/agence-seo/paris', 'Agence SEO à Paris',
@@ -1772,6 +1774,179 @@ PAGES += [
    'h2': 'Que répond le Mode IA quand on cherche votre métier ?',
    'p': 'Nous posons la question devant vous, en direct, et vous repartez avec '
         'le relevé. L’audit GEO est gratuit et sans engagement. Neuf minutes.',
+   'bouton': 'Demander un audit GEO gratuit'},
+},
+# --------------------------------------------------------------------------
+{
+ 'slug': 'ai-overview',
+ 'cible': {'mot': 'ai overview', 'volume': 3600, 'kd': 16,
+           'notes': 'apercu ia google. Intention mixte : beaucoup cherchent a '
+                    'DESACTIVER la fonctionnalite. Page de notoriete.'},
+ 'parent': 'blog', 'date': '2026-12-24',
+ 'fil': 'Aperçu IA',
+ 'titre': 'Aperçu IA Google : y être cité, ou s’en exclure | NAZAR',
+ 'desc': 'L’Aperçu IA ne se désactive pas côté utilisateur. Mais un '
+         'propriétaire de site peut s’en exclure sans le savoir. Comment y '
+         'être cité à la place.',
+ 'kick': 'Article',
+ 'h1': 'Aperçu IA de Google : comment y être cité, et comment on s’en exclut sans le vouloir',
+ 'resume': 'L’encadré généré au-dessus des résultats. Ce qu’il est, pourquoi '
+           'on ne peut pas l’éteindre, et le réglage Search Console qui peut '
+           'vous en sortir à votre insu.',
+ 'chapo': 'L’Aperçu IA est l’encadré rédigé que Google affiche au-dessus des '
+          'résultats classiques, en France depuis le 22 juillet 2026. Un '
+          'internaute ne peut pas le désactiver : la page d’aide de Google le '
+          'dit. Un propriétaire de site, lui, peut s’en exclure, et c’est '
+          'précisément le réglage que personne ne pense à vérifier.',
+ 'bouton': 'Demander un audit GEO gratuit',
+ 'prio': '0.8',
+ 'llms': 'Apercu IA de Google : definition, impossibilite de le desactiver '
+         'cote utilisateur, controle Search Console pour les proprietaires de '
+         'site, et methode pour devenir une source citee.',
+ 'blocs': [
+   {'note': 'L’essentiel',
+    'h2': 'Aperçu IA : l’essentiel en une minute',
+    'tete': 'C’est une réponse rédigée par Google, affichée au-dessus des '
+            'résultats classiques, avec quelques liens sources sur le côté. '
+            'Les résultats habituels restent dessous : l’Aperçu IA ne les '
+            'remplace pas, il les repousse vers le bas.',
+    'pts': ['<b>Ce n’est pas le Mode IA.</b> Le Mode IA est un onglet séparé, '
+            'où il n’y a plus de résultats classiques du tout. Nous '
+            'détaillons la différence sur notre page '
+            '<a href="/blog/ai-mode">AI Mode</a>.',
+            '<b>Il ne se déclenche pas partout.</b> Sur les requêtes de '
+            'marque ou de navigation, Google s’en passe souvent. Sur les '
+            'questions, presque toujours.',
+            '<b>Il change la valeur d’une position.</b> Être premier sous un '
+            'encadré qui répond déjà ne vaut pas être premier sans encadré. '
+            'La citation devient l’enjeu, pas seulement le rang.']},
+
+   {'note': 'Activation',
+    'h2': 'Comment activer l’Aperçu IA ?',
+    'tete': 'Il n’y a rien à activer. L’Aperçu IA s’affiche de lui-même sur '
+            'les requêtes où Google juge utile de le faire, pour tout le '
+            'monde, sans réglage ni inscription.',
+    'corps': ['S’il ne s’affiche pas chez vous, trois causes habituelles : la '
+              'requête ne le déclenche pas, vous naviguez hors connexion à un '
+              'compte Google, ou vous utilisez l’onglet « Web », qui sert '
+              'justement à les éviter. Rien de tout cela n’est un réglage que '
+              'vous auriez à corriger.']},
+
+   {'note': 'Désactivation',
+    'h2': 'Comment désactiver Aperçu généré par l’IA ?',
+    'tete': 'Vous ne pouvez pas, et c’est Google qui l’écrit dans sa propre '
+            'page d’aide. Il n’existe aucun interrupteur, ni dans les '
+            'paramètres du compte, ni dans le navigateur.',
+    'corps': ['Le contournement le plus répandu est l’onglet « Web », qui '
+              'affiche les résultats classiques seuls. Il fonctionne, mais ce '
+              'n’est pas une option documentée comme telle : Google peut la '
+              'faire évoluer sans préavis. Les extensions de navigateur qui '
+              'promettent de supprimer ces encadrés relèvent du même registre.',
+              'C’est la question la plus posée par les internautes français '
+              'sur ce sujet, et elle dit quelque chose d’utile à une '
+              'entreprise : vos acheteurs subissent cet encadré autant qu’ils '
+              'le consultent. Y être cité n’est pas une faveur, c’est la '
+              'seule façon d’exister dans un espace qu’ils ne peuvent pas '
+              'fermer.']},
+
+   {'note': 'France',
+    'h2': 'L’Aperçu IA est-il disponible en France ?',
+    'tete': 'Oui, depuis le 22 juillet 2026, en même temps que le Mode IA. '
+            'La fonctionnalité existait aux États-Unis depuis 2024 ; son '
+            'arrivée en France a été retardée par des obstacles '
+            'réglementaires.',
+    'corps': ['Elle est active par défaut pour tout le monde, sans '
+              'inscription. Nos propres relevés montrent qu’elle se déclenche '
+              'sur la quasi-totalité des requêtes commerciales de notre '
+              'secteur : sur les 364 pages de résultats que nous avons '
+              'relevées les 18 et 19 décembre 2026, 357 en affichaient un.']},
+
+   {'note': 'Le piège', 'sombre': True,
+    'h2': 'Vous pouvez vous en exclure, et vous l’avez peut-être déjà fait',
+    'tete': 'Un propriétaire de site dispose d’un réglage que l’internaute n’a '
+            'pas : la Search Console permet d’exclure un site des Aperçus IA '
+            'et du Mode IA. Google précise qu’un site qui s’exclut ne reçoit '
+            'alors ni trafic ni impressions de ces formats.',
+    'corps': ['Le réglage est documenté dans le '
+              '<a href="https://developers.google.com/search/docs/fundamentals/gen-ai-controls" '
+              'rel="nofollow">guide officiel sur les contrôles d’IA '
+              'générative</a>. Il est distinct de l’entraînement des modèles, '
+              'qui se gère séparément, et Google indique qu’il ne sert pas de '
+              'signal de classement pour le reste de la recherche.',
+              'Le vrai piège n’est pas ce réglage-là, qu’on active rarement '
+              'par accident. Ce sont les deux balises de page qui produisent '
+              'le même effet sans le dire : <b>nosnippet</b> et '
+              '<b>max-snippet</b> empêchent Google d’utiliser le contenu '
+              'comme source directe d’un Aperçu IA. Elles ont souvent été '
+              'posées des années plus tôt, pour empêcher l’affichage d’un '
+              'extrait, et personne ne les relit.',
+              'Autrement dit, une entreprise peut s’être retirée des Aperçus '
+              'IA sans jamais en avoir pris la décision. C’est la première '
+              'chose que nous regardons en audit, parce que c’est la plus '
+              'rapide à corriger et la plus coûteuse à ignorer.']},
+
+   {'note': 'Y entrer', 'sombre': True,
+    'h2': 'Comment devenir une source de l’Aperçu IA',
+    'tete': 'En étant indexé, en répondant dès la première phrase, et en '
+            'existant ailleurs que sur son propre site. Google ne publie '
+            'aucun critère de sélection des sources, mais il publie les '
+            'conditions d’éligibilité, et elles sont strictes.',
+    'pts': ['<b>Être indexé et éligible à un extrait.</b> C’est la condition '
+            'que Google énonce explicitement. Une page bloquée par '
+            '<i>nosnippet</i> est hors jeu, quelle que soit sa qualité.',
+            '<b>Répondre avant de développer.</b> L’encadré reprend des '
+            'passages, pas des pages. Une introduction qui retarde la réponse '
+            'fait perdre l’extrait.',
+            '<b>Ne pas multiplier les pages par variation de question.</b> '
+            'Google qualifie cette pratique de spam dans son '
+            '<a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" '
+            'rel="nofollow">guide d’optimisation pour les fonctionnalités '
+            'd’IA générative</a>. Les sous-questions se couvrent à '
+            'l’intérieur des pages existantes.',
+            '<b>Mesurer, puis recommencer.</b> Les sources citées changent '
+            'd’une semaine à l’autre, et aucune alerte ne prévient quand on '
+            'en sort.']},
+
+   {'note': 'Ce que ça change',
+    'h2': 'Ce que ça change pour une entreprise',
+    'tete': 'Le trafic de définition se tarit, parce que la réponse est au '
+            'dessus du premier lien. Ce qui reste, et qui a plus de valeur, '
+            'ce sont les visites de gens déjà convaincus, arrivées depuis une '
+            'citation.',
+    'corps': ['Le piège de mesure est connu : une page peut perdre des clics '
+              'tout en gagnant en influence, parce qu’elle est devenue la '
+              'source d’une réponse que des milliers de gens lisent sans '
+              'cliquer. Le trafic seul ne dit plus si le référencement '
+              'fonctionne.',
+              'C’est pour cette raison que nous mesurons la citation plutôt '
+              'que la position, et le mécanisme complet est expliqué sur '
+              'notre page <a href="/referencement-ia">référencement IA</a>.']}],
+ 'faq': [
+   ('Quelle différence entre l’Aperçu IA et le Mode IA ?',
+    'L’Aperçu IA est un encadré affiché au-dessus des résultats classiques, '
+    'qui restent accessibles dessous. Le Mode IA est un onglet séparé, où il '
+    'n’y a plus de résultats classiques du tout. Être cité dans l’un ne '
+    'garantit pas de l’être dans l’autre.'),
+   ('Peut-on payer pour figurer dans un Aperçu IA ?',
+    'Non. Les sources citées dans le corps de la réponse ne s’achètent pas. '
+    'La publicité qui apparaît autour de ces formats est identifiée comme '
+    'telle et relève d’un autre mécanisme.'),
+   ('Comment savoir si mon site est exclu des Aperçus IA ?',
+    'En vérifiant deux choses : le réglage d’IA générative dans les '
+    'paramètres de la Search Console, et la présence de nosnippet ou de '
+    'max-snippet dans les balises de vos pages. La seconde est la cause la '
+    'plus fréquente, et la moins soupçonnée.'),
+   ('Faut-il s’exclure des Aperçus IA pour protéger son trafic ?',
+    'C’est une stratégie qui circule, et elle se retourne contre celui qui '
+    'l’applique : Google précise qu’un site exclu ne reçoit plus ni trafic ni '
+    'impressions de ces formats. On ne récupère pas les clics perdus, on perd '
+    'en plus la visibilité.')],
+ 'voisins': voisins('audit-geo', 'ai-mode', 'referencement-ia', 'geo-vs-seo'),
+ 'cend': {
+   'h2': 'Êtes-vous cité dans les Aperçus IA de votre marché ?',
+   'p': 'Nous posons vos questions devant vous, en direct, et nous vérifions '
+        'au passage que rien ne vous exclut. Gratuit, sans engagement. Neuf '
+        'minutes.',
    'bouton': 'Demander un audit GEO gratuit'},
 },
 # --------------------------------------------------------------------------

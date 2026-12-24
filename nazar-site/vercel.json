@@ -269,6 +269,14 @@
       "destination": "/blog/ai-mode.html"
     },
     {
+      "source": "/blog/ai-overview",
+      "destination": "/blog/ai-overview.html"
+    },
+    {
+      "source": "/blog/ai-overview/",
+      "destination": "/blog/ai-overview.html"
+    },
+    {
       "source": "/blog/generative-engine-optimization",
       "destination": "/blog/generative-engine-optimization.html"
     },
