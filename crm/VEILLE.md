@@ -6,6 +6,25 @@ en lecture seule. Les règles et les identifiants vérifiés sont dans
 
 ---
 
+## 24 décembre 2026, 17h44
+
+Aucun mouvement sur les cinq indicateurs.
+
+| indicateur | 23/12 | 24/12 | écart |
+|---|---|---|---|
+| Séquences bloquées | 3 610 | 3 610 | 0 |
+| Clients non étiquetés | 13 | 13 | 0 |
+| Héritage Tyliann | 13 578 | 13 578 | 0 |
+| E-mails fabriqués | 5 779 | 5 779 | 0 |
+| Étape Mbrice | 38, dont 1 sans contact | 38, dont 1 | 0 |
+
+L'indicateur 2 est lu sur la liste des lignes, pas sur le `COUNT`, conformément
+au piège consigné hier. Le `COUNT` répond toujours 10 au lieu de 13.
+
+Quatrième jour consécutif sans changement sur les treize clients non étiquetés.
+
+---
+
 ## 23 décembre 2026, 17h44
 
 | indicateur | 22/12 | 23/12 | écart |
