@@ -229,6 +229,14 @@
       "destination": "/agence-seo/lyon.html"
     },
     {
+      "source": "/agence-seo/lille",
+      "destination": "/agence-seo/lille.html"
+    },
+    {
+      "source": "/agence-seo/lille/",
+      "destination": "/agence-seo/lille.html"
+    },
+    {
       "source": "/consultant-geo",
       "destination": "/consultant-geo.html"
     },

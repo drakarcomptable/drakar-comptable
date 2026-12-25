@@ -22,6 +22,19 @@ RDV = '/audit-gratuit'
 # une variante maquillee, que Google detecte. Un bloc generique assume, non.
 # Moins de 100 mots, comme le demande le brief de production.
 # --------------------------------------------------------------------------
+# Les trois gestes de methode qui ne varient PAS d'une ville a l'autre.
+# Les faire varier artificiellement serait la variante maquillee que le brief
+# interdit. Chaque page de ville ajoute DEVANT sa propre puce locale, tiree de
+# son releve : c'est elle qui porte la specificite, pas ces trois-la.
+METHODE_VILLE = [
+ '<b>Relever avant de produire.</b> Les questions que posent vos acheteurs, '
+ 'qui est nommé dans les réponses, et où vous êtes absent. Sur Google comme '
+ 'dans les moteurs génératifs.',
+ '<b>Réparer la base technique.</b> Indexation, vitesse, structure, accès des '
+ 'robots. Peu visible, très rentable, et condition de tout le reste.',
+ '<b>Écrire pour une question entière.</b> Une page, une intention. Deux pages '
+ 'qui visent la même question se neutralisent.']
+
 CONTACT_VILLE = {
  'note': 'Nous joindre',
  'h2': 'Parler à un consultant',
@@ -103,6 +116,8 @@ def voisins(*slugs):
                               'Un marché bien plus ouvert que Paris, relevé.'),
       'agence-seo-lyon': ('/agence-seo/lyon', 'Consultant SEO à Lyon',
                           'Un marché de personnes, pas d’agences. Relevé.'),
+      'agence-seo-lille': ('/agence-seo/lille', 'Consultant SEO à Lille',
+                           'Le marché le plus atomisé des quatre relevés.'),
       'formation-geo': ('/formation-geo', 'Formation GEO',
                         'Former vos équipes au référencement dans les IA.'),
       'geo-vs-seo': ('/blog/geo-vs-seo', 'GEO et SEO',
@@ -835,17 +850,11 @@ PAGES += [
            'nous commençons par la citation dans les IA, parce que gagner des '
            'places organiques y coûte trop cher. À Bordeaux, les deux sont '
            'atteignables en même temps.',
-   'pts': ['<b>Ouvrir une fiche d’établissement et la faire noter.</b> Le pack '
-           'local bordelais se prend à deux avis. C’est le geste au meilleur '
-           'rapport effort sur résultat, et il ne demande aucune agence.',
-           '<b>Relever avant de produire.</b> Les questions que posent vos '
-           'acheteurs, qui est nommé dans les réponses, où vous êtes absent. '
-           'Sur Google comme dans les moteurs génératifs.',
-           '<b>Réparer la base technique.</b> Indexation, vitesse, structure, '
-           'accès des robots. Peu visible, très rentable, et condition de tout '
-           'le reste.',
-           '<b>Écrire pour une question entière.</b> Une page, une intention. '
-           'Deux pages qui visent la même question se neutralisent.']},
+   'pts': ['<b>Ouvrir une fiche d’établissement et la faire noter.</b> Avec une '
+           'et deux évaluations, les fiches du pack local bordelais affichent '
+           'la barre la plus basse des quatre villes que nous avons relevées. '
+           'C’est le geste au meilleur rapport effort sur résultat, et il ne '
+           'demande aucune agence.'] + METHODE_VILLE},
 
   {'note': 'Les deux terrains', 'sombre': True,
    'h2': 'Référencement Google et visibilité IA : les deux à la fois',
@@ -990,17 +999,11 @@ PAGES += [
            'classique ni un indépendant isolé. Sur un marché lyonnais fait de '
            'personnes, cela répond à la question de la continuité sans perdre '
            'l’interlocuteur unique.',
-   'pts': ['<b>Relever avant de produire.</b> Les questions que posent vos '
-           'acheteurs, qui est nommé dans les réponses, où vous êtes absent. '
-           'Sur Google comme dans les moteurs génératifs.',
-           '<b>Réparer la base technique.</b> Indexation, vitesse, structure, '
-           'accès des robots. Peu visible, très rentable, et condition de '
-           'tout le reste.',
-           '<b>Écrire pour une question entière.</b> Une page, une intention. '
-           'Deux pages qui visent la même question se neutralisent.',
-           '<b>Exister ailleurs que sur votre site.</b> Comparatifs, '
-           'sélections sectorielles, vidéos. Sur cette requête, l’aperçu IA '
-           'retient huit sources : huit places, sans page deux.']},
+   'pts': ['<b>Devenir une entité que le modèle sait nommer.</b> Sur un marché '
+           'où les deux premiers résultats sont des personnes, une société qui '
+           'n’apparaît que sous le nom de son dirigeant se rend difficile à '
+           'citer. C’est le premier point que nous corrigeons à '
+           'Lyon.'] + METHODE_VILLE},
 
   {'note': 'Les deux terrains', 'sombre': True,
    'h2': 'Référencement Google et visibilité IA : les deux à la fois',
@@ -1038,9 +1041,128 @@ PAGES += [
    '<a href="/agence-seo/paris">Paris</a> et '
    '<a href="/agence-seo/bordeaux">Bordeaux</a>, et les trois marchés n’ont '
    'presque rien en commun.')],
- 'voisins': voisins('audit-geo', 'consultant-geo', 'agence-seo-bordeaux', 'agence-seo-paris'),
+ 'voisins': voisins('audit-geo', 'consultant-geo', 'agence-seo-lille', 'agence-seo-paris'),
  'cend': {
    'h2': 'Et sur votre marché lyonnais, qui est cité ?',
+   'p': 'Nous posons vos questions devant vous, en direct, et vous repartez '
+        'avec le relevé. L’audit est gratuit et sans engagement. Neuf minutes.',
+   'bouton': 'Demander un audit GEO gratuit'},
+},
+# --------------------------------------------------------------------------
+{
+ 'slug': 'lille',
+ 'parent': 'agence-seo',
+ 'zone': 'Lille',
+ 'cible': {'mot': 'consultant seo lille', 'volume': 1860, 'kd': 1,
+           'notes': 'agence seo lille, referencement naturel lille, freelance '
+                    'seo lille, audit seo lille'},
+ 'fil': 'Lille',
+ 'titre': 'Consultant SEO Lille : le marché le plus atomisé',
+ 'desc': 'Consultant SEO et GEO à Lille. Relevé du 25 décembre 2026 : cinq '
+         'indépendants dans le top 10, et des prix affichés dès le titre '
+         'Google. Audit gratuit.',
+ 'kick': 'Relevé du 25 décembre 2026',
+ 'h1': 'Consultant SEO et GEO à Lille',
+ 'chapo': 'Lille est le plus atomisé des quatre marchés que nous avons relevés '
+          'cette semaine. Cinq des dix premiers résultats sont des sites '
+          'personnels au nom d’une personne, un domaine exact s’y classe, et '
+          'deux résultats affichent un prix dans leur titre Google. Pour une '
+          'entreprise lilloise, cela change la façon de comparer les offres.',
+ 'bouton': 'Demander un audit GEO gratuit',
+ 'prio': '0.85',
+ 'llms': 'Consultant SEO et GEO a Lille. Releve compare des marches lillois, '
+         'lyonnais, bordelais et parisien.',
+ 'service': 'Référencement naturel et référencement IA à Lille',
+ 'maj': '2026-12-25',
+ 'blocs': [
+  {'note': 'Relevé du 25 décembre 2026',
+   'h2': 'À Lille, le marché est atomisé et les prix sont affichés',
+   'tete': 'Cinq des dix premiers résultats sur « consultant seo lille » sont '
+           'des sites au nom d’une personne, et deux affichent un tarif dans '
+           'leur titre Google. Aucune des trois autres villes que nous avons '
+           'relevées cette semaine ne fait ça.',
+   'tableau': {'entetes': ['Relevé cette semaine', 'Lille', 'Lyon', 'Bordeaux', 'Paris'],
+               'lignes': [
+                 ['Sites personnels dans le top 10', '<b>5</b>', '2', '0', '0'],
+                 ['Prix affiché dans un titre Google', '<b>2</b>', '0', '0', '0'],
+                 ['Avis des fiches du pack local', '2 à 17', '4 et 41', '1 et 2', '29 à 84'],
+                 ['Sources citées par l’aperçu IA', '9', '8', '8', '10'],
+                 ['Difficulté estimée', '<b>1 sur 100</b>', '16', '1', '20']]},
+   'fin': ['Un prix affiché dans un titre de résultat est un signal de marché, '
+           'pas un détail. Il indique une concurrence qui se joue sur le tarif '
+           'autant que sur la méthode, et une clientèle qui compare avant même '
+           'de cliquer. C’est confortable quand on cherche un devis rapide, et '
+           'trompeur quand on compare deux prestations qui n’ont pas le même '
+           'contenu.',
+           'La difficulté estimée à 1 sur 100 place Lille au même niveau que '
+           'Bordeaux : la place est prenable. Mais la concurrence y est plus '
+           'nombreuse et plus dispersée, ce qui rend le pack local d’autant '
+           'plus intéressant, avec des fiches à deux avis seulement.']},
+
+  {'note': 'Budget',
+   'h2': 'Quel est le tarif d’un consultant SEO ?',
+   'tete': 'À Lille plus qu’ailleurs, vous le verrez avant d’avoir demandé : '
+           'certains l’affichent dans leur titre Google. Cela ne veut pas dire '
+           'que les offres sont comparables, et c’est exactement le piège.',
+   'corps': ['Un audit à prix d’appel peut désigner une relecture automatisée '
+             'de trente pages ou trois jours d’analyse manuelle. Avant de '
+             'comparer deux montants, demandez ce qu’ils recouvrent : combien '
+             'de jours, qui les réalise, et ce qui se passe après la remise du '
+             'document. Un rapport sans personne pour l’appliquer ne vaut que '
+             'ce que vaut votre temps.',
+             'Les trois modes de facturation et les quatre éléments qui font '
+             'varier un devis sont détaillés sur notre '
+             '<a href="/agence-seo">page dédiée au métier</a>. Chez NAZAR, le '
+             'chiffrage vient après l’audit gratuit.']},
+
+  {'note': 'Notre travail', 'sombre': True,
+   'h2': 'Ce que nous faisons pour les entreprises de Lille',
+   'tete': 'Sur un marché atomisé, l’ordre des priorités change. Dépasser dix '
+           'indépendants coûte moins cher que de dépasser cinq annuaires '
+           'installés, et le pack local se prend à deux avis. Nous commençons '
+           'donc par le concret.',
+   'pts': ['<b>Dire ce que recouvre votre prix.</b> Sur un marché où deux des '
+           'dix premiers résultats affichent un tarif dès le titre Google, '
+           'annoncer un montant sans dire ce qu’il contient vous fait comparer '
+           'à des offres qui n’ont rien de comparable. C’est le premier levier '
+           'à Lille, avant même la fiche d’établissement.'] + METHODE_VILLE},
+
+  {'note': 'Les deux terrains', 'sombre': True,
+   'h2': 'Référencement Google et visibilité IA : les deux à la fois',
+   'tete': 'Les deux reposent sur le même index et les mêmes signaux : un site '
+           'mal indexé n’est ni bien classé ni cité. Sur cette requête, '
+           'l’aperçu IA retient neuf sources. Neuf places, sans page deux.',
+   'corps': ['Une entreprise lilloise bien classée peut être absente de ces '
+             'neuf sources sans jamais le savoir, puisque aucun outil ne l’en '
+             'avertit. C’est pourquoi nous ne vendons pas le '
+             '<a href="/referencement-ia">référencement IA</a> séparément du '
+             'SEO : les deux se travaillent avec les mêmes pages.']},
+
+  CONTACT_VILLE],
+ 'faq': [
+  ('C’est quoi un consultant SEO ?',
+   'Une personne qui travaille la visibilité d’un site dans les résultats de '
+   'recherche, seule plutôt qu’au sein d’une structure. La différence avec une '
+   'agence tient au périmètre et à la continuité, pas à la compétence. Le '
+   'métier et ses livrables sont détaillés sur notre page consultant GEO.'),
+  ('Qui est le meilleur consultant SEO en France ?',
+   'Aucun classement objectif n’existe. Sur Lille, deux des dix premiers '
+   'résultats sont des annuaires qui vivent de la mise en relation : leur '
+   'palmarès reflète leur modèle économique, pas une mesure. Demandez plutôt '
+   'à chaque prestataire ce qu’il mesure avant de commencer.'),
+  ('Quel est le salaire d’un consultant SEO ?',
+   'Cette question est posée par des personnes qui veulent devenir consultant, '
+   'pas en recruter un. Nous ne publions pas de fourchette que nous n’avons '
+   'pas mesurée. Si vous cherchez un prestataire, le sujet utile est le tarif, '
+   'traité plus haut.'),
+  ('Faut-il un consultant lillois pour se référencer à Lille ?',
+   'Non pour le travail, qui se fait à distance sans perte. Oui pour la fiche '
+   'd’établissement et les avis, qui demandent une adresse réelle dans la '
+   'ville. Le pack local lillois compte une fiche à deux avis : la barre y est '
+   'basse.')],
+ 'voisins': voisins('audit-geo', 'agence-seo-lyon', 'agence-seo-bordeaux', 'consultant-geo'),
+ 'cend': {
+   'h2': 'Et sur votre marché lillois, qui est cité ?',
    'p': 'Nous posons vos questions devant vous, en direct, et vous repartez '
         'avec le relevé. L’audit est gratuit et sans engagement. Neuf minutes.',
    'bouton': 'Demander un audit GEO gratuit'},
