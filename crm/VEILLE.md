@@ -6,6 +6,26 @@ en lecture seule. Les règles et les identifiants vérifiés sont dans
 
 ---
 
+## 25 décembre 2026, 17h44
+
+Aucun mouvement sur les cinq indicateurs.
+
+| indicateur | 24/12 | 25/12 | écart |
+|---|---|---|---|
+| Séquences bloquées | 3 610 | 3 610 | 0 |
+| Clients non étiquetés | 13 | 13 | 0 |
+| Héritage Tyliann | 13 578 | 13 578 | 0 |
+| E-mails fabriqués | 5 779 | 5 779 | 0 |
+| Étape Mbrice | 38, dont 1 sans contact | 38, dont 1 | 0 |
+
+Cinquième jour consécutif sans le moindre changement, jour férié compris. Les
+treize clients non étiquetés sont les mêmes depuis le 21 décembre, et la seule
+entreprise que remonte la variante `!= 'Client'` reste `Nazar-Seo`, en
+« Ne jamais recontacter », à ne jamais écraser. La transaction Mbrice sans
+contact associé est toujours « welcome serive » (`300721358048`).
+
+---
+
 ## 24 décembre 2026, 17h44
 
 Aucun mouvement sur les cinq indicateurs.
