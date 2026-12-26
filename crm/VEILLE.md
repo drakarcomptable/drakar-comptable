@@ -6,6 +6,24 @@ en lecture seule. Les règles et les identifiants vérifiés sont dans
 
 ---
 
+## 26 décembre 2026, 17h44
+
+Aucun mouvement sur les cinq indicateurs.
+
+| indicateur | 25/12 | 26/12 | écart |
+|---|---|---|---|
+| Séquences bloquées | 3 610 | 3 610 | 0 |
+| Clients non étiquetés | 13 | 13 | 0 |
+| Héritage Tyliann | 13 578 | 13 578 | 0 |
+| E-mails fabriqués | 5 779 | 5 779 | 0 |
+| Étape Mbrice | 38, dont 1 sans contact | 38, dont 1 | 0 |
+
+Sixième jour consécutif sans changement. Les cinq chiffres sont figés depuis le
+21 décembre, ce qui est cohérent avec une base à l'arrêt pendant les fêtes :
+c'est l'absence d'activité qui est mesurée ici, pas une amélioration.
+
+---
+
 ## 25 décembre 2026, 17h44
 
 Aucun mouvement sur les cinq indicateurs.
