@@ -17,6 +17,38 @@ Regles d'ecriture, valables partout ici :
 RDV = '/audit-gratuit'
 
 # --------------------------------------------------------------------------
+# Bloc de contact des pages de ville. Volontairement IDENTIQUE partout, et
+# sans nom de ville : une phrase ou seul le nom de la ville change serait
+# une variante maquillee, que Google detecte. Un bloc generique assume, non.
+# Moins de 100 mots, comme le demande le brief de production.
+# --------------------------------------------------------------------------
+# Les trois gestes de methode qui ne varient PAS d'une ville a l'autre.
+# Les faire varier artificiellement serait la variante maquillee que le brief
+# interdit. Chaque page de ville ajoute DEVANT sa propre puce locale, tiree de
+# son releve : c'est elle qui porte la specificite, pas ces trois-la.
+METHODE_VILLE = [
+ '<b>Relever avant de produire.</b> Les questions que posent vos acheteurs, '
+ 'qui est nommé dans les réponses, et où vous êtes absent. Sur Google comme '
+ 'dans les moteurs génératifs.',
+ '<b>Réparer la base technique.</b> Indexation, vitesse, structure, accès des '
+ 'robots. Peu visible, très rentable, et condition de tout le reste.',
+ '<b>Écrire pour une question entière.</b> Une page, une intention. Deux pages '
+ 'qui visent la même question se neutralisent.']
+
+CONTACT_VILLE = {
+ 'note': 'Nous joindre',
+ 'h2': 'Parler à un consultant',
+ 'tete': 'Nos locaux sont au 10 rue de Penthièvre, à Paris. Nous travaillons '
+         'partout en France à distance, avec des déplacements quand le projet '
+         'le demande. Nous n’ouvrons pas de bureau de domiciliation ailleurs, '
+         'et nous préférons l’écrire.',
+ 'corps': ['Appelez-nous au 07 43 39 25 74, ou demandez l’audit gratuit. Il se '
+           'fait devant vous, en visioconférence : nous posons les questions '
+           'de vos acheteurs aux moteurs, nous relevons qui est nommé, et vous '
+           'repartez avec le relevé. Neuf minutes. Le détail est sur la page '
+           '<a href="/audit-geo">audit GEO</a>.']}
+
+# --------------------------------------------------------------------------
 # Blocs reutilises, pour que la meme idee ne soit pas reecrite differemment
 # d'une page a l'autre.
 # --------------------------------------------------------------------------
@@ -74,8 +106,20 @@ def voisins(*slugs):
                   'Qui nous sommes, ce que nous faisons et pour qui.'),
       'ai-mode': ('/blog/ai-mode', 'AI Mode de Google',
                   'Le mode IA de Google, et comment y être cité.'),
+      'ai-overview': ('/blog/ai-overview', 'Aperçu IA de Google',
+                      'L’encadré au-dessus des résultats, et comment y entrer.'),
       'agence-seo': ('/agence-seo', 'Agence SEO',
                      'Le référencement Google, et ce qu’une agence y fait.'),
+      'agence-seo-paris': ('/agence-seo/paris', 'Agence SEO à Paris',
+                           'Le marché parisien, relevé, et qui y est cité.'),
+      'agence-seo-bordeaux': ('/agence-seo/bordeaux', 'Agence SEO à Bordeaux',
+                              'Un marché bien plus ouvert que Paris, relevé.'),
+      'agence-seo-lyon': ('/agence-seo/lyon', 'Consultant SEO à Lyon',
+                          'Un marché de personnes, pas d’agences. Relevé.'),
+      'agence-seo-lille': ('/agence-seo/lille', 'Consultant SEO à Lille',
+                           'Le marché le plus atomisé des quatre relevés.'),
+      'formation-geo': ('/formation-geo', 'Formation GEO',
+                        'Former vos équipes au référencement dans les IA.'),
       'geo-vs-seo': ('/blog/geo-vs-seo', 'GEO et SEO',
                      'Ce qui sépare les deux, et pourquoi il faut les deux.'),
       'llms-txt': ('/blog/llms-txt', 'llms.txt',
@@ -89,6 +133,7 @@ PAGES = [
 # --------------------------------------------------------------------------
 {
  'slug': 'audit-geo',
+ 'maj': '2026-12-22',
  'cible': {'mot': 'audit geo', 'volume': 320, 'kd': '0',
            'notes': 'audit geo gratuit (50), audit seo ia'},
  'fil': 'Audit GEO',
@@ -216,6 +261,7 @@ PAGES += [
 # --------------------------------------------------------------------------
 {
  'slug': 'agence-geo',
+ 'maj': '2026-12-22',
  'cible': {'mot': 'agence geo', 'volume': 1600, 'kd': '2',
            'notes': 'agence seo ia (260), agence geo france (20)'},
  'fil': 'Agence GEO',
@@ -580,7 +626,551 @@ PAGES += [
 },
 # --------------------------------------------------------------------------
 {
+ 'slug': 'paris',
+ 'parent': 'agence-seo',
+ 'zone': 'Paris',
+ 'cible': {'mot': 'agence seo paris', 'volume': 6120, 'kd': 20,
+           'notes': 'consultant seo paris, agence de referencement paris, '
+                    'freelance seo paris, expert seo paris'},
+ 'fil': 'Paris',
+ 'titre': 'Agence SEO Paris : être trouvé et cité par les IA',
+ 'desc': 'Agence SEO et GEO à Paris. Le relevé du marché parisien au 22 '
+         'décembre 2026, ce que nous faisons, et comment nous joindre. Audit '
+         'gratuit en 9 minutes.',
+ 'kick': '10 rue de Penthièvre, 75008',
+ 'h1': 'Votre agence SEO et GEO à Paris',
+ 'chapo': 'NAZAR est installée dans le 8e arrondissement et travaille deux '
+          'terrains à la fois : votre position dans les résultats de Google, '
+          'et votre présence dans les réponses de ChatGPT, de Gemini et des '
+          'aperçus IA. Sur « agence seo paris », nous avons relevé le marché '
+          'ce matin. Ce qu’il montre est en bas de cette page, chiffres à '
+          'l’appui.',
+ 'bouton': 'Demander un audit GEO gratuit',
+ 'prio': '0.85',
+ 'llms': 'Agence SEO et GEO a Paris, 8e arrondissement. Releve du marche '
+         'parisien, methode, et prise de contact.',
+ 'service': 'Référencement naturel et référencement IA à Paris',
+ 'maj': '2026-12-22',
+ 'blocs': [
+  {'note': 'Relevé du 22 décembre 2026',
+   'h2': 'Pourquoi Paris est le marché SEO le plus disputé de France',
+   'tete': 'Parce que la première page de Google n’y appartient plus aux '
+           'agences. Sur « agence seo paris », relevé ce matin depuis Paris, '
+           'la moitié du top 10 est occupée par des annuaires et des '
+           'comparatifs, pas par des prestataires.',
+   'tableau': {'entetes': ['Ce que Google affiche', 'Sur « agence seo paris »'],
+               'lignes': [
+                 ['Résultats organiques', '5 agences et 5 annuaires ou comparatifs'],
+                 ['Pack local', '3 établissements, notés 4,9 et 5,0'],
+                 ['Avis sur ces trois fiches', 'de 29 à 84'],
+                 ['Aperçu IA', 'présent, 10 sources citées']]},
+   'fin': ['Pour une entreprise parisienne qui cherche un prestataire, la '
+           'conséquence est directe : elle tombe d’abord sur des classements '
+           'qu’elle n’a pas demandés, souvent rédigés par des agences qui s’y '
+           'placent elles-mêmes. Le choix se fait donc rarement sur la '
+           'première page, et presque toujours sur la recommandation ou sur '
+           'ce qu’une IA répond.',
+           'La barre d’entrée est au moins lisible : trois fiches occupent le '
+           'pack local, notées 4,9 à 5,0, avec 29 à 84 avis.']},
+
+  {'note': 'La question posée',
+   'h2': 'Quelle est la meilleure agence SEO à Paris ?',
+   'tete': 'Il n’en existe pas au sens absolu, et aucun des classements qui '
+           'circulent sur cette requête ne repose sur une mesure. Ce qui se '
+           'vérifie, en revanche, c’est quelles agences les moteurs citent '
+           'réellement quand on leur pose la question.',
+   'corps': ['Nous ne figurons pas dans cet aperçu IA. Nous l’écrivons parce '
+             'que c’est vérifiable en trente secondes, et parce qu’une agence '
+             'qui prétend l’inverse sur sa propre page ne vous apprend rien.',
+             'Le critère qui trie vraiment tient en une question à poser à '
+             'chaque prestataire : que mesurez-vous avant de commencer ? Une '
+             'agence qui propose un nombre d’articles par mois sans avoir '
+             'regardé où vous sortez déjà vend du volume. Les autres critères '
+             'de choix sont détaillés sur notre page '
+             '<a href="/agence-seo">agence SEO</a>.']},
+
+  {'note': 'Budget',
+   'h2': 'Quel est le tarif d’une agence SEO ?',
+   'tete': 'Il n’y a pas de prix de marché, à Paris pas plus qu’ailleurs : on '
+           'n’achète pas un livrable mais du temps d’expert. Ce qui change à '
+           'Paris, c’est le niveau de concurrence sur les requêtes, qui '
+           'allonge le travail et donc la facture.',
+   'corps': ['Quatre éléments font varier un devis : le nombre de pages, la '
+             'concurrence sur vos requêtes, l’état technique du site au '
+             'départ, et le contenu inclus ou non. Le détail des trois modes '
+             'de facturation est sur notre '
+             '<a href="/agence-seo">page dédiée au métier</a>.',
+             'Chez NAZAR, le chiffrage vient après l’audit gratuit : tant que '
+             'nous n’avons pas vu ce que les moteurs répondent sur votre '
+             'marché, tout montant annoncé serait arbitraire.']},
+
+  {'note': 'Notre travail', 'sombre': True,
+   'h2': 'Ce que nous faisons pour les entreprises de Paris',
+   'tete': 'Le même travail que partout, avec une différence qui compte ici : '
+           'sur un marché où la première page est saturée d’annuaires, gagner '
+           'des places coûte plus cher que de devenir la source que les IA '
+           'citent. Nous commençons donc par le second.',
+   'pts': ['<b>Relever avant de produire.</b> Les questions que posent vos '
+           'acheteurs, qui est nommé dans les réponses, et où vous êtes '
+           'absent. Sur Google et dans les moteurs génératifs.',
+           '<b>Réparer la base technique.</b> Indexation, vitesse, structure, '
+           'accès des robots. Les corrections les moins visibles et les plus '
+           'rentables, parce qu’elles conditionnent tout le reste.',
+           '<b>Écrire pour une question entière.</b> Une page, une intention. '
+           'Deux pages qui visent la même question se neutralisent, et c’est '
+           'l’erreur la plus fréquente sur les sites que nous reprenons.',
+           '<b>Exister ailleurs que sur votre site.</b> Comparatifs, '
+           'sélections sectorielles, vidéos. Sur « agence seo paris », '
+           'YouTube figure parmi les dix sources de l’aperçu IA : la vidéo '
+           'est un emplacement, pas un canal annexe.']},
+
+  {'note': 'Les deux terrains', 'sombre': True,
+   'h2': 'Référencement Google et visibilité IA : les deux à la fois',
+   'tete': 'Les deux reposent sur le même index et les mêmes signaux de '
+           'qualité : un site mal indexé n’est ni bien classé ni cité. Mais '
+           'le nombre de places change tout. Dix liens d’un côté, dix sources '
+           'de l’autre sur cette requête, et aucune page deux.',
+   'corps': ['Une entreprise parisienne bien classée peut être totalement '
+             'absente des réponses générées sans le savoir, puisque aucun '
+             'outil ne l’en avertit. C’est le cas que nous rencontrons le '
+             'plus souvent en audit, et c’est pourquoi nous ne vendons pas le '
+             '<a href="/referencement-ia">référencement IA</a> séparément du '
+             'SEO : les deux se travaillent avec les mêmes pages.']},
+
+  CONTACT_VILLE],
+ 'faq': [
+  ('Travaillez-vous uniquement avec des entreprises parisiennes ?',
+   'Non. Nos bureaux sont dans le 8e arrondissement et une partie de nos '
+   'clients est en Île-de-France, mais le travail se fait à distance aussi '
+   'bien qu’en présentiel. Le collectif intervient partout en France.'),
+  ('Faut-il une fiche Google Business Profile pour sortir à Paris ?',
+   'Pour figurer dans le pack local, oui : c’est le bloc de trois '
+   'établissements avec une carte, et il n’affiche que des fiches. Sur « '
+   'agence seo paris », les trois fiches présentes sont notées 4,9 et 5,0 '
+   'avec 29 à 84 avis. Pour les résultats classiques et les réponses IA, la '
+   'fiche n’est pas nécessaire.'),
+  ('Combien de temps avant de voir des résultats à Paris ?',
+   'Plus longtemps qu’ailleurs sur les requêtes locales disputées, parce que '
+   'la première page y est occupée par des annuaires installés depuis des '
+   'années. En revanche la présence dans les réponses générées peut '
+   's’obtenir plus vite, car elle ne dépend pas du même classement.'),
+  ('Faites-vous du SEO et du GEO séparément ?',
+   'Non, et c’est volontaire. Les deux reposent sur les mêmes pages et les '
+   'mêmes signaux. Les vendre séparément reviendrait à facturer deux fois un '
+   'travail qui se fait en une seule passe.')],
+ 'voisins': voisins('audit-geo', 'agence-seo', 'agence-seo-bordeaux', 'referencement-ia'),
+ 'cend': {
+   'h2': 'Que répondent Google et les IA sur votre marché parisien ?',
+   'p': 'Nous posons vos questions devant vous, en direct, et vous repartez '
+        'avec le relevé. L’audit est gratuit et sans engagement. Neuf minutes.',
+   'bouton': 'Demander un audit GEO gratuit'},
+},
+# --------------------------------------------------------------------------
+{
+ 'slug': 'bordeaux',
+ 'parent': 'agence-seo',
+ 'zone': 'Bordeaux',
+ 'cible': {'mot': 'agence seo bordeaux', 'volume': 2860, 'kd': 1,
+           'notes': 'consultant seo bordeaux, referencement naturel bordeaux, '
+                    'expert seo bordeaux, audit seo bordeaux'},
+ 'fil': 'Bordeaux',
+ 'titre': 'Agence SEO Bordeaux : un marché encore ouvert',
+ 'desc': 'Agence SEO et GEO à Bordeaux. Relevé du 22 décembre 2026 : deux '
+         'avis suffisent pour entrer dans le pack local. Audit gratuit en '
+         '9 minutes.',
+ 'kick': 'Relevé du 22 décembre 2026',
+ 'h1': 'Agence SEO et GEO à Bordeaux : la place est encore prenable',
+ 'chapo': 'Le marché bordelais du référencement est nettement moins encombré '
+          'que celui de Paris, et c’est mesurable plutôt que supposé. Nous '
+          'avons relevé les deux ce matin, à quelques heures d’intervalle. '
+          'L’écart est assez net pour changer ce qu’une entreprise bordelaise '
+          'a intérêt à faire en premier.',
+ 'bouton': 'Demander un audit GEO gratuit',
+ 'prio': '0.85',
+ 'llms': 'Agence SEO et GEO a Bordeaux. Releve compare du marche bordelais et '
+         'du marche parisien, et ce qu il implique pour une entreprise locale.',
+ 'service': 'Référencement naturel et référencement IA à Bordeaux',
+ 'maj': '2026-12-22',
+ 'blocs': [
+  {'note': 'Relevé du 22 décembre 2026',
+   'h2': 'Bordeaux est un marché ouvert, et c’est mesurable',
+   'tete': 'Deux avis suffisent aujourd’hui pour figurer dans le pack local de '
+           'Google sur « agence seo bordeaux ». À Paris, les trois fiches '
+           'affichées en comptent de 29 à 84. C’est le même bloc, le même '
+           'jour, et le même moteur.',
+   'tableau': {'entetes': ['Relevé ce matin', 'Bordeaux', 'Paris'],
+               'lignes': [
+                 ['Avis des fiches du pack local', '<b>1 et 2</b>', '29 à 84'],
+                 ['Annuaires dans le top 10', '3', '5'],
+                 ['Agences dans le top 10', '<b>7</b>', '5'],
+                 ['Sources citées par l’aperçu IA', '8', '10'],
+                 ['Difficulté estimée de la requête', '<b>1 sur 100</b>', '20 sur 100']]},
+   'fin': ['Trois choses se lisent dans ce tableau. La première page bordelaise '
+           'appartient encore aux agences, pas aux annuaires, contrairement à '
+           'Paris où la moitié des places est occupée par des classements. '
+           'L’aperçu IA y retient huit sources au lieu de dix, donc moins de '
+           'concurrence pour un emplacement déjà rare. Et surtout, la barre du '
+           'pack local est basse au point d’être atteignable en quelques '
+           'semaines.',
+           'Ce n’est pas une situation durable. Les marchés régionaux se '
+           'referment à mesure que les annuaires nationaux les indexent, et '
+           'c’est exactement ce qui s’est produit à Paris.']},
+
+  {'note': 'Budget',
+   'h2': 'Quel est le tarif d’une agence SEO ?',
+   'tete': 'Il n’existe pas de prix de marché, puisqu’on achète du temps '
+           'd’expert et non un livrable. Mais à volume de travail égal, une '
+           'requête bordelaise coûte moins cher à travailler qu’une requête '
+           'parisienne, simplement parce qu’il y a moins de monde à dépasser.',
+   'corps': ['C’est l’intérêt pratique du relevé ci-dessus : sur un marché '
+             'estimé à 1 sur 100 en difficulté, l’effort porte plus vite, donc '
+             'l’enveloppe nécessaire est plus faible. Les trois modes de '
+             'facturation et les quatre éléments qui font varier un devis sont '
+             'détaillés sur notre <a href="/agence-seo">page dédiée au '
+             'métier</a>.',
+             'Chez NAZAR, le chiffrage vient après l’audit gratuit, jamais '
+             'avant.']},
+
+  {'note': 'Formation',
+   'h2': 'Où puis-je trouver une formation SEO à Bordeaux ?',
+   'tete': 'Google pose cette question dans son bloc « Autres questions » sur '
+           'cette requête, ce qu’il ne fait pas à Paris. Les écoles et '
+           'organismes bordelais en proposent, et nous formons nous-mêmes des '
+           'équipes, à distance ou sur place.',
+   'corps': ['Notre <a href="/formation-geo">formation</a> porte sur le '
+             'référencement dans les IA génératives plutôt que sur le SEO '
+             'classique, parce que c’est là que les équipes internes manquent '
+             'de repères. Si votre besoin est le SEO technique de base, un '
+             'organisme certifié Qualiopi sera mieux placé que nous, et nous '
+             'vous le dirons.']},
+
+  {'note': 'Notre travail', 'sombre': True,
+   'h2': 'Ce que nous faisons pour les entreprises de Bordeaux',
+   'tete': 'Sur un marché aussi ouvert, l’ordre des travaux change. À Paris '
+           'nous commençons par la citation dans les IA, parce que gagner des '
+           'places organiques y coûte trop cher. À Bordeaux, les deux sont '
+           'atteignables en même temps.',
+   'pts': ['<b>Ouvrir une fiche d’établissement et la faire noter.</b> Avec une '
+           'et deux évaluations, les fiches du pack local bordelais affichent '
+           'la barre la plus basse des quatre villes que nous avons relevées. '
+           'C’est le geste au meilleur rapport effort sur résultat, et il ne '
+           'demande aucune agence.'] + METHODE_VILLE},
+
+  {'note': 'Les deux terrains', 'sombre': True,
+   'h2': 'Référencement Google et visibilité IA : les deux à la fois',
+   'tete': 'Les deux reposent sur le même index et les mêmes signaux : un site '
+           'mal indexé n’est ni bien classé ni cité. Sur « agence seo '
+           'bordeaux », l’aperçu IA retient huit sources. Huit places, sans '
+           'page deux.',
+   'corps': ['Une entreprise bordelaise bien classée peut être absente de ces '
+             'huit sources sans jamais le savoir, puisque aucun outil ne l’en '
+             'avertit. C’est pourquoi nous ne vendons pas le '
+             '<a href="/referencement-ia">référencement IA</a> séparément du '
+             'SEO : les deux se travaillent avec les mêmes pages.']},
+
+  CONTACT_VILLE],
+ 'faq': [
+  ('Quelle est la meilleure agence SEO ?',
+   'Aucun classement objectif n’existe, et ceux qui circulent sur Bordeaux '
+   'sont pour la plupart des comparatifs rédigés par des éditeurs qui vendent '
+   'du référencement. Le critère qui trie vraiment : demandez à chaque '
+   'prestataire ce qu’il mesure avant de commencer.'),
+  ('Faut-il une agence locale pour se référencer à Bordeaux ?',
+   'Non pour le travail lui-même, qui se fait à distance sans perte. Oui pour '
+   'une chose précise : la fiche d’établissement et les avis, qui demandent '
+   'une adresse réelle dans la ville. Une agence qui vous promet le pack local '
+   'sans que vous ayez d’implantation bordelaise vous vend ce qu’elle ne peut '
+   'pas livrer.'),
+  ('Combien de temps avant de voir des résultats à Bordeaux ?',
+   'Plus vite qu’à Paris, et le relevé de cette page explique pourquoi : moins '
+   'd’annuaires installés, une barre d’avis basse, une difficulté estimée à 1 '
+   'sur 100 contre 20 pour la requête parisienne. Les corrections techniques '
+   'agissent en quelques semaines, les mentions chez des tiers en quelques '
+   'mois.'),
+  ('Travaillez-vous ailleurs qu’à Bordeaux ?',
+   'Oui, partout en France. Nous avons publié le même type de relevé pour '
+   '<a href="/agence-seo/paris">Paris</a>, et les deux marchés n’ont presque '
+   'rien en commun.')],
+ 'voisins': voisins('audit-geo', 'agence-seo', 'agence-seo-paris', 'agence-seo-lyon'),
+ 'cend': {
+   'h2': 'Et sur votre marché bordelais, qui est cité ?',
+   'p': 'Nous posons vos questions devant vous, en direct, et vous repartez '
+        'avec le relevé. L’audit est gratuit et sans engagement. Neuf minutes.',
+   'bouton': 'Demander un audit GEO gratuit'},
+},
+# --------------------------------------------------------------------------
+{
+ 'slug': 'lyon',
+ 'parent': 'agence-seo',
+ 'zone': 'Lyon',
+ 'cible': {'mot': 'consultant seo lyon', 'volume': 3350, 'kd': 16,
+           'notes': 'agence seo lyon, referencement naturel lyon, expert seo '
+                    'lyon, freelance seo lyon, audit seo lyon'},
+ 'fil': 'Lyon',
+ 'titre': 'Consultant SEO Lyon : un marché de personnes',
+ 'desc': 'Consultant SEO et GEO à Lyon. Relevé du 23 décembre 2026 : à Lyon, '
+         'les premiers résultats sont des personnes, pas des agences. Audit '
+         'gratuit en 9 minutes.',
+ 'kick': 'Relevé du 23 décembre 2026',
+ 'h1': 'Consultant SEO et GEO à Lyon',
+ 'chapo': 'À Lyon, les entreprises ne cherchent pas une agence : elles '
+          'cherchent quelqu’un. C’est ce que montre la première page de '
+          'Google sur « consultant seo lyon », relevée ce matin, et c’est le '
+          'contraire de ce que nous avons relevé à Paris et à Bordeaux. '
+          'NAZAR est un collectif de consultants, ce qui tombe bien, mais '
+          'cela change ce qu’une entreprise lyonnaise doit regarder avant de '
+          'choisir.',
+ 'bouton': 'Demander un audit GEO gratuit',
+ 'prio': '0.85',
+ 'llms': 'Consultant SEO et GEO a Lyon. Releve compare des marches lyonnais, '
+         'bordelais et parisien, et ce qu il implique pour une entreprise '
+         'locale.',
+ 'service': 'Référencement naturel et référencement IA à Lyon',
+ 'maj': '2026-12-23',
+ 'blocs': [
+  {'note': 'Relevé du 23 décembre 2026',
+   'h2': 'À Lyon, le marché est fait de personnes, pas d’agences',
+   'tete': 'Les deux premiers résultats organiques sur « consultant seo lyon » '
+           'sont des sites personnels, au nom d’une personne. Trois places de '
+           'marché de freelances occupent le reste du top 10. Aucune des deux '
+           'autres villes que nous avons relevées cette semaine ne ressemble à '
+           'ça.',
+   'tableau': {'entetes': ['Relevé cette semaine', 'Lyon', 'Bordeaux', 'Paris'],
+               'lignes': [
+                 ['Premiers résultats',
+                  '<b>2 personnes</b>', 'des agences', 'des agences'],
+                 ['Places de marché de freelances dans le top 10',
+                  '<b>3</b>', '0', '0'],
+                 ['Avis des fiches du pack local', '4 et 41', '1 et 2', '29 à 84'],
+                 ['Sources citées par l’aperçu IA', '8', '8', '10'],
+                 ['Difficulté estimée', '16 sur 100', '1 sur 100', '20 sur 100']]},
+   'fin': ['La conséquence est concrète pour une entreprise lyonnaise : la '
+           'comparaison ne se fait pas entre des structures mais entre des '
+           'personnes, avec ce que cela implique de dépendance à une seule. '
+           'C’est confortable tant que la personne est disponible, et '
+           'problématique le jour où elle ne l’est plus.',
+           'C’est aussi pour cette raison que le pack local lyonnais est '
+           'disparate : une fiche à 41 avis y voisine avec une fiche à 4. La '
+           'barre d’entrée n’est pas celle de Paris, où il en faut trente.']},
+
+  {'note': 'Définition',
+   'h2': 'C’est quoi un consultant SEO ?',
+   'tete': 'C’est une personne qui travaille la visibilité d’un site dans les '
+           'résultats de recherche, seule plutôt qu’au sein d’une structure. '
+           'Elle intervient souvent en appui d’une équipe interne, sur un '
+           'périmètre défini et pour une durée délimitée.',
+   'corps': ['La différence avec une agence n’est pas la compétence mais le '
+             'périmètre et la continuité. Un consultant couvre ce qu’il sait '
+             'faire ; une agence réunit plusieurs métiers, technique, '
+             'rédaction, netlinking, et absorbe une absence. Nous détaillons '
+             'le métier et ses livrables sur notre page '
+             '<a href="/consultant-geo">consultant GEO</a>.']},
+
+  {'note': 'Budget',
+   'h2': 'Quel est le tarif d’un consultant SEO ?',
+   'tete': 'Il se facture presque toujours à la journée, là où une agence '
+           'propose plutôt un forfait mensuel. C’est la différence la plus '
+           'structurante entre les deux : on achète des jours identifiables '
+           'plutôt qu’un accompagnement continu.',
+   'corps': ['Ce qui fait varier un tarif journalier : l’ancienneté, la '
+             'spécialisation, et le fait que la production de contenu soit '
+             'incluse ou non. Demandez systématiquement combien de jours sont '
+             'prévus, et ce qui se passe au-delà. Les trois modes de '
+             'facturation sont comparés sur notre '
+             '<a href="/agence-seo">page dédiée au métier</a>.',
+             'Chez NAZAR, le chiffrage vient après l’audit gratuit, jamais '
+             'avant.']},
+
+  {'note': 'Choisir',
+   'h2': 'Qui sont les meilleurs consultants SEO ?',
+   'tete': 'Aucun classement objectif n’existe, et sur Lyon la question est '
+           'd’autant plus piégeuse que trois des dix premiers résultats sont '
+           'des places de marché qui vivent de la mise en relation. Leur '
+           'classement reflète leur modèle économique, pas une mesure.',
+   'corps': ['Deux questions trient mieux qu’un palmarès. Que mesurez-vous '
+             'avant de commencer ? Et que se passe-t-il si vous n’êtes pas '
+             'disponible pendant trois semaines ? La seconde n’a de sens que '
+             'face à un indépendant, et c’est précisément à Lyon qu’elle se '
+             'pose le plus souvent.']},
+
+  {'note': 'Notre travail', 'sombre': True,
+   'h2': 'Ce que nous faisons pour les entreprises de Lyon',
+   'tete': 'NAZAR est un collectif de consultants, pas une agence au sens '
+           'classique ni un indépendant isolé. Sur un marché lyonnais fait de '
+           'personnes, cela répond à la question de la continuité sans perdre '
+           'l’interlocuteur unique.',
+   'pts': ['<b>Devenir une entité que le modèle sait nommer.</b> Sur un marché '
+           'où les deux premiers résultats sont des personnes, une société qui '
+           'n’apparaît que sous le nom de son dirigeant se rend difficile à '
+           'citer. C’est le premier point que nous corrigeons à '
+           'Lyon.'] + METHODE_VILLE},
+
+  {'note': 'Les deux terrains', 'sombre': True,
+   'h2': 'Référencement Google et visibilité IA : les deux à la fois',
+   'tete': 'Les deux reposent sur le même index et les mêmes signaux de '
+           'qualité : un site mal indexé n’est ni bien classé ni cité. Ce qui '
+           'change est le nombre de places, et le fait qu’une réponse générée '
+           'nomme souvent une personne plutôt qu’une entreprise.',
+   'corps': ['Sur un marché de consultants, cette nuance compte : être cité '
+             'suppose d’être une entité que le modèle sait nommer. Une '
+             'entreprise lyonnaise qui n’apparaît que sous le nom de son '
+             'dirigeant se rend difficile à citer. C’est une des choses que '
+             'nous corrigeons en premier, et le mécanisme est expliqué sur '
+             'notre page <a href="/referencement-ia">référencement IA</a>.']},
+
+  CONTACT_VILLE],
+ 'faq': [
+  ('Quel est le salaire moyen d’un consultant SEO ?',
+   'Google pose cette question sur cette requête, mais elle vient de '
+   'personnes qui veulent devenir consultant, pas en recruter un. Nous ne '
+   'publions pas de fourchette que nous n’avons pas mesurée nous-mêmes. Si '
+   'vous cherchez à recruter, le sujet utile est le tarif journalier, traité '
+   'plus haut.'),
+  ('Vaut-il mieux un consultant indépendant ou un collectif ?',
+   'Cela dépend de ce que vous craignez le plus. Un indépendant coûte moins '
+   'cher et connaît votre dossier par cœur ; il s’arrête quand il s’arrête. '
+   'Un collectif absorbe une absence et couvre plusieurs métiers, au prix '
+   'd’une relation un peu moins directe.'),
+  ('Faut-il un consultant lyonnais pour se référencer à Lyon ?',
+   'Non pour le travail, qui se fait à distance sans perte. Oui pour la fiche '
+   'd’établissement et les avis, qui demandent une adresse réelle dans la '
+   'ville. Le pack local lyonnais compte des fiches à 4 avis comme à 41 : la '
+   'barre y est plus basse qu’à Paris.'),
+  ('Travaillez-vous ailleurs qu’à Lyon ?',
+   'Oui, partout en France. Nous publions le même type de relevé pour '
+   '<a href="/agence-seo/paris">Paris</a> et '
+   '<a href="/agence-seo/bordeaux">Bordeaux</a>, et les trois marchés n’ont '
+   'presque rien en commun.')],
+ 'voisins': voisins('audit-geo', 'consultant-geo', 'agence-seo-lille', 'agence-seo-paris'),
+ 'cend': {
+   'h2': 'Et sur votre marché lyonnais, qui est cité ?',
+   'p': 'Nous posons vos questions devant vous, en direct, et vous repartez '
+        'avec le relevé. L’audit est gratuit et sans engagement. Neuf minutes.',
+   'bouton': 'Demander un audit GEO gratuit'},
+},
+# --------------------------------------------------------------------------
+{
+ 'slug': 'lille',
+ 'parent': 'agence-seo',
+ 'zone': 'Lille',
+ 'cible': {'mot': 'consultant seo lille', 'volume': 1860, 'kd': 1,
+           'notes': 'agence seo lille, referencement naturel lille, freelance '
+                    'seo lille, audit seo lille'},
+ 'fil': 'Lille',
+ 'titre': 'Consultant SEO Lille : le marché le plus atomisé',
+ 'desc': 'Consultant SEO et GEO à Lille. Relevé du 25 décembre 2026 : cinq '
+         'indépendants dans le top 10, et des prix affichés dès le titre '
+         'Google. Audit gratuit.',
+ 'kick': 'Relevé du 25 décembre 2026',
+ 'h1': 'Consultant SEO et GEO à Lille',
+ 'chapo': 'Lille est le plus atomisé des quatre marchés que nous avons relevés '
+          'cette semaine. Cinq des dix premiers résultats sont des sites '
+          'personnels au nom d’une personne, un domaine exact s’y classe, et '
+          'deux résultats affichent un prix dans leur titre Google. Pour une '
+          'entreprise lilloise, cela change la façon de comparer les offres.',
+ 'bouton': 'Demander un audit GEO gratuit',
+ 'prio': '0.85',
+ 'llms': 'Consultant SEO et GEO a Lille. Releve compare des marches lillois, '
+         'lyonnais, bordelais et parisien.',
+ 'service': 'Référencement naturel et référencement IA à Lille',
+ 'maj': '2026-12-25',
+ 'blocs': [
+  {'note': 'Relevé du 25 décembre 2026',
+   'h2': 'À Lille, le marché est atomisé et les prix sont affichés',
+   'tete': 'Cinq des dix premiers résultats sur « consultant seo lille » sont '
+           'des sites au nom d’une personne, et deux affichent un tarif dans '
+           'leur titre Google. Aucune des trois autres villes que nous avons '
+           'relevées cette semaine ne fait ça.',
+   'tableau': {'entetes': ['Relevé cette semaine', 'Lille', 'Lyon', 'Bordeaux', 'Paris'],
+               'lignes': [
+                 ['Sites personnels dans le top 10', '<b>5</b>', '2', '0', '0'],
+                 ['Prix affiché dans un titre Google', '<b>2</b>', '0', '0', '0'],
+                 ['Avis des fiches du pack local', '2 à 17', '4 et 41', '1 et 2', '29 à 84'],
+                 ['Sources citées par l’aperçu IA', '9', '8', '8', '10'],
+                 ['Difficulté estimée', '<b>1 sur 100</b>', '16', '1', '20']]},
+   'fin': ['Un prix affiché dans un titre de résultat est un signal de marché, '
+           'pas un détail. Il indique une concurrence qui se joue sur le tarif '
+           'autant que sur la méthode, et une clientèle qui compare avant même '
+           'de cliquer. C’est confortable quand on cherche un devis rapide, et '
+           'trompeur quand on compare deux prestations qui n’ont pas le même '
+           'contenu.',
+           'La difficulté estimée à 1 sur 100 place Lille au même niveau que '
+           'Bordeaux : la place est prenable. Mais la concurrence y est plus '
+           'nombreuse et plus dispersée, ce qui rend le pack local d’autant '
+           'plus intéressant, avec des fiches à deux avis seulement.']},
+
+  {'note': 'Budget',
+   'h2': 'Quel est le tarif d’un consultant SEO ?',
+   'tete': 'À Lille plus qu’ailleurs, vous le verrez avant d’avoir demandé : '
+           'certains l’affichent dans leur titre Google. Cela ne veut pas dire '
+           'que les offres sont comparables, et c’est exactement le piège.',
+   'corps': ['Un audit à prix d’appel peut désigner une relecture automatisée '
+             'de trente pages ou trois jours d’analyse manuelle. Avant de '
+             'comparer deux montants, demandez ce qu’ils recouvrent : combien '
+             'de jours, qui les réalise, et ce qui se passe après la remise du '
+             'document. Un rapport sans personne pour l’appliquer ne vaut que '
+             'ce que vaut votre temps.',
+             'Les trois modes de facturation et les quatre éléments qui font '
+             'varier un devis sont détaillés sur notre '
+             '<a href="/agence-seo">page dédiée au métier</a>. Chez NAZAR, le '
+             'chiffrage vient après l’audit gratuit.']},
+
+  {'note': 'Notre travail', 'sombre': True,
+   'h2': 'Ce que nous faisons pour les entreprises de Lille',
+   'tete': 'Sur un marché atomisé, l’ordre des priorités change. Dépasser dix '
+           'indépendants coûte moins cher que de dépasser cinq annuaires '
+           'installés, et le pack local se prend à deux avis. Nous commençons '
+           'donc par le concret.',
+   'pts': ['<b>Dire ce que recouvre votre prix.</b> Sur un marché où deux des '
+           'dix premiers résultats affichent un tarif dès le titre Google, '
+           'annoncer un montant sans dire ce qu’il contient vous fait comparer '
+           'à des offres qui n’ont rien de comparable. C’est le premier levier '
+           'à Lille, avant même la fiche d’établissement.'] + METHODE_VILLE},
+
+  {'note': 'Les deux terrains', 'sombre': True,
+   'h2': 'Référencement Google et visibilité IA : les deux à la fois',
+   'tete': 'Les deux reposent sur le même index et les mêmes signaux : un site '
+           'mal indexé n’est ni bien classé ni cité. Sur cette requête, '
+           'l’aperçu IA retient neuf sources. Neuf places, sans page deux.',
+   'corps': ['Une entreprise lilloise bien classée peut être absente de ces '
+             'neuf sources sans jamais le savoir, puisque aucun outil ne l’en '
+             'avertit. C’est pourquoi nous ne vendons pas le '
+             '<a href="/referencement-ia">référencement IA</a> séparément du '
+             'SEO : les deux se travaillent avec les mêmes pages.']},
+
+  CONTACT_VILLE],
+ 'faq': [
+  ('C’est quoi un consultant SEO ?',
+   'Une personne qui travaille la visibilité d’un site dans les résultats de '
+   'recherche, seule plutôt qu’au sein d’une structure. La différence avec une '
+   'agence tient au périmètre et à la continuité, pas à la compétence. Le '
+   'métier et ses livrables sont détaillés sur notre page consultant GEO.'),
+  ('Qui est le meilleur consultant SEO en France ?',
+   'Aucun classement objectif n’existe. Sur Lille, deux des dix premiers '
+   'résultats sont des annuaires qui vivent de la mise en relation : leur '
+   'palmarès reflète leur modèle économique, pas une mesure. Demandez plutôt '
+   'à chaque prestataire ce qu’il mesure avant de commencer.'),
+  ('Quel est le salaire d’un consultant SEO ?',
+   'Cette question est posée par des personnes qui veulent devenir consultant, '
+   'pas en recruter un. Nous ne publions pas de fourchette que nous n’avons '
+   'pas mesurée. Si vous cherchez un prestataire, le sujet utile est le tarif, '
+   'traité plus haut.'),
+  ('Faut-il un consultant lillois pour se référencer à Lille ?',
+   'Non pour le travail, qui se fait à distance sans perte. Oui pour la fiche '
+   'd’établissement et les avis, qui demandent une adresse réelle dans la '
+   'ville. Le pack local lillois compte une fiche à deux avis : la barre y est '
+   'basse.')],
+ 'voisins': voisins('audit-geo', 'agence-seo-lyon', 'agence-seo-bordeaux', 'consultant-geo'),
+ 'cend': {
+   'h2': 'Et sur votre marché lillois, qui est cité ?',
+   'p': 'Nous posons vos questions devant vous, en direct, et vous repartez '
+        'avec le relevé. L’audit est gratuit et sans engagement. Neuf minutes.',
+   'bouton': 'Demander un audit GEO gratuit'},
+},
+# --------------------------------------------------------------------------
+{
  'slug': 'consultant-geo',
+ 'maj': '2026-12-22',
  'cible': {'mot': 'consultant geo', 'volume': 210, 'kd': '0',
            'notes': 'expert geo (50)'},
  'fil': 'Consultant GEO',
@@ -1067,6 +1657,7 @@ PAGES += [
 # --------------------------------------------------------------------------
 {
  'slug': 'blog',
+ 'maj': '2026-12-22',
  'cible': {'mot': None, 'volume': 0, 'kd': 'n/a',
            'notes': "page d'index : navigation, aucune cible"},
  'fil': 'Blog',
@@ -1305,6 +1896,179 @@ PAGES += [
    'h2': 'Que répond le Mode IA quand on cherche votre métier ?',
    'p': 'Nous posons la question devant vous, en direct, et vous repartez avec '
         'le relevé. L’audit GEO est gratuit et sans engagement. Neuf minutes.',
+   'bouton': 'Demander un audit GEO gratuit'},
+},
+# --------------------------------------------------------------------------
+{
+ 'slug': 'ai-overview',
+ 'cible': {'mot': 'ai overview', 'volume': 3600, 'kd': 16,
+           'notes': 'apercu ia google. Intention mixte : beaucoup cherchent a '
+                    'DESACTIVER la fonctionnalite. Page de notoriete.'},
+ 'parent': 'blog', 'date': '2026-12-24',
+ 'fil': 'Aperçu IA',
+ 'titre': 'Aperçu IA Google : y être cité, ou s’en exclure | NAZAR',
+ 'desc': 'L’Aperçu IA ne se désactive pas côté utilisateur. Mais un '
+         'propriétaire de site peut s’en exclure sans le savoir. Comment y '
+         'être cité à la place.',
+ 'kick': 'Article',
+ 'h1': 'Aperçu IA de Google : comment y être cité, et comment on s’en exclut sans le vouloir',
+ 'resume': 'L’encadré généré au-dessus des résultats. Ce qu’il est, pourquoi '
+           'on ne peut pas l’éteindre, et le réglage Search Console qui peut '
+           'vous en sortir à votre insu.',
+ 'chapo': 'L’Aperçu IA est l’encadré rédigé que Google affiche au-dessus des '
+          'résultats classiques, en France depuis le 22 juillet 2026. Un '
+          'internaute ne peut pas le désactiver : la page d’aide de Google le '
+          'dit. Un propriétaire de site, lui, peut s’en exclure, et c’est '
+          'précisément le réglage que personne ne pense à vérifier.',
+ 'bouton': 'Demander un audit GEO gratuit',
+ 'prio': '0.8',
+ 'llms': 'Apercu IA de Google : definition, impossibilite de le desactiver '
+         'cote utilisateur, controle Search Console pour les proprietaires de '
+         'site, et methode pour devenir une source citee.',
+ 'blocs': [
+   {'note': 'L’essentiel',
+    'h2': 'Aperçu IA : l’essentiel en une minute',
+    'tete': 'C’est une réponse rédigée par Google, affichée au-dessus des '
+            'résultats classiques, avec quelques liens sources sur le côté. '
+            'Les résultats habituels restent dessous : l’Aperçu IA ne les '
+            'remplace pas, il les repousse vers le bas.',
+    'pts': ['<b>Ce n’est pas le Mode IA.</b> Le Mode IA est un onglet séparé, '
+            'où il n’y a plus de résultats classiques du tout. Nous '
+            'détaillons la différence sur notre page '
+            '<a href="/blog/ai-mode">AI Mode</a>.',
+            '<b>Il ne se déclenche pas partout.</b> Sur les requêtes de '
+            'marque ou de navigation, Google s’en passe souvent. Sur les '
+            'questions, presque toujours.',
+            '<b>Il change la valeur d’une position.</b> Être premier sous un '
+            'encadré qui répond déjà ne vaut pas être premier sans encadré. '
+            'La citation devient l’enjeu, pas seulement le rang.']},
+
+   {'note': 'Activation',
+    'h2': 'Comment activer l’Aperçu IA ?',
+    'tete': 'Il n’y a rien à activer. L’Aperçu IA s’affiche de lui-même sur '
+            'les requêtes où Google juge utile de le faire, pour tout le '
+            'monde, sans réglage ni inscription.',
+    'corps': ['S’il ne s’affiche pas chez vous, trois causes habituelles : la '
+              'requête ne le déclenche pas, vous naviguez hors connexion à un '
+              'compte Google, ou vous utilisez l’onglet « Web », qui sert '
+              'justement à les éviter. Rien de tout cela n’est un réglage que '
+              'vous auriez à corriger.']},
+
+   {'note': 'Désactivation',
+    'h2': 'Comment désactiver Aperçu généré par l’IA ?',
+    'tete': 'Vous ne pouvez pas, et c’est Google qui l’écrit dans sa propre '
+            'page d’aide. Il n’existe aucun interrupteur, ni dans les '
+            'paramètres du compte, ni dans le navigateur.',
+    'corps': ['Le contournement le plus répandu est l’onglet « Web », qui '
+              'affiche les résultats classiques seuls. Il fonctionne, mais ce '
+              'n’est pas une option documentée comme telle : Google peut la '
+              'faire évoluer sans préavis. Les extensions de navigateur qui '
+              'promettent de supprimer ces encadrés relèvent du même registre.',
+              'C’est la question la plus posée par les internautes français '
+              'sur ce sujet, et elle dit quelque chose d’utile à une '
+              'entreprise : vos acheteurs subissent cet encadré autant qu’ils '
+              'le consultent. Y être cité n’est pas une faveur, c’est la '
+              'seule façon d’exister dans un espace qu’ils ne peuvent pas '
+              'fermer.']},
+
+   {'note': 'France',
+    'h2': 'L’Aperçu IA est-il disponible en France ?',
+    'tete': 'Oui, depuis le 22 juillet 2026, en même temps que le Mode IA. '
+            'La fonctionnalité existait aux États-Unis depuis 2024 ; son '
+            'arrivée en France a été retardée par des obstacles '
+            'réglementaires.',
+    'corps': ['Elle est active par défaut pour tout le monde, sans '
+              'inscription. Nos propres relevés montrent qu’elle se déclenche '
+              'sur la quasi-totalité des requêtes commerciales de notre '
+              'secteur : sur les 364 pages de résultats que nous avons '
+              'relevées les 18 et 19 décembre 2026, 357 en affichaient un.']},
+
+   {'note': 'Le piège', 'sombre': True,
+    'h2': 'Vous pouvez vous en exclure, et vous l’avez peut-être déjà fait',
+    'tete': 'Un propriétaire de site dispose d’un réglage que l’internaute n’a '
+            'pas : la Search Console permet d’exclure un site des Aperçus IA '
+            'et du Mode IA. Google précise qu’un site qui s’exclut ne reçoit '
+            'alors ni trafic ni impressions de ces formats.',
+    'corps': ['Le réglage est documenté dans le '
+              '<a href="https://developers.google.com/search/docs/fundamentals/gen-ai-controls" '
+              'rel="nofollow">guide officiel sur les contrôles d’IA '
+              'générative</a>. Il est distinct de l’entraînement des modèles, '
+              'qui se gère séparément, et Google indique qu’il ne sert pas de '
+              'signal de classement pour le reste de la recherche.',
+              'Le vrai piège n’est pas ce réglage-là, qu’on active rarement '
+              'par accident. Ce sont les deux balises de page qui produisent '
+              'le même effet sans le dire : <b>nosnippet</b> et '
+              '<b>max-snippet</b> empêchent Google d’utiliser le contenu '
+              'comme source directe d’un Aperçu IA. Elles ont souvent été '
+              'posées des années plus tôt, pour empêcher l’affichage d’un '
+              'extrait, et personne ne les relit.',
+              'Autrement dit, une entreprise peut s’être retirée des Aperçus '
+              'IA sans jamais en avoir pris la décision. C’est la première '
+              'chose que nous regardons en audit, parce que c’est la plus '
+              'rapide à corriger et la plus coûteuse à ignorer.']},
+
+   {'note': 'Y entrer', 'sombre': True,
+    'h2': 'Comment devenir une source de l’Aperçu IA',
+    'tete': 'En étant indexé, en répondant dès la première phrase, et en '
+            'existant ailleurs que sur son propre site. Google ne publie '
+            'aucun critère de sélection des sources, mais il publie les '
+            'conditions d’éligibilité, et elles sont strictes.',
+    'pts': ['<b>Être indexé et éligible à un extrait.</b> C’est la condition '
+            'que Google énonce explicitement. Une page bloquée par '
+            '<i>nosnippet</i> est hors jeu, quelle que soit sa qualité.',
+            '<b>Répondre avant de développer.</b> L’encadré reprend des '
+            'passages, pas des pages. Une introduction qui retarde la réponse '
+            'fait perdre l’extrait.',
+            '<b>Ne pas multiplier les pages par variation de question.</b> '
+            'Google qualifie cette pratique de spam dans son '
+            '<a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" '
+            'rel="nofollow">guide d’optimisation pour les fonctionnalités '
+            'd’IA générative</a>. Les sous-questions se couvrent à '
+            'l’intérieur des pages existantes.',
+            '<b>Mesurer, puis recommencer.</b> Les sources citées changent '
+            'd’une semaine à l’autre, et aucune alerte ne prévient quand on '
+            'en sort.']},
+
+   {'note': 'Ce que ça change',
+    'h2': 'Ce que ça change pour une entreprise',
+    'tete': 'Le trafic de définition se tarit, parce que la réponse est au '
+            'dessus du premier lien. Ce qui reste, et qui a plus de valeur, '
+            'ce sont les visites de gens déjà convaincus, arrivées depuis une '
+            'citation.',
+    'corps': ['Le piège de mesure est connu : une page peut perdre des clics '
+              'tout en gagnant en influence, parce qu’elle est devenue la '
+              'source d’une réponse que des milliers de gens lisent sans '
+              'cliquer. Le trafic seul ne dit plus si le référencement '
+              'fonctionne.',
+              'C’est pour cette raison que nous mesurons la citation plutôt '
+              'que la position, et le mécanisme complet est expliqué sur '
+              'notre page <a href="/referencement-ia">référencement IA</a>.']}],
+ 'faq': [
+   ('Quelle différence entre l’Aperçu IA et le Mode IA ?',
+    'L’Aperçu IA est un encadré affiché au-dessus des résultats classiques, '
+    'qui restent accessibles dessous. Le Mode IA est un onglet séparé, où il '
+    'n’y a plus de résultats classiques du tout. Être cité dans l’un ne '
+    'garantit pas de l’être dans l’autre.'),
+   ('Peut-on payer pour figurer dans un Aperçu IA ?',
+    'Non. Les sources citées dans le corps de la réponse ne s’achètent pas. '
+    'La publicité qui apparaît autour de ces formats est identifiée comme '
+    'telle et relève d’un autre mécanisme.'),
+   ('Comment savoir si mon site est exclu des Aperçus IA ?',
+    'En vérifiant deux choses : le réglage d’IA générative dans les '
+    'paramètres de la Search Console, et la présence de nosnippet ou de '
+    'max-snippet dans les balises de vos pages. La seconde est la cause la '
+    'plus fréquente, et la moins soupçonnée.'),
+   ('Faut-il s’exclure des Aperçus IA pour protéger son trafic ?',
+    'C’est une stratégie qui circule, et elle se retourne contre celui qui '
+    'l’applique : Google précise qu’un site exclu ne reçoit plus ni trafic ni '
+    'impressions de ces formats. On ne récupère pas les clics perdus, on perd '
+    'en plus la visibilité.')],
+ 'voisins': voisins('audit-geo', 'ai-mode', 'referencement-ia', 'geo-vs-seo'),
+ 'cend': {
+   'h2': 'Êtes-vous cité dans les Aperçus IA de votre marché ?',
+   'p': 'Nous posons vos questions devant vous, en direct, et nous vérifions '
+        'au passage que rien ne vous exclut. Gratuit, sans engagement. Neuf '
+        'minutes.',
    'bouton': 'Demander un audit GEO gratuit'},
 },
 # --------------------------------------------------------------------------
@@ -2077,6 +2841,7 @@ PAGES += [
 # Qualiopi ni de financement : ce serait une affirmation reglementee.
 {
  'slug': 'formation-geo',
+ 'maj': '2026-12-22',
  'cible': {'mot': 'formation geo', 'volume': 390, 'kd': '0',
            'notes': 'formation referencement ia, formation seo ia'},
  'fil': 'Formation GEO',
@@ -2226,6 +2991,7 @@ PAGES += [
 PAGES += [
 {
  'slug': 'brochure',
+ 'maj': '2026-12-22',
  'prive': True,
  'cible': {'mot': None, 'volume': 0, 'kd': 'n/a',
            'notes': 'document commercial envoye par lien : aucune cible, '

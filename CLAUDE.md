@@ -289,6 +289,17 @@ Charles Letellier `811240668` · Tyliann Tyrakowski `1793453769`
 - `COUNT()` est restitué en **« (Somme) »** dans la sortie TSV : la valeur est la
   somme des `hs_object_id`, pas un décompte. Ne jamais la lire comme un total.
   Pour un vrai total, lire la ligne « Showing N of N total results ».
+- ⚠️ **Un `COUNT` sur une propriété d'objet associé supprime silencieusement les
+  enregistrements sans association** (mesuré le 23/12/2026 sur la veille CRM).
+  `SELECT COUNT(*) FROM CONTACT WHERE lifecyclestage = 'customer' AND
+  COMPANY.statut_prospection IS NULL` répond **10**, alors que la même requête
+  en liste renvoie **13 lignes**. L'écart est exactement le nombre de contacts
+  clients sans entreprise rattachée, vérifié à **3** par
+  `associations.COMPANY IS NULL`. Le `COUNT` n'a aucune erreur à signaler : il
+  joint, ne trouve rien, et n'en parle pas.
+  **Sur tout filtre croisé, lire la ligne « Showing N of N total results » de la
+  liste, jamais le `COUNT`.** C'est le même piège que ci-dessus par un autre
+  chemin, et il fait passer une stagnation pour une amélioration.
 - Le connecteur **n'a pas le droit de créer ou modifier les listes**
   (`manage_segment` → *requires additional permissions*). Tout passe par un
   import CSV fait à la main.

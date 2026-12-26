@@ -4,5 +4,10 @@ Une ligne par page publiée. Tenu par la session quotidienne.
 
 | date | page | mot-clé | volume | notes |
 |---|---|---|---|---|
+| 2026-12-25 | `/agence-seo/lille` | consultant seo lille | 1 860 | Quatrième ville. Questions du plan identiques à Lyon, écartées : la SERP lilloise affiche des prix dans les titres, cinq sites personnels dans le top 10. Puces de méthode mutualisées à leur tour. |
+| 2026-12-24 | `/blog/ai-overview` | ai overview | 3 600 | Questions du plan en anglais, écartées au profit des questions françaises de la SERP « aperçu ia google ». Angle original vérifié chez Google : un site peut s'exclure des Aperçus IA sans le savoir. 93 % de contenu propre. |
+| 2026-12-23 | `/agence-seo/lyon` | consultant seo lyon | 3 350 | Troisième ville, troisième marché : à Lyon les premiers résultats sont des personnes, pas des agences. Bloc de contact mutualisé pour arrêter la dérive de gabarit, repérée ici. |
+| 2026-12-22 | `/agence-seo/bordeaux` | agence seo bordeaux | 2 860 | Deuxième ville. Angle opposé à Paris, mesuré : 2 avis suffisent au pack local bordelais contre 29 à 84 à Paris. 978 mots sur 1 080 propres au site. |
+| 2026-12-22 | `/agence-seo/paris` | agence seo paris | 6 120 | Première page de ville. Générateur étendu aux sous-dossiers, et sitemap qui cesse de redater tout le site chaque jour. 1 069 mots sur 1 151 propres au site. |
 | 2026-12-21 | `/agence-seo` | agence seo | 25 250 | Produite dans la conversation après l'échec des sessions planifiées. SERP du jour : la question sur les tarifs a remplacé celle sur le top 10. Trou : tarifs NAZAR. |
 | 2026-12-21 | `/blog/ai-mode` | ai mode | 22 200 | Première du plan. Date du lancement France vérifiée sur le web. Défaut de contraste `.sombre ol` découvert et contourné. |

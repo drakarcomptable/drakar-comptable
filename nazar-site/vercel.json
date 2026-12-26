@@ -205,6 +205,38 @@
       "destination": "/agence-seo.html"
     },
     {
+      "source": "/agence-seo/paris",
+      "destination": "/agence-seo/paris.html"
+    },
+    {
+      "source": "/agence-seo/paris/",
+      "destination": "/agence-seo/paris.html"
+    },
+    {
+      "source": "/agence-seo/bordeaux",
+      "destination": "/agence-seo/bordeaux.html"
+    },
+    {
+      "source": "/agence-seo/bordeaux/",
+      "destination": "/agence-seo/bordeaux.html"
+    },
+    {
+      "source": "/agence-seo/lyon",
+      "destination": "/agence-seo/lyon.html"
+    },
+    {
+      "source": "/agence-seo/lyon/",
+      "destination": "/agence-seo/lyon.html"
+    },
+    {
+      "source": "/agence-seo/lille",
+      "destination": "/agence-seo/lille.html"
+    },
+    {
+      "source": "/agence-seo/lille/",
+      "destination": "/agence-seo/lille.html"
+    },
+    {
       "source": "/consultant-geo",
       "destination": "/consultant-geo.html"
     },
@@ -243,6 +275,14 @@
     {
       "source": "/blog/ai-mode/",
       "destination": "/blog/ai-mode.html"
+    },
+    {
+      "source": "/blog/ai-overview",
+      "destination": "/blog/ai-overview.html"
+    },
+    {
+      "source": "/blog/ai-overview/",
+      "destination": "/blog/ai-overview.html"
     },
     {
       "source": "/blog/generative-engine-optimization",
