@@ -124,6 +124,9 @@ def voisins(*slugs):
                      'Ce qui sépare les deux, et pourquoi il faut les deux.'),
       'llms-txt': ('/blog/llms-txt', 'llms.txt',
                    'Le fichier destiné aux modèles, et ce qu’il change.'),
+      'agence-seo-wordpress': ('/agence-seo-wordpress',
+                              'Agence SEO WordPress',
+                              'Ce que les extensions font, et ce qu’elles ne font pas.'),
     }
     return [c[s] for s in slugs]
 
@@ -499,7 +502,11 @@ PAGES += [
            'les coller dans une cave. Google documente ces fondamentaux dans '
            'son <a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide" '
            'rel="nofollow">guide de démarrage officiel</a>, qui reste la '
-           'meilleure référence gratuite sur le sujet.']},
+           'meilleure référence gratuite sur le sujet.',
+           'La part technique dépend beaucoup de l’outil qui fabrique les '
+           'pages. Sur le plus répandu d’entre eux, nous listons les points de '
+           'contrôle dans notre page sur le <a href="/agence-seo-wordpress">'
+           'référencement d’un site WordPress</a>.']},
 
   {'note': 'Budget',
    'h2': 'Quels sont les tarifs d’une agence SEO ?',
@@ -1163,6 +1170,239 @@ PAGES += [
  'voisins': voisins('audit-geo', 'agence-seo-lyon', 'agence-seo-bordeaux', 'consultant-geo'),
  'cend': {
    'h2': 'Et sur votre marché lillois, qui est cité ?',
+   'p': 'Nous posons vos questions devant vous, en direct, et vous repartez '
+        'avec le relevé. L’audit est gratuit et sans engagement. Neuf minutes.',
+   'bouton': 'Demander un audit GEO gratuit'},
+},
+# --------------------------------------------------------------------------
+{
+ 'slug': 'agence-seo-wordpress',
+ 'cible': {'mot': 'agence seo wordpress', 'volume': 1430, 'kd': 0,
+           'notes': 'consultant seo wordpress, expert seo wordpress, '
+                    'freelance seo wordpress, wordpress seo consulting'},
+ 'fil': 'Agence SEO WordPress',
+ 'titre': 'Agence SEO WordPress : référencement Google et IA',
+ 'desc': 'Agence SEO WordPress : ce qu’un plugin fait, ce qu’il ne fait pas, '
+         'les tarifs relevés et la visibilité dans les IA. Audit gratuit en '
+         '9 minutes.',
+ 'kick': 'Relevé du 28 décembre 2026',
+ 'h1': 'Agence SEO WordPress : le plugin ne fait pas le référencement',
+ 'chapo': 'WordPress est le terrain le mieux outillé du web pour le '
+          'référencement, et c’est précisément ce qui trompe. Les extensions '
+          'remplissent les balises, pas les réponses. NAZAR travaille les deux '
+          'terrains sur un site WordPress : la position dans Google, et la '
+          'citation dans ChatGPT, Gemini et les aperçus IA.',
+ 'bouton': 'Demander un audit GEO gratuit',
+ 'prio': '0.8',
+ 'llms': 'Agence SEO WordPress : role reel des extensions, releve de la SERP '
+         'et de l apercu IA du 28 decembre 2026, tarifs affiches, et ce que '
+         'WordPress change pour la citation par les moteurs generatifs.',
+ 'service': 'Référencement naturel et référencement IA sur WordPress',
+ 'maj': '2026-12-28',
+ 'blocs': [
+  {'note': 'L’essentiel',
+   'h2': 'Agence SEO WordPress : l’essentiel en une minute',
+   'tete': 'Une agence SEO WordPress travaille le référencement d’un site bâti '
+           'sur ce CMS : la structure du thème, la vitesse, l’indexation, le '
+           'contenu et les liens entrants. Elle ne se distingue pas d’une '
+           'agence SEO par la méthode, mais par ce qu’elle connaît du terrain, '
+           'des extensions, des constructeurs de pages et des migrations.',
+   'pts': ['<b>L’extension ne référence rien.</b> Elle expose des champs et '
+           'produit un plan de site. Ce que vous écrivez dedans, elle ne le '
+           'décide pas, et aucun réglage ne compense une page qui ne répond à '
+           'aucune question.',
+           '<b>Le thème et le constructeur pèsent lourd.</b> Un site monté '
+           'avec un constructeur visuel génère souvent dix fois le balisage '
+           'nécessaire. C’est l’un des rares endroits où un gain de vitesse '
+           'se voit encore dans les positions.',
+           '<b>WordPress est un atout pour les IA.</b> Les extensions '
+           'produisent déjà des données structurées et un plan de site propre, '
+           'les deux signaux que les moteurs génératifs lisent le plus '
+           'facilement. Encore faut-il qu’il y ait du contenu derrière.']},
+
+  {'note': 'Définition',
+   'h2': 'C’est quoi SEO WordPress ?',
+   'tete': 'Le SEO WordPress est le référencement naturel appliqué aux '
+           'particularités de ce système : ses URL, ses catégories et '
+           'étiquettes, ses extensions, ses thèmes et sa façon de générer les '
+           'pages. Le but reste le même que partout ailleurs, apparaître sur '
+           'les requêtes de vos acheteurs sans payer la place.',
+   'corps': ['La spécificité est réelle, mais elle se niche ailleurs que là où '
+             'on la cherche. WordPress crée par défaut une page pour chaque '
+             'catégorie, chaque étiquette, chaque auteur et chaque date. Sur '
+             'un site de cinquante articles, cela fait vite plusieurs centaines '
+             'd’adresses qui répètent les mêmes extraits et qui diluent '
+             'l’exploration. C’est le premier nettoyage que nous faisons.',
+             'La deuxième spécificité est la facilité même. Publier est si '
+             'simple qu’on publie trop, et deux pages finissent par viser la '
+             'même question. Elles ne s’additionnent pas, elles se '
+             'neutralisent. Nous le vérifions avant d’écrire la moindre ligne, '
+             'et c’est aussi vrai sur les autres terrains que nous travaillons, '
+             'comme <a href="/agence-seo">ce que fait une agence SEO au '
+             'quotidien</a>.']},
+
+  {'note': 'Méthode', 'sombre': True,
+   'h2': 'Comment ça fonctionne, étape par étape',
+   'tete': 'Quatre étapes propres à ce CMS, avant toute production de contenu. '
+           'Elles ne remplacent pas la méthode générale du référencement : '
+           'elles traitent ce que WordPress fabrique tout seul et que personne '
+           'n’a demandé.',
+   'etapes': [
+     {'t': 'Inventorier ce que WordPress a généré seul', 'part': '100%',
+      'cle': True, 'ici': 'Avant de toucher au contenu',
+      'd': 'Archives de catégories, d’étiquettes, d’auteurs et de dates, pages '
+           'de pièces jointes, résultats de recherche interne. Un site de '
+           'cinquante articles en compte souvent plusieurs centaines, toutes '
+           'faites des mêmes extraits.'},
+     {'t': 'Fermer ce qui double le contenu', 'part': '72%',
+      'd': 'Les archives sans valeur passent en noindex, les pages de pièces '
+           'jointes sont redirigées vers l’article, le plan de site est réduit '
+           'aux pages qui méritent une visite. Le budget d’exploration cesse '
+           'de se perdre.'},
+     {'t': 'Alléger le thème et le constructeur', 'part': '48%',
+      'd': 'Un constructeur visuel produit souvent dix fois le balisage utile, '
+           'et chaque extension ajoute ses scripts. C’est l’un des rares '
+           'terrains où un gain de vitesse se voit encore dans les positions.'},
+     {'t': 'Vérifier ce que l’extension produit vraiment', 'part': '30%',
+      'd': 'Données structurées réellement émises, plan de site à jour, '
+           'balises de titre non tronquées. Un réglage coché dans '
+           'l’administration ne garantit pas que la page le porte.'}],
+   'fin': ['Nous détaillons ailleurs <a href="/referencement-ia">la façon dont '
+           'un modèle choisit ses sources</a> : c’est ce qui gouverne l’étape '
+           'trois, et c’est la raison pour laquelle nous n’écrivons jamais '
+           'avant d’avoir relevé.']},
+
+  {'note': 'Outils',
+   'h2': 'Quel est le meilleur outil SEO pour WordPress ?',
+   'tete': 'Il n’y en a pas un seul, et les quatre principaux font le même '
+           'travail de base. Yoast SEO reste de loin le plus installé, Rank '
+           'Math le plus complet en version gratuite, All in One SEO et '
+           'SEOPress les deux alternatives sérieuses. Le choix pèse moins que '
+           'ce que vous mettez dedans.',
+   'tableau': {'entetes': ['Extension', 'Installations actives',
+                           'Dernière mise à jour'],
+               'lignes': [['Yoast SEO', 'plus de 10 000 000', '14/12/2026'],
+                          ['Rank Math', 'plus de 4 000 000', '14/12/2026'],
+                          ['All in One SEO', 'plus de 2 000 000', '17/12/2026'],
+                          ['SEOPress', 'plus de 300 000', '18/12/2026'],
+                          ['Website LLMs.txt', 'plus de 50 000', '01/12/2026']]},
+   'fin': ['Chiffres lus le 28 décembre 2026 dans le <a href='
+           '"https://fr.wordpress.org/plugins/" rel="nofollow">répertoire '
+           'officiel des extensions WordPress</a>, qui publie ces compteurs '
+           'par paliers.',
+           'Une chose a changé cette année, et elle se lit dans les noms '
+           'eux-mêmes : les quatre extensions ci-dessus portent désormais la '
+           'mention « AI » dans leur intitulé officiel. Une cinquième, dont le '
+           'seul rôle est de générer un fichier <a href="/blog/llms-txt">'
+           'llms.txt</a>, dépasse les cinquante mille installations. '
+           'L’écosystème WordPress a pris le virage avant beaucoup '
+           'd’annonceurs.']},
+
+  {'note': 'Ce qui change',
+   'h2': 'Ce que ça change pour une entreprise',
+   'tete': 'Deux choses : la part des clics que vous ne verrez jamais, et la '
+           'part des réponses où votre nom n’apparaît pas. La première se lit '
+           'dans la Search Console, la seconde ne se lit nulle part tant que '
+           'personne ne l’a relevée.',
+   'corps': ['Sur la requête qui a servi à construire cette page, Google '
+             'affichait le 28 décembre 2026 un aperçu généré au-dessus des '
+             'résultats, nourri par dix sources. Les neuf premiers résultats '
+             'naturels étaient tous des pages d’agences spécialisées '
+             'WordPress. Aucune publicité, aucun pack local. Autrement dit, '
+             'sur ce marché, la bataille ne se joue plus sur la place mais sur '
+             'la citation : dix pages se partagent le haut de l’écran, et une '
+             'seule d’entre elles est lue par celui qui ne déroule pas.',
+             'C’est exactement le problème que nous mesurons. Être bien classé '
+             'et ne pas être cité est devenu un cas courant, et l’inverse '
+             'existe aussi : des entreprises nommées dans <a '
+             'href="/blog/ai-overview">l’encadré que Google affiche au-dessus '
+             'des résultats</a> sans figurer dans les dix premiers liens.']},
+
+  {'note': 'Choisir',
+   'h2': 'Quelle est la meilleure agence SEO ?',
+   'tete': 'Aucun classement objectif n’existe, et les palmarès qui circulent '
+           'sont presque tous rédigés par des agences qui s’y placent. Un '
+           'critère vérifiable vaut mieux qu’un rang : demandez ce qui sera '
+           'mesuré avant que le premier texte ne soit écrit.',
+   'corps': ['Sur une recherche d’agence WordPress, les dix premières places '
+             'sont tenues par des pages d’agences qui se décrivent '
+             'elles-mêmes, et l’aperçu IA de Google les reprend sans les '
+             'départager : il liste les acteurs repérés et renvoie la décision '
+             'au lecteur. C’est une information en soi. Personne n’arbitre à '
+             'votre place, et le moteur non plus.',
+             'Trois questions suffisent à trier. Que mesurez-vous avant de '
+             'commencer, et me le livrez-vous. Qui garde la main sur '
+             'l’hébergement, le nom de domaine et la Search Console. Et que '
+             'répondez-vous aujourd’hui aux questions d’achat de mon secteur '
+             'dans ChatGPT. Si la troisième surprend votre interlocuteur, vous '
+             'savez sur quel terrain il ne vous accompagnera pas.']},
+
+  {'note': 'Budget',
+   'h2': 'Quel est le tarif d’une agence SEO ?',
+   'tete': 'Il n’y a pas de prix de marché, mais il y a des fourchettes '
+           'affichées. Elles vont de quelques centaines d’euros par mois pour '
+           'une offre packagée à plusieurs milliers pour un catalogue '
+           'e-commerce disputé, et l’écart tient au périmètre, pas à la '
+           'qualité de l’agence.',
+   'tableau': {'entetes': ['Prestation', 'Fourchette affichée'],
+               'lignes': [['Audit ponctuel', '500 à 2 000 €'],
+                          ['Forfait mensuel PME', '500 à 2 000 € par mois'],
+                          ['Projet délimité', '1 000 à 5 000 €'],
+                          ['Périmètre lourd, multi-leviers',
+                           '2 500 à 6 000 € par mois']]},
+   'fin': ['Ces fourchettes sont celles que l’aperçu IA de Google affichait le '
+           '28 décembre 2026 sur cette requête, en reprenant les pages '
+           'd’agences qu’il cite. Ce sont des prix annoncés par des '
+           'prestataires, pas une moyenne de marché, et nous les donnons comme '
+           'tels.',
+           'Nos propres tarifs : [tarifs NAZAR à publier].',
+           'Ce qui fait varier un devis, en revanche, se résume à trois '
+           'choses : le nombre de pages à traiter, l’état de la base technique '
+           'au départ, et la concurrence sur les requêtes visées. Une agence '
+           'qui chiffre avant d’avoir regardé les trois chiffre au hasard.']},
+
+  {'note': 'Nous joindre', 'sombre': True,
+   'h2': 'Parler à un consultant',
+   'tete': 'Nos locaux sont au 10 rue de Penthièvre, à Paris, et nous '
+           'travaillons partout en France à distance. Le premier échange ne '
+           'coûte rien et ne vous engage à rien.',
+   'corps': ['Appelez-nous au 07 43 39 25 74, ou demandez l’audit gratuit. '
+             'Nous posons les questions d’achat de votre secteur aux moteurs, '
+             'nous relevons qui est nommé, et nous regardons votre site '
+             'WordPress pendant ce temps-là : extensions en place, pages de '
+             'catégories ouvertes, données structurées réellement produites. '
+             'Le relevé se fait devant vous, en neuf minutes, et vous repartez '
+             'avec, que nous travaillions ensemble ou non. Le détail est sur '
+             'la page <a href="/audit-geo">audit GEO</a>.']}],
+ 'faq': [
+  ('Faut-il refaire son site pour améliorer son référencement ?',
+   'Rarement. Une refonte mal préparée fait perdre des positions acquises, par '
+   'les redirections oubliées et les URL qui changent. Dans la plupart des cas '
+   'il vaut mieux corriger la base existante, et ne refondre que si le thème '
+   'ou le constructeur rendent le site structurellement lent.'),
+  ('Yoast SEO ou Rank Math ?',
+   'Les deux font le travail de base. Rank Math offre plus de fonctions dans '
+   'sa version gratuite, Yoast SEO est plus installé donc mieux documenté et '
+   'mieux pris en charge par les développeurs de thèmes. Changer d’extension '
+   'n’améliore aucune position par soi-même : la migration des réglages en '
+   'fait perdre plus souvent qu’elle n’en gagne.'),
+  ('WooCommerce change-t-il quelque chose ?',
+   'Oui, sur le volume. Une boutique génère des pages de variations, de '
+   'filtres et de recherche interne qui se comptent par milliers et qui '
+   'épuisent le budget d’exploration. C’est le cas où le travail technique '
+   'pèse le plus lourd dans le résultat.'),
+  ('Une extension suffit-elle à être cité par ChatGPT ?',
+   'Non. Les extensions produisent les données structurées et le plan de site '
+   'que les moteurs génératifs lisent volontiers, mais un modèle cite une '
+   'source parce qu’elle répond à la question, pas parce qu’elle est bien '
+   'balisée. Le balisage ouvre la porte, le contenu fait entrer.'),
+  ('Travaillez-vous aussi les sites qui ne sont pas sous WordPress ?',
+   'Oui. La méthode ne dépend pas du CMS : relever, réparer, écrire, mesurer. '
+   'WordPress rend simplement les deux premières étapes plus rapides, parce '
+   'que les outils existent déjà et qu’il n’y a rien à développer.')],
+ 'voisins': voisins('audit-geo', 'agence-seo', 'referencement-ia', 'llms-txt'),
+ 'cend': {
+   'h2': 'Et votre site WordPress, que répondent Google et les IA ?',
    'p': 'Nous posons vos questions devant vous, en direct, et vous repartez '
         'avec le relevé. L’audit est gratuit et sans engagement. Neuf minutes.',
    'bouton': 'Demander un audit GEO gratuit'},
@@ -2254,7 +2494,14 @@ PAGES += [
       'Notre propre fichier est consultable sur '
       '<a href="/llms.txt">nazar-seo.fr/llms.txt</a>. Nous le tenons à jour '
       'automatiquement : il sort de la même liste de pages que le plan du '
-      'site, pour qu’une page ne puisse pas exister sans y figurer.']},
+      'site, pour qu’une page ne puisse pas exister sans y figurer.',
+      'Sur WordPress, le fichier n’est plus à écrire à la main : une extension '
+      'qui ne sert qu’à cela dépassait les cinquante mille installations '
+      'actives au 28 décembre 2026, et les quatre grandes extensions de '
+      'référencement ont ajouté la mention « AI » à leur intitulé officiel. '
+      'Nous revenons sur ce que cet outillage règle, et sur ce qu’il ne règle '
+      'pas, dans notre page <a href="/agence-seo-wordpress">agence SEO '
+      'WordPress</a>.']},
 
    {'note': 'Pratique',
     'h2': 'Comment en écrire un',

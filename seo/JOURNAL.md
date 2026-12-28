@@ -4,6 +4,7 @@ Une ligne par page publiée. Tenu par la session quotidienne.
 
 | date | page | mot-clé | volume | notes |
 |---|---|---|---|---|
+| 2026-12-28 | `/agence-seo-wordpress` | agence seo wordpress | 1 430 | Première page de service depuis `/agence-seo`. Relevé du jour : une des quatre questions du plan a changé, et aucun des cinq concurrents annoncés n'est dans le top 10. Chiffres d'installation lus dans le répertoire officiel WordPress. 81 % de contenu propre, le meilleur taux à ce jour. Trou : tarifs NAZAR. |
 | 2026-12-25 | `/agence-seo/lille` | consultant seo lille | 1 860 | Quatrième ville. Questions du plan identiques à Lyon, écartées : la SERP lilloise affiche des prix dans les titres, cinq sites personnels dans le top 10. Puces de méthode mutualisées à leur tour. |
 | 2026-12-24 | `/blog/ai-overview` | ai overview | 3 600 | Questions du plan en anglais, écartées au profit des questions françaises de la SERP « aperçu ia google ». Angle original vérifié chez Google : un site peut s'exclure des Aperçus IA sans le savoir. 93 % de contenu propre. |
 | 2026-12-23 | `/agence-seo/lyon` | consultant seo lyon | 3 350 | Troisième ville, troisième marché : à Lyon les premiers résultats sont des personnes, pas des agences. Bloc de contact mutualisé pour arrêter la dérive de gabarit, repérée ici. |
