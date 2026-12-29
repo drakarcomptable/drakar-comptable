@@ -36,6 +36,7 @@
 - [Bordeaux](https://nazar-seo.fr/agence-seo/bordeaux) : Agence SEO et GEO a Bordeaux. Releve compare du marche bordelais et du marche parisien, et ce qu il implique pour une entreprise locale.
 - [Lyon](https://nazar-seo.fr/agence-seo/lyon) : Consultant SEO et GEO a Lyon. Releve compare des marches lyonnais, bordelais et parisien, et ce qu il implique pour une entreprise locale.
 - [Lille](https://nazar-seo.fr/agence-seo/lille) : Consultant SEO et GEO a Lille. Releve compare des marches lillois, lyonnais, bordelais et parisien.
+- [Nantes](https://nazar-seo.fr/agence-seo/nantes) : Consultant SEO et GEO a Nantes. Releve du 29 decembre 2026 : cinq titres sur dix revendiquent le GEO, contre un a Paris et un a Bordeaux. Tarifs releves et pack local nantais.
 - [Agence SEO WordPress](https://nazar-seo.fr/agence-seo-wordpress) : Agence SEO WordPress : role reel des extensions, releve de la SERP et de l apercu IA du 28 decembre 2026, tarifs affiches, et ce que WordPress change pour la citation par les moteurs generatifs.
 - [Consultant GEO](https://nazar-seo.fr/consultant-geo) : Consultant GEO : définition du métier, livrables concrets, différence avec un consultant SEO, et choix entre consultant et agence.
 - [Référencement IA](https://nazar-seo.fr/referencement-ia) : Référencement IA : définition, méthode en trois temps, et relevés du nombre de sources citées par les réponses génératives.
@@ -57,4 +58,4 @@
 - LinkedIn : https://www.linkedin.com/company/nazar-seo/
 - Adresse : 10 rue de Penthièvre, 75008 Paris, France
 
-Dernière mise à jour : 2026-12-28
+Dernière mise à jour : 2026-12-29

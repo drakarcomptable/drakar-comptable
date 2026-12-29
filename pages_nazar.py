@@ -118,6 +118,8 @@ def voisins(*slugs):
                           'Un marché de personnes, pas d’agences. Relevé.'),
       'agence-seo-lille': ('/agence-seo/lille', 'Consultant SEO à Lille',
                            'Le marché le plus atomisé des quatre relevés.'),
+      'agence-seo-nantes': ('/agence-seo/nantes', 'Consultant SEO à Nantes',
+                           'Le marché où le GEO est le plus revendiqué.'),
       'formation-geo': ('/formation-geo', 'Formation GEO',
                         'Former vos équipes au référencement dans les IA.'),
       'geo-vs-seo': ('/blog/geo-vs-seo', 'GEO et SEO',
@@ -1048,7 +1050,7 @@ PAGES += [
    '<a href="/agence-seo/paris">Paris</a> et '
    '<a href="/agence-seo/bordeaux">Bordeaux</a>, et les trois marchés n’ont '
    'presque rien en commun.')],
- 'voisins': voisins('audit-geo', 'consultant-geo', 'agence-seo-lille', 'agence-seo-paris'),
+ 'voisins': voisins('audit-geo', 'agence-seo-nantes', 'agence-seo-lille', 'agence-seo-paris'),
  'cend': {
    'h2': 'Et sur votre marché lyonnais, qui est cité ?',
    'p': 'Nous posons vos questions devant vous, en direct, et vous repartez '
@@ -1159,17 +1161,206 @@ PAGES += [
    'à chaque prestataire ce qu’il mesure avant de commencer.'),
   ('Quel est le salaire d’un consultant SEO ?',
    'Cette question est posée par des personnes qui veulent devenir consultant, '
-   'pas en recruter un. Nous ne publions pas de fourchette que nous n’avons '
-   'pas mesurée. Si vous cherchez un prestataire, le sujet utile est le tarif, '
-   'traité plus haut.'),
+   'pas en recruter un. La grille 2027 de Michael Page situe le spécialiste du '
+   'référencement à 42 500 € bruts annuels en moyenne en région parisienne, et '
+   'nous détaillons ce chiffre sur notre page nantaise. Si vous cherchez un '
+   'prestataire, le sujet utile reste le tarif, traité plus haut.'),
   ('Faut-il un consultant lillois pour se référencer à Lille ?',
    'Non pour le travail, qui se fait à distance sans perte. Oui pour la fiche '
    'd’établissement et les avis, qui demandent une adresse réelle dans la '
    'ville. Le pack local lillois compte une fiche à deux avis : la barre y est '
    'basse.')],
- 'voisins': voisins('audit-geo', 'agence-seo-lyon', 'agence-seo-bordeaux', 'consultant-geo'),
+ 'voisins': voisins('audit-geo', 'agence-seo-lyon', 'agence-seo-bordeaux', 'agence-seo-nantes'),
  'cend': {
    'h2': 'Et sur votre marché lillois, qui est cité ?',
+   'p': 'Nous posons vos questions devant vous, en direct, et vous repartez '
+        'avec le relevé. L’audit est gratuit et sans engagement. Neuf minutes.',
+   'bouton': 'Demander un audit GEO gratuit'},
+},
+# --------------------------------------------------------------------------
+{
+ 'slug': 'nantes',
+ 'parent': 'agence-seo',
+ 'zone': 'Nantes',
+ 'cible': {'mot': 'consultant seo nantes', 'volume': 1770, 'kd': 5,
+           'notes': 'agence seo nantes, agence referencement nantes, '
+                    'referencement naturel nantes, freelance seo nantes, '
+                    'audit seo nantes, expert seo nantes, seo local nantes'},
+ 'fil': 'Nantes',
+ 'titre': 'Consultant SEO Nantes : le marché qui a pris le virage IA',
+ 'desc': 'Consultant SEO et GEO à Nantes. Relevé du 29 décembre 2026 : cinq '
+         'des dix premiers résultats revendiquent déjà le GEO dans leur titre '
+         'Google. Audit gratuit.',
+ 'kick': 'Relevé du 29 décembre 2026',
+ 'h1': 'Consultant SEO et GEO à Nantes',
+ 'chapo': 'Nantes est, des cinq marchés que nous avons relevés, celui où le '
+          'référencement dans les IA est le plus revendiqué : cinq des dix '
+          'premiers résultats portent le mot GEO dans leur titre Google. '
+          'La promesse y est donc banale, et c’est précisément ce qui change '
+          'la façon de choisir un prestataire nantais.',
+ 'bouton': 'Demander un audit GEO gratuit',
+ 'prio': '0.85',
+ 'llms': 'Consultant SEO et GEO a Nantes. Releve du 29 decembre 2026 : cinq '
+         'titres sur dix revendiquent le GEO, contre un a Paris et un a '
+         'Bordeaux. Tarifs releves et pack local nantais.',
+ 'service': 'Référencement naturel et référencement IA à Nantes',
+ 'maj': '2026-12-29',
+ 'blocs': [
+  {'note': 'Relevé du 29 décembre 2026',
+   'h2': 'À Nantes, la moitié de la première page revendique déjà le GEO',
+   'tete': 'Sur « agence seo nantes », cinq des dix premiers résultats '
+           'annoncent le GEO dès leur titre Google. C’est le double de Lille '
+           'et cinq fois Paris, mesuré le même jour sur la même requête d’une '
+           'ville à l’autre.',
+   'tableau': {'entetes': ['Sur « agence seo [ville] »', 'Nantes', 'Lyon',
+                           'Lille', 'Paris', 'Bordeaux'],
+               'lignes': [
+                 ['Titres citant le GEO dans le top 10',
+                  '<b>5</b>', '4', '2', '1', '1'],
+                 ['Avis des fiches du pack local',
+                  '<b>1 à 115</b>', '3 à 41', '14 à 70', '29 à 84',
+                  '1 et 2']]},
+   'corps': ['Le mot est donc sur le marché nantais avant d’être sur le marché '
+             'parisien, ce qui ne veut pas dire que le travail suit. Une '
+             'mention dans un titre coûte dix secondes. Ce qui coûte, c’est de '
+             'pouvoir montrer le relevé : quelles questions ont été posées aux '
+             'moteurs, quelles entreprises ont été nommées en réponse, et à '
+             'partir de quelles pages.',
+             'La deuxième ligne du tableau dit autre chose, et elle est '
+             'propre à Nantes : les trois fiches du pack local vont de 1 à '
+             '115 avis. C’est l’écart le plus large des cinq villes. Une '
+             'fiche à un seul avis se classe à côté d’une fiche à cent '
+             'quinze, ce qui veut dire que la place ne s’achète pas en '
+             'avis ici.',
+             'La conséquence pratique pour une entreprise de Nantes est simple. '
+             'La question utile n’est plus « faites-vous du GEO », puisque la '
+             'moitié de la page répond oui, mais « montrez-moi un relevé que '
+             'vous avez produit ».']},
+
+  {'note': 'Les deux terrains', 'sombre': True,
+   'h2': 'Référencement Google et visibilité IA : les deux à la fois',
+   'tete': 'Sur ce marché, la réponse générée par Google ne se contente pas '
+           'de citer des prestataires : elle donne leur adresse postale, rue '
+           'et code postal, et les situe à Nantes, Saint-Herblain ou '
+           'Carquefou. Nous n’avons vu cela sur aucune des quatre autres '
+           'villes relevées.',
+   'corps': ['Autrement dit, Google ne renvoie plus seulement vers un site, il '
+             'recompose une fiche d’entreprise à partir de plusieurs pages. '
+             'Les coordonnées affichées ne viennent pas toutes du site du '
+             'prestataire, et celui-ci n’a aucun moyen de les corriger '
+             'directement. C’est le même mécanisme qui décidera demain si '
+             'votre nom apparaît dans cette réponse ou non.',
+             'Le nombre de places y est petit, et il varie avec le mot tapé : '
+             'dix sources citées sur « agence seo nantes », sept seulement sur '
+             '« consultant seo nantes ». Entre les deux requêtes, trois '
+             'entreprises disparaissent de la réponse sans que leur '
+             'classement, lui, ait bougé. Travailler '
+             '<a href="/referencement-ia">la façon dont un modèle choisit ses '
+             'sources</a> ne se sépare donc pas du reste : ce sont les mêmes '
+             'pages qui servent aux deux.']},
+
+  {'note': 'Choisir',
+   'h2': 'Qui est le meilleur consultant SEO ?',
+   'tete': 'Aucun classement objectif n’existe, et sur Nantes la question est '
+           'brouillée par la structure même de la page : deux des dix premiers '
+           'résultats sont des comparateurs qui vivent de la mise en relation, '
+           'et un troisième annonce « les 40 meilleurs » d’un coup.',
+   'corps': ['Un palmarès publié par un intermédiaire reflète son modèle '
+             'économique, pas une mesure. Le relevé nantais le montre bien : '
+             'les fiches du pack local vont de 1 à 115 avis selon la requête '
+             'tapée, et celles qui sortent sur « consultant seo nantes » en '
+             'affichent 26, 29 et 73. Le même marché donne deux classements '
+             'différents selon le mot employé.',
+             'Un critère local vaut mieux qu’un palmarès national. Demandez à '
+             'votre prestataire ce que la réponse générée dit aujourd’hui de '
+             'votre secteur à Nantes, et quelles entreprises elle nomme. '
+             'Personne ne peut y répondre de mémoire : il faut avoir posé la '
+             'question. Les autres critères de choix, ceux qui valent partout, '
+             'sont réunis sur notre <a href="/agence-seo">page dédiée au '
+             'métier</a>.']},
+
+  {'note': 'Budget',
+   'h2': 'Quel est le tarif d’un consultant SEO ?',
+   'tete': 'Les fourchettes affichées sur le marché nantais vont de 50 à '
+           '150 € de l’heure, ou de 1 000 à 5 000 € par mois pour un suivi '
+           'régulier. Un résultat affiche même son prix d’entrée dans son '
+           'titre Google, à 390 € l’audit.',
+   'tableau': {'entetes': ['Prestation', 'Fourchette affichée'],
+               'lignes': [['Taux horaire d’un indépendant', '50 à 150 €'],
+                          ['Audit ponctuel', '500 à 2 000 €'],
+                          ['Suivi mensuel', '1 000 à 5 000 € par mois']]},
+   'fin': ['Ces montants sont ceux que l’aperçu IA de Google affichait le '
+           '29 décembre 2026 sur ces deux requêtes, en reprenant les pages des '
+           'prestataires qu’il cite. Ce sont des prix annoncés, pas une '
+           'moyenne de marché, et nous les donnons comme tels.',
+           'Le prix affiché dans un titre Google est un signal de marché, pas '
+           'un détail de présentation. Il dit que la concurrence nantaise se '
+           'joue aussi sur le tarif, et que les acheteurs comparent avant même '
+           'de cliquer. Il dit rarement ce que le montant recouvre : nombre de '
+           'jours, qui les réalise, et ce qui suit la remise du document.',
+           'L’écart entre 50 et 150 € de l’heure recouvre d’ailleurs deux '
+           'métiers différents. Au bas de la fourchette, on achète une '
+           'exécution déjà cadrée. En haut, on achète la décision de ce qu’il '
+           'faut faire, qui est la partie que personne ne peut sous-traiter à '
+           'votre place. Chez NAZAR, le chiffrage vient après l’audit '
+           'gratuit.']},
+
+  {'note': 'Le métier',
+   'h2': 'Quel est le salaire moyen d’un consultant SEO ?',
+   'tete': 'La grille de salaires 2027 de Michael Page situe le spécialiste du '
+           'référencement à 42 500 € bruts annuels en moyenne, entre 30 000 et '
+           '65 000 € selon le profil. Ce sont des montants de région '
+           'parisienne, hors variable.',
+   'corps': ['La même grille annonce une décote en région, de l’ordre de 15 à '
+             '20 % selon les exemples qu’elle publie. Nous ne transposons pas '
+             'ce pourcentage à Nantes, faute de chiffre publié pour les Pays '
+             'de la Loire, mais l’ordre de grandeur explique une partie des '
+             'écarts de tarif entre un prestataire nantais et un prestataire '
+             'parisien.',
+             'Cette question est posée par des personnes qui veulent exercer '
+             'le métier, pas en recruter un. Si vous cherchez un prestataire, '
+             'le chiffre utile est le tarif, traité juste au-dessus. Un point '
+             'reste vrai pour un acheteur : un taux journalier couvre bien '
+             'plus qu’un salaire, et un tarif très bas se paie en volume de '
+             'dossiers traités par la même personne.']},
+
+  {'note': 'Notre travail', 'sombre': True,
+   'h2': 'Ce que nous faisons pour les entreprises de Nantes',
+   'tete': 'Sur un marché où la promesse GEO est déjà partout, nous commençons '
+           'par ce qui se vérifie. Le relevé passe avant la proposition, et il '
+           'vous est remis que vous travailliez ensuite avec nous ou non.',
+   'pts': ['<b>Vérifier qui Google nomme, pas qui s’annonce.</b> Sur ce '
+           'marché, la réponse générée cite dix sources et donne les adresses '
+           'postales des prestataires nantais qu’elle retient. Y figurer '
+           'demande autre chose qu’une page qui se décrit elle-même : c’est le '
+           'premier levier à Nantes.'] + METHODE_VILLE},
+
+  CONTACT_VILLE],
+ 'faq': [
+  ('Faut-il un consultant nantais pour se référencer à Nantes ?',
+   'Non pour le travail, qui se fait à distance sans perte. Oui pour la fiche '
+   'd’établissement et les avis, qui demandent une adresse réelle dans la '
+   'ville. Le pack local nantais compte des fiches à 1 avis comme à 115 selon '
+   'la requête : la barre dépend du mot que tapent vos acheteurs.'),
+  ('Quels sont les 3 types de SEO ?',
+   'Le SEO technique, le SEO éditorial et le SEO hors site. Un site peut être '
+   'excellent sur deux et invisible à cause du troisième. Nous les détaillons, '
+   'avec le symptôme qui trahit chacun, sur notre page consacrée au métier '
+   'd’agence SEO.'),
+  ('Le GEO est-il vraiment différent du SEO ?',
+   'Les deux partagent l’index et les signaux de qualité, donc une grande '
+   'partie du travail est commune. Ce qui change est l’objectif : être classé '
+   'd’un côté, être nommé dans un texte généré de l’autre. Sur Nantes, cinq '
+   'prestataires sur dix revendiquent les deux ; demandez à voir un relevé '
+   'plutôt qu’une mention dans un titre.'),
+  ('Travaillez-vous avec des entreprises hors de Nantes ?',
+   'Oui, partout en France. Les pages de ville servent à relever un marché, '
+   'pas à délimiter un territoire. Nous avons publié le même travail pour '
+   'Paris, Lyon, Bordeaux et Lille.')],
+ 'voisins': voisins('audit-geo', 'agence-seo-lille', 'agence-seo-paris',
+                    'referencement-ia'),
+ 'cend': {
+   'h2': 'Et sur votre marché nantais, qui est cité ?',
    'p': 'Nous posons vos questions devant vous, en direct, et vous repartez '
         'avec le relevé. L’audit est gratuit et sans engagement. Neuf minutes.',
    'bouton': 'Demander un audit GEO gratuit'},

@@ -237,6 +237,14 @@
       "destination": "/agence-seo/lille.html"
     },
     {
+      "source": "/agence-seo/nantes",
+      "destination": "/agence-seo/nantes.html"
+    },
+    {
+      "source": "/agence-seo/nantes/",
+      "destination": "/agence-seo/nantes.html"
+    },
+    {
       "source": "/agence-seo-wordpress",
       "destination": "/agence-seo-wordpress.html"
     },
