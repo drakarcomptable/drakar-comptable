@@ -253,6 +253,14 @@
       "destination": "/agence-seo-wordpress.html"
     },
     {
+      "source": "/agence-seo-local",
+      "destination": "/agence-seo-local.html"
+    },
+    {
+      "source": "/agence-seo-local/",
+      "destination": "/agence-seo-local.html"
+    },
+    {
       "source": "/consultant-geo",
       "destination": "/consultant-geo.html"
     },

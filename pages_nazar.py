@@ -129,6 +129,8 @@ def voisins(*slugs):
       'agence-seo-wordpress': ('/agence-seo-wordpress',
                               'Agence SEO WordPress',
                               'Ce que les extensions font, et ce qu’elles ne font pas.'),
+      'agence-seo-local': ('/agence-seo-local', 'Agence SEO local',
+                          'Le bloc local : trois places, et ce qu’elles coûtent.'),
     }
     return [c[s] for s in slugs]
 
@@ -508,7 +510,9 @@ PAGES += [
            'La part technique dépend beaucoup de l’outil qui fabrique les '
            'pages. Sur le plus répandu d’entre eux, nous listons les points de '
            'contrôle dans notre page sur le <a href="/agence-seo-wordpress">'
-           'référencement d’un site WordPress</a>.']},
+           'référencement d’un site WordPress</a>. Pour une entreprise de proximité, '
+           'c’est le <a href="/agence-seo-local">bloc local</a> qui décide, et il '
+           'ne compte que trois places.']},
 
   {'note': 'Budget',
    'h2': 'Quels sont les tarifs d’une agence SEO ?',
@@ -1341,7 +1345,9 @@ PAGES += [
    'Non pour le travail, qui se fait à distance sans perte. Oui pour la fiche '
    'd’établissement et les avis, qui demandent une adresse réelle dans la '
    'ville. Le pack local nantais compte des fiches à 1 avis comme à 115 selon '
-   'la requête : la barre dépend du mot que tapent vos acheteurs.'),
+   'la requête, et bien davantage sur un métier de proximité : nous avons '
+   'relevé 106, 133 et 375 avis sur « plombier nantes ». Le mécanisme est '
+   'détaillé sur notre page consacrée au référencement local.'),
   ('Quels sont les 3 types de SEO ?',
    'Le SEO technique, le SEO éditorial et le SEO hors site. Un site peut être '
    'excellent sur deux et invisible à cause du troisième. Nous les détaillons, '
@@ -1596,6 +1602,201 @@ PAGES += [
    'h2': 'Et votre site WordPress, que répondent Google et les IA ?',
    'p': 'Nous posons vos questions devant vous, en direct, et vous repartez '
         'avec le relevé. L’audit est gratuit et sans engagement. Neuf minutes.',
+   'bouton': 'Demander un audit GEO gratuit'},
+},
+# --------------------------------------------------------------------------
+{
+ 'slug': 'agence-seo-local',
+ 'cible': {'mot': 'agence seo local', 'volume': 1490, 'kd': 6,
+           'notes': 'consultant seo local, expert seo local, freelance seo '
+                    'local, agence referencement local, referencement de '
+                    'proximite'},
+ 'fil': 'Agence SEO local',
+ 'titre': 'Agence SEO local : trois places à prendre sur Google',
+ 'desc': 'Agence SEO local : le pack Google ne compte que trois places, et le '
+         'prix d’entrée se mesure en centaines d’avis. Relevé du 30 décembre '
+         '2026. Audit gratuit.',
+ 'kick': 'Relevé du 30 décembre 2026',
+ 'h1': 'Agence SEO local : trois places, et tout le reste en dessous',
+ 'chapo': 'Le référencement local décide de qui apparaît quand quelqu’un '
+          'cherche un prestataire près de chez lui. Google n’y affiche que '
+          'trois établissements avant les premiers liens, et nous avons '
+          'mesuré ce que coûte l’entrée dans ces trois places. NAZAR travaille '
+          'ce terrain comme les autres : avec un relevé avant une '
+          'proposition.',
+ 'bouton': 'Demander un audit GEO gratuit',
+ 'prio': '0.8',
+ 'llms': 'Agence SEO local : ce qu est le referencement local, les trois '
+         'facteurs officiels de Google, et le releve du 30 decembre 2026 sur '
+         'le nombre d avis des fiches qui occupent le pack local.',
+ 'service': 'Référencement local et référencement IA',
+ 'maj': '2026-12-30',
+ 'blocs': [
+  {'note': 'L’essentiel',
+   'h2': 'Agence SEO local : l’essentiel en une minute',
+   'tete': 'Une agence SEO local travaille la visibilité d’une entreprise sur '
+           'les recherches qui comportent une intention de proximité. L’objet '
+           'principal n’est pas le site mais la fiche d’établissement, et la '
+           'place à prendre n’est pas la première page : c’est l’encadré de '
+           'trois établissements qui s’affiche avant elle.',
+   'pts': ['<b>Trois places, pas dix.</b> Le bloc local de Google affiche '
+           'trois fiches. Les suivantes sont derrière un bouton que la '
+           'plupart des visiteurs ne touchent pas. La concurrence y est donc '
+           'beaucoup plus dure que le nombre de résultats ne le laisse croire.',
+           '<b>Ce n’est pas le même travail que le SEO classique.</b> Un site '
+           'parfait ne fait pas entrer dans le bloc local, et une fiche bien '
+           'tenue ne classe pas les pages du site. Les deux se renforcent, '
+           'mais ils ne se remplacent pas.',
+           '<b>Les avis sont une monnaie, pas une décoration.</b> Sur les '
+           'trois requêtes de métier que nous avons relevées, les fiches '
+           'affichées comptaient de 26 à 634 avis. Le détail est plus bas.']},
+
+  {'note': 'Définition',
+   'h2': 'C’est quoi un SEO local ?',
+   'tete': 'C’est le référencement des recherches où la position de '
+           'l’internaute compte : « plombier nantes », mais aussi « plombier » '
+           'tapé depuis un téléphone. Google y répond avec une carte et trois '
+           'établissements, avant les résultats habituels.',
+   'corps': ['Google publie lui-même les trois facteurs qui décident de ce '
+             'classement, et il n’y en a pas d’autre officiel : la '
+             '<b>pertinence</b> de la fiche par rapport à la recherche, la '
+             '<b>distance</b> entre l’internaute et l’établissement, et la '
+             '<b>proéminence</b>, c’est-à-dire la notoriété de l’entreprise '
+             'telle qu’elle se lit en ligne. C’est écrit dans son '
+             '<a href="https://support.google.com/business/answer/7091?hl=fr" '
+             'rel="nofollow">aide officielle sur le classement local</a>.',
+             'Les intitulés varient, le métier non. Agence SEO local, '
+             'consultant SEO local, expert SEO local ou freelance SEO '
+             'local désignent le même travail : la fiche, les avis, les '
+             'citations et les pages de zone. Ce qui change est le '
+             'périmètre et la continuité, pas la compétence. Une agence de '
+             'référencement local réunit plusieurs métiers, un indépendant '
+             'intervient seul et souvent en appui d’une équipe interne.',
+             'Des trois, un seul se travaille vraiment. La distance ne se '
+             'négocie pas, la pertinence se règle en une après-midi en '
+             'remplissant correctement la fiche. Reste la proéminence, qui se '
+             'construit sur des mois : avis, citations du nom et de l’adresse '
+             'sur d’autres sites, pages du site qui parlent réellement de la '
+             'zone servie.']},
+
+  {'note': 'Relevé du 30 décembre 2026',
+   'h2': 'Trois places, et un prix d’entrée en centaines d’avis',
+   'tete': 'Nous avons relevé trois recherches de métier dans trois villes '
+           'différentes. Dans les trois cas, Google affiche exactement trois '
+           'fiches, et les comptes d’avis se chiffrent en centaines.',
+   'tableau': {'entetes': ['Recherche relevée', 'Fiches affichées',
+                           'Avis des trois fiches'],
+               'lignes': [['plombier nantes', '3', '106, 133 et 375'],
+                          ['serrurier bordeaux', '3', '26, 515 et 634'],
+                          ['cabinet comptable lille', '3', '146, 208 et 386']]},
+   'corps': ['Le contraste avec notre propre secteur est frappant. Sur '
+             '« agence seo nantes », relevé la veille, deux des trois '
+             'fiches du bloc local affichaient 115 et 1 avis, la troisième '
+             'n’en affichait aucun. Sur un métier de proximité, la barre '
+             'est tout autre. Autrement dit, la '
+             'difficulté annoncée par les outils pour un mot-clé ne dit rien '
+             'de la difficulté du bloc local, qui se joue ailleurs.',
+             'Une exception apparaît dans le tableau et elle est instructive : '
+             'une fiche à 26 avis tient la troisième place à Bordeaux, à côté '
+             'de deux fiches à plus de cinq cents. La distance et la '
+             'pertinence ont donc compensé la proéminence. C’est exactement ce '
+             'que le relevé sert à repérer, et ce qu’aucune moyenne ne montre.']},
+
+  {'note': 'Méthode', 'sombre': True,
+   'h2': 'Comment ça fonctionne, étape par étape',
+   'tete': 'Quatre étapes, dans cet ordre, parce que chacune conditionne la '
+           'suivante. Les deux premières se font en quelques jours, les deux '
+           'dernières demandent des mois.',
+   'etapes': [
+     {'t': 'Remplir la fiche jusqu’au bout', 'part': '100%',
+      'cle': True, 'ici': 'Le plus rentable, et le plus négligé',
+      'd': 'Catégorie principale exacte, horaires, zone desservie, services '
+           'décrits un par un, photos datées. Une fiche incomplète est écartée '
+           'sur des recherches qu’elle mériterait.'},
+     {'t': 'Rendre l’adresse identique partout', 'part': '70%',
+      'd': 'Nom, adresse et téléphone doivent être écrits de la même façon sur '
+           'le site, les annuaires et les réseaux. Une rue abrégée ici et '
+           'écrite en entier là suffit à brouiller le rapprochement.'},
+     {'t': 'Faire entrer les avis dans la routine', 'part': '45%',
+      'd': 'Pas une campagne, une habitude : une demande après chaque '
+           'prestation, et une réponse à chaque avis. Les comptes relevés '
+           'plus haut ne se rattrapent pas en un trimestre.'},
+     {'t': 'Écrire les pages de zone qui méritent d’exister', 'part': '25%',
+      'd': 'Une page par zone réellement servie, avec ce qui y est '
+           'spécifique. Dupliquer la même page en changeant le nom de la '
+           'commune ne produit rien, et finit par ne plus être indexé.'}],
+   'fin': ['La quatrième étape est celle qui dérape le plus souvent. Nous '
+           'écrivons nos propres pages de ville sur ce principe, et chacune '
+           'part d’un relevé fait le jour même : celle de '
+           '<a href="/agence-seo/nantes">Nantes</a> et celle de '
+           '<a href="/agence-seo/bordeaux">Bordeaux</a> ne disent pas la même '
+           'chose, parce que les deux marchés ne se ressemblent pas.']},
+
+  {'note': 'Ce qui change',
+   'h2': 'Ce que ça change pour une entreprise',
+   'tete': 'Le bloc local n’est plus le seul encadré à occuper le haut de '
+           'l’écran. Sur les trois recherches de métier que nous avons '
+           'relevées, Google affichait aussi une réponse générée, appuyée sur '
+           'cinq à six sources.',
+   'corps': ['Une entreprise peut donc être dans les trois fiches et absente '
+             'de la réponse générée juste au-dessus, ou l’inverse. Ce sont '
+             'deux portes différentes, alimentées par des signaux différents, '
+             'et aucun tableau de bord ne vous prévient quand la seconde se '
+             'ferme.',
+             'Détail relevé le même jour, et qui dit quelque chose du sujet : '
+             'sur la recherche « agence seo local » elle-même, Google '
+             'n’affichait aucune réponse générée. Sur les recherches de '
+             'métier, si. Le déclenchement de ces encadrés dépend de la '
+             'question posée, pas du secteur, et c’est pourquoi nous les '
+             'relevons question par question plutôt que de raisonner par '
+             'moyenne. La méthode est détaillée sur notre page '
+             '<a href="/referencement-ia">référencement IA</a>.']},
+
+  {'note': 'Nous joindre', 'sombre': True,
+   'h2': 'Parler à un consultant',
+   'tete': 'Nos locaux sont au 10 rue de Penthièvre, à Paris, et nous '
+           'travaillons partout en France. Le premier échange ne coûte rien et '
+           'ne vous engage à rien.',
+   'corps': ['Appelez-nous au 07 43 39 25 74, ou demandez l’audit gratuit. '
+             'Pour une entreprise de proximité, nous regardons d’abord les '
+             'trois fiches qui occupent votre bloc local, leur nombre d’avis '
+             'et leur distance, puis ce que les moteurs génératifs répondent '
+             'aux questions de vos clients. Neuf minutes, devant vous, et vous '
+             'repartez avec le relevé. Le détail est sur la page '
+             '<a href="/audit-geo">audit GEO</a>.']}],
+ 'faq': [
+  ('C’est quoi une agence SEO ?',
+   'Une entreprise qui travaille la visibilité d’un site dans les résultats '
+   'non payants des moteurs de recherche, par le contenu, la technique et la '
+   'réputation. Le référencement local en est une spécialité, centrée sur la '
+   'fiche d’établissement. Nous détaillons le métier général sur notre page '
+   'consacrée à l’agence SEO.'),
+  ('Quel est le tarif d’une agence SEO ?',
+   'Il n’existe pas de prix de marché, parce qu’on achète du temps d’expert '
+   'et non un livrable. Trois modes de facturation coexistent, et c’est le '
+   'mode choisi plus que le montant qui détermine le résultat. Le détail est '
+   'sur notre page agence SEO, et le chiffrage vient après l’audit gratuit.'),
+  ('Quels sont les 3 types de SEO ?',
+   'Le SEO technique, le SEO éditorial et le SEO hors site. Le référencement '
+   'local emprunte aux trois, mais y ajoute un objet que les autres n’ont '
+   'pas : la fiche d’établissement, qui vit en dehors du site.'),
+  ('Faut-il une adresse pour apparaître dans le bloc local ?',
+   'Oui. Le bloc local affiche des établissements, pas des sites, et Google '
+   'vérifie l’adresse. Une entreprise sans local peut déclarer une zone '
+   'desservie plutôt qu’une adresse visible, mais elle doit tout de même '
+   'justifier d’une implantation réelle.'),
+  ('Combien d’avis faut-il pour entrer dans le bloc local ?',
+   'Il n’y a pas de seuil, et notre relevé du 30 décembre 2026 le montre : '
+   'une fiche à 26 avis y figurait à côté de deux fiches à plus de cinq '
+   'cents. La distance et la pertinence peuvent compenser. Les avis restent '
+   'le levier le plus lent et le plus durable des trois.')],
+ 'voisins': voisins('audit-geo', 'agence-seo', 'agence-seo-nantes',
+                    'referencement-ia'),
+ 'cend': {
+   'h2': 'Et dans votre bloc local, qui occupe les trois places ?',
+   'p': 'Nous relevons les trois fiches affichées, leurs avis et ce que les '
+        'IA répondent sur votre métier. L’audit est gratuit et sans '
+        'engagement. Neuf minutes.',
    'bouton': 'Demander un audit GEO gratuit'},
 },
 # --------------------------------------------------------------------------
