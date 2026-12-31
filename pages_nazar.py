@@ -120,6 +120,8 @@ def voisins(*slugs):
                            'Le marché le plus atomisé des quatre relevés.'),
       'agence-seo-nantes': ('/agence-seo/nantes', 'Consultant SEO à Nantes',
                            'Le marché où le GEO est le plus revendiqué.'),
+      'agence-seo-toulouse': ('/agence-seo/toulouse', 'Agence SEO à Toulouse',
+                             'Le seul marché où Google cite ses propres fiches.'),
       'formation-geo': ('/formation-geo', 'Formation GEO',
                         'Former vos équipes au référencement dans les IA.'),
       'geo-vs-seo': ('/blog/geo-vs-seo', 'GEO et SEO',
@@ -1363,10 +1365,152 @@ PAGES += [
    'Oui, partout en France. Les pages de ville servent à relever un marché, '
    'pas à délimiter un territoire. Nous avons publié le même travail pour '
    'Paris, Lyon, Bordeaux et Lille.')],
- 'voisins': voisins('audit-geo', 'agence-seo-lille', 'agence-seo-paris',
+ 'voisins': voisins('audit-geo', 'agence-seo-toulouse', 'agence-seo-lille',
                     'referencement-ia'),
  'cend': {
    'h2': 'Et sur votre marché nantais, qui est cité ?',
+   'p': 'Nous posons vos questions devant vous, en direct, et vous repartez '
+        'avec le relevé. L’audit est gratuit et sans engagement. Neuf minutes.',
+   'bouton': 'Demander un audit GEO gratuit'},
+},
+# --------------------------------------------------------------------------
+{
+ 'slug': 'toulouse',
+ 'parent': 'agence-seo',
+ 'zone': 'Toulouse',
+ 'cible': {'mot': 'agence seo toulouse', 'volume': 1610, 'kd': 16,
+           'notes': 'consultant seo toulouse, referencement naturel toulouse, '
+                    'agence referencement toulouse, freelance seo toulouse, '
+                    'audit seo toulouse, expert seo toulouse'},
+ 'fil': 'Toulouse',
+ 'titre': 'Agence SEO Toulouse : Google répond avec ses fiches',
+ 'desc': 'Agence SEO et GEO à Toulouse. Relevé du 31 décembre 2026 : neuf des '
+         'douze sources de la réponse générée par Google sont des fiches '
+         'd’établissement. Audit gratuit.',
+ 'kick': 'Relevé du 31 décembre 2026',
+ 'h1': 'Agence SEO et GEO à Toulouse',
+ 'chapo': 'Toulouse est, des six marchés que nous avons relevés, le seul où '
+          'Google alimente sa réponse générée avec ses propres fiches '
+          'd’établissement plutôt qu’avec des sites. Neuf sources sur douze. '
+          'Pour une entreprise toulousaine, cela déplace le travail : la '
+          'fiche n’est plus un à-côté du référencement, elle en est l’entrée.',
+ 'bouton': 'Demander un audit GEO gratuit',
+ 'prio': '0.85',
+ 'llms': 'Agence SEO et GEO a Toulouse. Releve du 31 decembre 2026 sur six '
+         'villes : Toulouse est la seule ou la reponse generee par Google '
+         's appuie sur des fiches d etablissement, neuf sur douze.',
+ 'service': 'Référencement naturel et référencement IA à Toulouse',
+ 'maj': '2026-12-31',
+ 'blocs': [
+  {'note': 'Relevé du 31 décembre 2026',
+   'h2': 'À Toulouse, Google répond avec ses propres fiches',
+   'tete': 'Sur « agence seo toulouse », la réponse générée par Google cite '
+           'douze sources, et neuf d’entre elles sont des fiches '
+           'd’établissement, pas des pages de sites. Nous avons relevé les '
+           'cinq autres villes le même matin : aucune n’en compte une seule.',
+   'tableau': {'entetes': ['Requête « agence seo » + ville, le 31 décembre',
+                           'Sources citées', 'Dont fiches d’établissement'],
+               'lignes': [['Toulouse', '12', '<b>9</b>'],
+                          ['Nantes', '10', '0'],
+                          ['Bordeaux', '9', '0'],
+                          ['Lyon', '8', '0'],
+                          ['Lille', 'aucune réponse générée', '0'],
+                          ['Paris', 'aucune réponse générée', '0']]},
+   'corps': ['Ce n’est pas un détail de présentation. Quand Google puise dans '
+             'ses fiches, il cite des entreprises que leur site n’aurait '
+             'peut-être jamais fait remonter, et il affiche leur nom sans que '
+             'le lecteur ait à cliquer. À l’inverse, une entreprise '
+             'toulousaine au site irréprochable mais à la fiche laissée vide '
+             'disparaît de cette réponse, tout en restant bien classée juste '
+             'en dessous.',
+             'Le phénomène ne tient pas à la ville seule, mais au mot '
+             'tapé, et c’est là que le relevé devient vraiment utile. Sur '
+             '« consultant seo toulouse », la même réponse générée cite '
+             'huit sources, et pas une seule fiche d’établissement : rien '
+             'que des sites. Le bloc local change lui aussi de visage, '
+             'avec trois fiches à 1, 4 et 43 avis au lieu de 36, 37 et 60. '
+             'Une entreprise toulousaine visible sur un mot peut être '
+             'absente sur l’autre, à quelques lettres près.',
+             'Le tableau dit aussi autre chose, et il faut le dire avec '
+             'prudence : deux des six villes n’affichaient aucune réponse '
+             'générée ce matin, alors que Lille en affichait une il y a deux '
+             'jours. Ces encadrés apparaissent et disparaissent. C’est '
+             'précisément pour cela que nous relevons à la date, requête par '
+             'requête, plutôt que de raisonner sur une moyenne.']},
+
+  {'note': 'Les deux terrains', 'sombre': True,
+   'h2': 'Référencement Google et visibilité IA : les deux à la fois',
+   'tete': 'Sur la plupart des marchés, le référencement local et la citation '
+           'par les IA sont deux chantiers distincts. À Toulouse, le relevé '
+           'les rapproche : la fiche qui vous fait entrer dans le bloc local '
+           'est aussi celle que la réponse générée recopie.',
+   'corps': ['Une fiche bien tenue y sert donc deux fois, et une fiche '
+             'négligée coûte deux fois. Les trois fiches du bloc local '
+             'toulousain affichaient ce matin 36, 37 et 60 avis, toutes notées '
+             '5 sur 5 : la barre est basse en volume mais haute en exigence, '
+             'et elle se franchit en quelques mois de travail régulier.',
+             'Le mécanisme du bloc local, ses trois places et les trois '
+             'facteurs que Google publie sont détaillés sur notre page '
+             '<a href="/agence-seo-local">consacrée au référencement de '
+             'proximité</a>. Ce qui est propre à Toulouse, c’est que ce '
+             'travail y produit aussi de la citation, ce que nous n’avons '
+             'mesuré nulle part ailleurs.']},
+
+  {'note': 'Choisir',
+   'h2': 'Quelle est la meilleure agence SEO à Toulouse ?',
+   'tete': 'Aucun classement objectif n’existe, et Toulouse est le marché où '
+           'la question est la plus encombrée des six : sur « consultant seo '
+           'toulouse », cinq des dix premiers résultats sont des palmarès ou '
+           'des annuaires qui prétendent y répondre.',
+   'corps': ['Un classement publié par un intermédiaire reflète son modèle '
+             'économique, pas une mesure. Deux résultats affichent en revanche '
+             'une information vérifiable dès le titre Google : un audit à '
+             'partir de 590 € HT pour l’un, dès 390 € pour l’autre. C’est '
+             'rare, et c’est plus utile qu’un rang, à condition de demander ce '
+             'que le montant recouvre.',
+             'Le critère qui tranche sur ce marché tient en une question, et '
+             'elle découle du relevé : que dit aujourd’hui la réponse générée '
+             'de Google sur mon métier à Toulouse, et quelles entreprises y '
+             'sont nommées. Personne n’y répond de mémoire. Il faut avoir posé '
+             'la question, et accepter de montrer le résultat.']},
+
+  {'note': 'Notre travail', 'sombre': True,
+   'h2': 'Ce que nous faisons pour les entreprises de Toulouse',
+   'tete': 'L’ordre des priorités change ici, parce que la fiche '
+           'd’établissement pèse sur les deux terrains à la fois. Nous '
+           'commençons donc par elle, puis nous revenons au site.',
+   'pts': ['<b>Traiter la fiche comme une page du site.</b> Sur ce marché, '
+           'neuf des douze sources de la réponse générée sont des fiches '
+           'd’établissement. Catégorie, services décrits un par un, zone '
+           'desservie, avis répondus : ce qui y est écrit se retrouve dans la '
+           'réponse que lit votre prospect. C’est le premier levier à '
+           'Toulouse.'] + METHODE_VILLE},
+
+  CONTACT_VILLE],
+ 'faq': [
+  ('C’est quoi une agence SEO ?',
+   'Une entreprise qui travaille la visibilité d’un site dans les résultats '
+   'non payants des moteurs, par le contenu, la technique et la réputation. '
+   'Elle ne paie pas cette place, elle la gagne. Le métier est détaillé sur '
+   'notre page consacrée à l’agence SEO.'),
+  ('Quel est le tarif d’une agence SEO ?',
+   'Il n’existe pas de prix de marché. À Toulouse, deux prestataires '
+   'affichent toutefois leur prix d’entrée dès le titre Google, à 590 € HT et '
+   '390 € l’audit, ce qui donne un ordre de grandeur. Le chiffrage dépend du '
+   'nombre de pages, de l’état technique de départ et de la concurrence.'),
+  ('Quels sont les 3 types de SEO ?',
+   'Le SEO technique, le SEO éditorial et le SEO hors site. À Toulouse '
+   's’ajoute un quatrième objet qui n’est pas sur le site : la fiche '
+   'd’établissement, que la réponse générée de Google recopie directement.'),
+  ('Faut-il une agence toulousaine pour se référencer à Toulouse ?',
+   'Non pour le travail, qui se fait à distance sans perte. Oui pour la fiche '
+   'd’établissement et les avis, qui demandent une adresse réelle dans la '
+   'ville. Les trois fiches du bloc local toulousain affichaient 36, 37 et 60 '
+   'avis au moment du relevé.')],
+ 'voisins': voisins('audit-geo', 'agence-seo-local', 'agence-seo-nantes',
+                    'agence-seo-bordeaux'),
+ 'cend': {
+   'h2': 'Et sur votre marché toulousain, qui est cité ?',
    'p': 'Nous posons vos questions devant vous, en direct, et vous repartez '
         'avec le relevé. L’audit est gratuit et sans engagement. Neuf minutes.',
    'bouton': 'Demander un audit GEO gratuit'},
@@ -1689,7 +1833,11 @@ PAGES += [
                'lignes': [['plombier nantes', '3', '106, 133 et 375'],
                           ['serrurier bordeaux', '3', '26, 515 et 634'],
                           ['cabinet comptable lille', '3', '146, 208 et 386']]},
-   'corps': ['Le contraste avec notre propre secteur est frappant. Sur '
+   'corps': ['Le lien avec la citation par les IA n’est pas théorique : à '
+             'Toulouse, neuf des douze sources de la réponse générée par '
+             'Google sont des fiches d’établissement, et nous en avons '
+             'fait <a href="/agence-seo/toulouse">le relevé détaillé</a>.',
+             'Le contraste avec notre propre secteur est frappant. Sur '
              '« agence seo nantes », relevé la veille, deux des trois '
              'fiches du bloc local affichaient 115 et 1 avis, la troisième '
              'n’en affichait aucun. Sur un métier de proximité, la barre '
@@ -1790,7 +1938,7 @@ PAGES += [
    'une fiche à 26 avis y figurait à côté de deux fiches à plus de cinq '
    'cents. La distance et la pertinence peuvent compenser. Les avis restent '
    'le levier le plus lent et le plus durable des trois.')],
- 'voisins': voisins('audit-geo', 'agence-seo', 'agence-seo-nantes',
+ 'voisins': voisins('audit-geo', 'agence-seo', 'agence-seo-toulouse',
                     'referencement-ia'),
  'cend': {
    'h2': 'Et dans votre bloc local, qui occupe les trois places ?',
