@@ -6,6 +6,20 @@ en lecture seule. Les règles et les identifiants vérifiés sont dans
 
 ---
 
+## 31 décembre 2026, 17h44
+
+Aucun mouvement. Onzième jour de chiffres identiques : 3 610 séquences
+bloquées, 13 clients non étiquetés, 13 578 fiches Tyliann, 5 779 e-mails
+fabriqués, 38 transactions à l'étape Mbrice dont 1 sans contact.
+
+Bilan des onze jours de veille, du 21 au 31 décembre : un seul indicateur a
+bougé sur la période, les séquences bloquées, de 3 577 à 3 610 entre le 21 et
+le 22, soit 33 inscriptions de plus. Rien depuis. Les treize clients non
+étiquetés sont les mêmes treize depuis le premier jour, et la transaction
+Mbrice sans contact associé est toujours `300721358048`.
+
+---
+
 ## 30 décembre 2026, 17h44
 
 Aucun mouvement. Dixième jour de chiffres identiques : 3 610 séquences
