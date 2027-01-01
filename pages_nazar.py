@@ -121,7 +121,10 @@ def voisins(*slugs):
       'agence-seo-nantes': ('/agence-seo/nantes', 'Consultant SEO à Nantes',
                            'Le marché où le GEO est le plus revendiqué.'),
       'agence-seo-toulouse': ('/agence-seo/toulouse', 'Agence SEO à Toulouse',
-                             'Le seul marché où Google cite ses propres fiches.'),
+                             'Google y cite ses propres fiches d’établissement.'),
+      'agence-seo-montpellier': ('/agence-seo/montpellier',
+                                'Agence SEO à Montpellier',
+                                'Deux villes sur dix, relevé à l’appui.'),
       'formation-geo': ('/formation-geo', 'Formation GEO',
                         'Former vos équipes au référencement dans les IA.'),
       'geo-vs-seo': ('/blog/geo-vs-seo', 'GEO et SEO',
@@ -1389,16 +1392,17 @@ PAGES += [
          'd’établissement. Audit gratuit.',
  'kick': 'Relevé du 31 décembre 2026',
  'h1': 'Agence SEO et GEO à Toulouse',
- 'chapo': 'Toulouse est, des six marchés que nous avons relevés, le seul où '
-          'Google alimente sa réponse générée avec ses propres fiches '
-          'd’établissement plutôt qu’avec des sites. Neuf sources sur douze. '
+ 'chapo': 'À Toulouse, Google alimente sa réponse générée avec ses propres '
+          'fiches d’établissement plutôt qu’avec des sites : neuf sources sur '
+          'douze. Sur dix villes relevées, une seule autre fait de même. '
           'Pour une entreprise toulousaine, cela déplace le travail : la '
           'fiche n’est plus un à-côté du référencement, elle en est l’entrée.',
  'bouton': 'Demander un audit GEO gratuit',
  'prio': '0.85',
  'llms': 'Agence SEO et GEO a Toulouse. Releve du 31 decembre 2026 sur six '
-         'villes : Toulouse est la seule ou la reponse generee par Google '
-         's appuie sur des fiches d etablissement, neuf sur douze.',
+         'villes, complete le 1er janvier sur dix : la reponse generee par '
+         'Google y cite des fiches d etablissement, neuf sur douze, comme a '
+         'Montpellier et nulle part ailleurs.',
  'service': 'Référencement naturel et référencement IA à Toulouse',
  'maj': '2026-12-31',
  'blocs': [
@@ -1436,7 +1440,14 @@ PAGES += [
              'générée ce matin, alors que Lille en affichait une il y a deux '
              'jours. Ces encadrés apparaissent et disparaissent. C’est '
              'précisément pour cela que nous relevons à la date, requête par '
-             'requête, plutôt que de raisonner sur une moyenne.']},
+             'requête, plutôt que de raisonner sur une moyenne.',
+             '<b>Suite du relevé, le 1er janvier 2027.</b> Nous avons repris '
+             'la mesure sur dix villes au lieu de six. Toulouse n’est pas un '
+             'cas isolé : <a href="/agence-seo/montpellier">Montpellier</a> '
+             'donne exactement le même résultat, douze sources dont neuf '
+             'fiches. Les huit autres, Nîmes, Perpignan et Marseille '
+             'comprises, restent à zéro. Le détail est sur la page '
+             'montpelliéraine.']},
 
   {'note': 'Les deux terrains', 'sombre': True,
    'h2': 'Référencement Google et visibilité IA : les deux à la fois',
@@ -1511,6 +1522,158 @@ PAGES += [
                     'agence-seo-bordeaux'),
  'cend': {
    'h2': 'Et sur votre marché toulousain, qui est cité ?',
+   'p': 'Nous posons vos questions devant vous, en direct, et vous repartez '
+        'avec le relevé. L’audit est gratuit et sans engagement. Neuf minutes.',
+   'bouton': 'Demander un audit GEO gratuit'},
+},
+# --------------------------------------------------------------------------
+{
+ 'slug': 'montpellier',
+ 'parent': 'agence-seo',
+ 'zone': 'Montpellier',
+ 'cible': {'mot': 'agence seo montpellier', 'volume': 1700, 'kd': 3,
+           'notes': 'consultant seo montpellier, freelance seo montpellier, '
+                    'agence referencement montpellier, referencement naturel '
+                    'montpellier, audit seo montpellier, expert seo '
+                    'montpellier'},
+ 'fil': 'Montpellier',
+ 'titre': 'Agence SEO Montpellier : deux villes sur dix',
+ 'desc': 'Agence SEO et GEO à Montpellier. Relevé du 1er janvier 2027 : '
+         'Google y cite ses propres fiches d’établissement, neuf sources sur '
+         'douze. Audit gratuit.',
+ 'kick': 'Relevé du 1er janvier 2027',
+ 'h1': 'Agence SEO et GEO à Montpellier',
+ 'chapo': 'Nous avons relevé dix villes françaises le même matin. Sur huit '
+          'd’entre elles, la réponse générée par Google s’appuie sur des '
+          'sites. Sur deux, Montpellier et Toulouse, elle s’appuie d’abord '
+          'sur des fiches d’établissement. Pour une entreprise montpelliéraine, '
+          'cela déplace le centre de gravité du travail.',
+ 'bouton': 'Demander un audit GEO gratuit',
+ 'prio': '0.85',
+ 'llms': 'Agence SEO et GEO a Montpellier. Releve du 1er janvier 2027 sur dix '
+         'villes : Montpellier et Toulouse sont les deux seules ou la reponse '
+         'generee de Google cite des fiches d etablissement, neuf sur douze.',
+ 'service': 'Référencement naturel et référencement IA à Montpellier',
+ 'maj': '2027-01-01',
+ 'blocs': [
+  {'note': 'Relevé du 1er janvier 2027',
+   'h2': 'Deux villes sur dix, et Montpellier en fait partie',
+   'tete': 'Sur « agence seo montpellier », la réponse générée par Google cite '
+           'douze sources, dont neuf fiches d’établissement. Nous avons posé '
+           'la même question pour neuf autres villes dans la matinée : une '
+           'seule autre donne ce résultat.',
+   'tableau': {'entetes': ['Requête « agence seo » + ville, le 1er janvier',
+                           'Sources citées', 'Dont fiches d’établissement'],
+               'lignes': [['Montpellier', '12', '<b>9</b>'],
+                          ['Toulouse', '12', '<b>9</b>'],
+                          ['Perpignan', '11', '0'],
+                          ['Lille', '10', '0'],
+                          ['Nantes', '10', '0'],
+                          ['Nîmes', '9', '0'],
+                          ['Marseille', '9', '0'],
+                          ['Lyon', '9', '0'],
+                          ['Bordeaux', '9', '0'],
+                          ['Paris', 'aucune réponse générée', '0']]},
+   'corps': ['Trois hypothèses tombent d’elles-mêmes à la lecture du tableau. '
+             'Ce n’est pas régional : Nîmes et Perpignan sont en Occitanie et '
+             'n’affichent aucune fiche. Ce n’est pas une affaire de taille : '
+             'Marseille, Lyon et Paris sont plus grandes et n’en affichent pas '
+             'davantage. Ce n’est pas non plus propre à Toulouse, comme notre '
+             '<a href="/agence-seo/toulouse">relevé toulousain de la veille</a> '
+             'pouvait le laisser croire sur six villes.',
+             'Le paradoxe montpelliérain tient en deux chiffres. Neuf des '
+             'douze sources de la réponse générée sont des fiches, donc '
+             'Google fait déjà du référencement génératif sur cette ville. '
+             'Et un seul des dix premiers résultats mentionne le GEO ou les '
+             'IA dans son titre, contre six à Nantes et quatre à Lyon. Le '
+             'marché local n’a pas encore nommé ce que le moteur fait déjà.',
+             'Pour une entreprise de Montpellier, c’est une fenêtre plutôt '
+             'qu’un problème : la difficulté estimée y est de 3 sur 100, et '
+             'la marche à franchir se situe sur un objet, la fiche, que '
+             'presque personne ne présente encore comme un levier de '
+             'citation.',
+             'Le seul lien qui tienne dans ces dix mesures est le nombre de '
+             'sources : les deux villes qui en comptent douze sont précisément '
+             'les deux qui citent des fiches. Quand la réponse s’allonge, '
+             'Google la complète avec son propre annuaire. Nous le présentons '
+             'comme ce que c’est, une observation sur dix villes un matin '
+             'donné, pas une règle.']},
+
+  {'note': 'Ce que ça change', 'sombre': True,
+   'h2': 'Référencement Google et visibilité IA : les deux à la fois',
+   'tete': 'À Montpellier, la fiche d’établissement ouvre deux portes au lieu '
+           'd’une : le bloc local, et la réponse générée qui le surplombe. '
+           'Une fiche négligée ferme donc les deux, et un site irréprochable '
+           'n’en rouvre qu’une.',
+   'corps': ['Le relevé montpelliérain montre une chose que nous n’avons vue '
+             'dans aucune autre ville : une même fiche apparaît dans les deux '
+             'blocs locaux, celui de la recherche d’agence et celui de la '
+             'recherche de consultant, avec 136 avis. Toutes les autres fiches '
+             'des deux blocs changent d’un mot à l’autre, de 11 à 208 avis. '
+             'Une seule tient les deux portes.',
+             'C’est la démonstration la plus nette que nous ayons relevée de '
+             'ce que produit une fiche réellement tenue, par opposition à une '
+             'fiche créée puis laissée en l’état. Le mécanisme du bloc local, '
+             'ses trois places et les trois facteurs publiés par Google sont '
+             'détaillés sur notre page <a href="/agence-seo-local">consacrée '
+             'au référencement de proximité</a>.']},
+
+  {'note': 'Choisir',
+   'h2': 'Quelle est la meilleure agence SEO ?',
+   'tete': 'Aucun classement objectif n’existe, et sur Montpellier trois des '
+           'dix premiers résultats sont des comparateurs ou des annuaires qui '
+           'prétendent le fournir. Un palmarès publié par un intermédiaire '
+           'reflète son modèle économique, pas une mesure.',
+   'corps': ['Un critère vérifiable vaut mieux qu’un rang, et le relevé en '
+             'fournit un qui est propre à cette ville : demandez à votre '
+             'prestataire ce que la réponse générée de Google dit aujourd’hui '
+             'de votre métier à Montpellier, et d’où elle tire ses sources. '
+             'S’il ignore que neuf d’entre elles sont des fiches '
+             'd’établissement, il travaillera sur le mauvais objet.',
+             'Deux autres questions trient le reste : ce qui sera mesuré avant '
+             'que la première ligne ne soit écrite, et qui garde la main sur '
+             'l’hébergement, le nom de domaine et la Search Console. Les '
+             'critères qui valent partout sont réunis sur notre '
+             '<a href="/agence-seo">page dédiée au métier</a>.']},
+
+  {'note': 'Notre travail', 'sombre': True,
+   'h2': 'Ce que nous faisons pour les entreprises de Montpellier',
+   'tete': 'L’ordre des priorités suit le relevé. Ici la fiche passe avant le '
+           'site, non par principe mais parce que c’est elle que la réponse '
+           'générée recopie.',
+   'pts': ['<b>Faire de la fiche une source citable.</b> Sur ce marché, neuf '
+           'des douze sources de la réponse générée sont des fiches '
+           'd’établissement. Services décrits un par un, zone desservie, avis '
+           'répondus, photos datées : ce qui y est écrit se retrouve mot pour '
+           'mot dans la réponse que lit votre prospect. C’est le premier '
+           'levier à Montpellier.'] + METHODE_VILLE},
+
+  CONTACT_VILLE],
+ 'faq': [
+  ('C’est quoi une agence SEO ?',
+   'Une entreprise qui travaille la visibilité d’un site dans les résultats '
+   'non payants des moteurs, par le contenu, la technique et la réputation. '
+   'À Montpellier s’ajoute un objet qui n’est pas sur le site, la fiche '
+   'd’établissement, que la réponse générée de Google cite directement.'),
+  ('Quel est le tarif d’une agence SEO ?',
+   'Il n’existe pas de prix de marché. À Montpellier, un prestataire affiche '
+   'son prix d’entrée dès le titre Google, à 390 € l’audit, ce qui donne un '
+   'ordre de grandeur sans dire ce qu’il recouvre. Le chiffrage dépend du '
+   'nombre de pages, de l’état technique de départ et de la concurrence.'),
+  ('Quel est le salaire moyen d’un consultant SEO ?',
+   'La grille 2027 de Michael Page situe le spécialiste du référencement à '
+   '42 500 € bruts annuels en moyenne, de 30 000 à 65 000 €, en région '
+   'parisienne et hors variable. La même grille annonce une décote en région. '
+   'Si vous cherchez un prestataire, le chiffre utile reste le tarif.'),
+  ('Faut-il une agence montpelliéraine pour se référencer à Montpellier ?',
+   'Non pour le travail, qui se fait à distance sans perte. Oui pour la fiche '
+   'd’établissement et les avis, qui demandent une adresse réelle dans la '
+   'ville. Les fiches des blocs locaux montpelliérains affichaient de 11 à 208 '
+   'avis au moment du relevé.')],
+ 'voisins': voisins('audit-geo', 'agence-seo-toulouse', 'agence-seo-local',
+                    'agence-seo-nantes'),
+ 'cend': {
+   'h2': 'Et sur votre marché montpelliérain, qui est cité ?',
    'p': 'Nous posons vos questions devant vous, en direct, et vous repartez '
         'avec le relevé. L’audit est gratuit et sans engagement. Neuf minutes.',
    'bouton': 'Demander un audit GEO gratuit'},

@@ -253,6 +253,14 @@
       "destination": "/agence-seo/toulouse.html"
     },
     {
+      "source": "/agence-seo/montpellier",
+      "destination": "/agence-seo/montpellier.html"
+    },
+    {
+      "source": "/agence-seo/montpellier/",
+      "destination": "/agence-seo/montpellier.html"
+    },
+    {
       "source": "/agence-seo-wordpress",
       "destination": "/agence-seo-wordpress.html"
     },
