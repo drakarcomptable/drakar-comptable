@@ -205,6 +205,78 @@
       "destination": "/agence-seo.html"
     },
     {
+      "source": "/agence-seo/paris",
+      "destination": "/agence-seo/paris.html"
+    },
+    {
+      "source": "/agence-seo/paris/",
+      "destination": "/agence-seo/paris.html"
+    },
+    {
+      "source": "/agence-seo/bordeaux",
+      "destination": "/agence-seo/bordeaux.html"
+    },
+    {
+      "source": "/agence-seo/bordeaux/",
+      "destination": "/agence-seo/bordeaux.html"
+    },
+    {
+      "source": "/agence-seo/lyon",
+      "destination": "/agence-seo/lyon.html"
+    },
+    {
+      "source": "/agence-seo/lyon/",
+      "destination": "/agence-seo/lyon.html"
+    },
+    {
+      "source": "/agence-seo/lille",
+      "destination": "/agence-seo/lille.html"
+    },
+    {
+      "source": "/agence-seo/lille/",
+      "destination": "/agence-seo/lille.html"
+    },
+    {
+      "source": "/agence-seo/nantes",
+      "destination": "/agence-seo/nantes.html"
+    },
+    {
+      "source": "/agence-seo/nantes/",
+      "destination": "/agence-seo/nantes.html"
+    },
+    {
+      "source": "/agence-seo/toulouse",
+      "destination": "/agence-seo/toulouse.html"
+    },
+    {
+      "source": "/agence-seo/toulouse/",
+      "destination": "/agence-seo/toulouse.html"
+    },
+    {
+      "source": "/agence-seo/montpellier",
+      "destination": "/agence-seo/montpellier.html"
+    },
+    {
+      "source": "/agence-seo/montpellier/",
+      "destination": "/agence-seo/montpellier.html"
+    },
+    {
+      "source": "/agence-seo-wordpress",
+      "destination": "/agence-seo-wordpress.html"
+    },
+    {
+      "source": "/agence-seo-wordpress/",
+      "destination": "/agence-seo-wordpress.html"
+    },
+    {
+      "source": "/agence-seo-local",
+      "destination": "/agence-seo-local.html"
+    },
+    {
+      "source": "/agence-seo-local/",
+      "destination": "/agence-seo-local.html"
+    },
+    {
       "source": "/consultant-geo",
       "destination": "/consultant-geo.html"
     },
@@ -243,6 +315,14 @@
     {
       "source": "/blog/ai-mode/",
       "destination": "/blog/ai-mode.html"
+    },
+    {
+      "source": "/blog/ai-overview",
+      "destination": "/blog/ai-overview.html"
+    },
+    {
+      "source": "/blog/ai-overview/",
+      "destination": "/blog/ai-overview.html"
     },
     {
       "source": "/blog/generative-engine-optimization",

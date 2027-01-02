@@ -32,11 +32,21 @@
 - [Audit GEO](https://nazar-seo.fr/audit-geo) : Audit GEO gratuit : relevé de ce que les moteurs génératifs répondent sur votre marché, concurrents cités, sources reprises.
 - [Agence GEO](https://nazar-seo.fr/agence-geo) : Agence GEO : ce que fait une agence de generative engine optimization, comment en choisir une, et ce que couvre un accompagnement.
 - [Agence SEO](https://nazar-seo.fr/agence-seo) : Agence SEO : definition, les trois types de referencement, ce qui fait varier un tarif, comment choisir, et l articulation entre SEO et citation par les IA.
+- [Paris](https://nazar-seo.fr/agence-seo/paris) : Agence SEO et GEO a Paris, 8e arrondissement. Releve du marche parisien, methode, et prise de contact.
+- [Bordeaux](https://nazar-seo.fr/agence-seo/bordeaux) : Agence SEO et GEO a Bordeaux. Releve compare du marche bordelais et du marche parisien, et ce qu il implique pour une entreprise locale.
+- [Lyon](https://nazar-seo.fr/agence-seo/lyon) : Consultant SEO et GEO a Lyon. Releve compare des marches lyonnais, bordelais et parisien, et ce qu il implique pour une entreprise locale.
+- [Lille](https://nazar-seo.fr/agence-seo/lille) : Consultant SEO et GEO a Lille. Releve compare des marches lillois, lyonnais, bordelais et parisien.
+- [Nantes](https://nazar-seo.fr/agence-seo/nantes) : Consultant SEO et GEO a Nantes. Releve du 29 decembre 2026 : cinq titres sur dix revendiquent le GEO, contre un a Paris et un a Bordeaux. Tarifs releves et pack local nantais.
+- [Toulouse](https://nazar-seo.fr/agence-seo/toulouse) : Agence SEO et GEO a Toulouse. Releve du 31 decembre 2026 sur six villes, complete le 1er janvier sur dix : la reponse generee par Google y cite des fiches d etablissement, neuf sur douze, comme a Montpellier et nulle part ailleurs.
+- [Montpellier](https://nazar-seo.fr/agence-seo/montpellier) : Agence SEO et GEO a Montpellier. Releve du 1er janvier 2027 sur dix villes : Montpellier et Toulouse sont les deux seules ou la reponse generee de Google cite des fiches d etablissement, neuf sur douze.
+- [Agence SEO WordPress](https://nazar-seo.fr/agence-seo-wordpress) : Agence SEO WordPress : role reel des extensions, releve de la SERP et de l apercu IA du 28 decembre 2026, tarifs affiches, et ce que WordPress change pour la citation par les moteurs generatifs.
+- [Agence SEO local](https://nazar-seo.fr/agence-seo-local) : Agence SEO local : ce qu est le referencement local, les trois facteurs officiels de Google, et le releve du 30 decembre 2026 sur le nombre d avis des fiches qui occupent le pack local.
 - [Consultant GEO](https://nazar-seo.fr/consultant-geo) : Consultant GEO : définition du métier, livrables concrets, différence avec un consultant SEO, et choix entre consultant et agence.
 - [Référencement IA](https://nazar-seo.fr/referencement-ia) : Référencement IA : définition, méthode en trois temps, et relevés du nombre de sources citées par les réponses génératives.
 - [Référencement ChatGPT](https://nazar-seo.fr/referencement-chatgpt) : Référencement ChatGPT : le mécanisme de sélection des sources, les cinq leviers qui agissent, et ce qui ne sert à rien.
 - [Blog](https://nazar-seo.fr/blog) : Blog NAZAR : articles de fond sur le GEO, le référencement IA, llms.txt et le vocabulaire du marché.
 - [AI Mode](https://nazar-seo.fr/blog/ai-mode) : AI Mode, le mode IA de Google : fonctionnement par query fan-out, consequences pour les entreprises, et methode pour devenir une source citee.
+- [Aperçu IA](https://nazar-seo.fr/blog/ai-overview) : Apercu IA de Google : definition, impossibilite de le desactiver cote utilisateur, controle Search Console pour les proprietaires de site, et methode pour devenir une source citee.
 - [Generative engine optimization](https://nazar-seo.fr/blog/generative-engine-optimization) : Definition du generative engine optimization, origine du terme, difference avec le SEO et methode en cinq chantiers.
 - [llms.txt](https://nazar-seo.fr/blog/llms-txt) : Guide du fichier llms.txt : contenu, utilite reelle, limites et exemple complet.
 - [GEO et SEO](https://nazar-seo.fr/blog/geo-vs-seo) : Comparatif GEO et SEO : objectif, nombre de gagnants, unite de travail, role des tiers, mesure, et repartition du budget.
@@ -51,4 +61,4 @@
 - LinkedIn : https://www.linkedin.com/company/nazar-seo/
 - Adresse : 10 rue de Penthièvre, 75008 Paris, France
 
-Dernière mise à jour : 2026-12-21
+Dernière mise à jour : 2027-01-01
